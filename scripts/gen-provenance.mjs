@@ -58,7 +58,7 @@ export const PAGES = Object.freeze({
   'tge-launch-readiness-pro': 'tge',
   'fca-financial-promotions-pro': 'fca',
   'sec-retail-communications-pro': 'sec',
-  'aeo-visibility-audit-pro': 'aeo',
+  // [NP-AEO-MOVE 2026-11-17] 'aeo-visibility-audit-pro' retired from this repo (now jukkablomberg/marketingos aeo-visibility-audit)
 });
 
 export const REF = 'audit-output';

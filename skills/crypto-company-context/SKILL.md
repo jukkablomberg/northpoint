@@ -14,7 +14,7 @@ metadata:
 
 Write the company down once. Every other skill in this repository reads the result before it does anything.
 
-Run this skill first, one time per company, and keep the file it produces in the repository. It is a facts file, not an audit: no rules, no verdicts, no rewrites, nothing sold. It exists so that `mica-marketing-self-audit-pro`, `fca-financial-promotions-pro`, `gdpr-marketing-self-audit-pro`, `sec-retail-communications-pro`, `mas-marketing-self-audit-pro`, `vara-marketing-self-audit-pro`, `tge-launch-readiness-pro`, `ad-creative-compliance-pro`, `aeo-visibility-audit-pro`, `mica-marketing-self-audit` and `crypto-cmo-ai-stack` all start from the same answers instead of asking the operator for them again.
+Run this skill first, one time per company, and keep the file it produces in the repository. It is a facts file, not an audit: no rules, no verdicts, no rewrites, nothing sold. It exists so that `mica-marketing-self-audit-pro`, `fca-financial-promotions-pro`, `gdpr-marketing-self-audit-pro`, `sec-retail-communications-pro`, `mas-marketing-self-audit-pro`, `vara-marketing-self-audit-pro`, `tge-launch-readiness-pro`, `ad-creative-compliance-pro`, `mica-marketing-self-audit` and `crypto-cmo-ai-stack` all start from the same answers instead of asking the operator for them again.
 
 ---
 

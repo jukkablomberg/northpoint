@@ -2,11 +2,11 @@
 
 Open playbooks from [NorthPoint](https://northpoint.fi?utm_source=github&utm_medium=readme&utm_campaign=northpoint-skills) — a crypto-native growth company. AI-fueled growth, run by an operator.
 
-Twelve skills: the nine marketing-compliance rule packs NorthPoint built and ran internally, plus the MiCA pre-flight checklist, the crypto-CMO AI stack, and the company-context file every pack reads first. All of it free, in full, under MIT.
+Eleven skills: the eight marketing-compliance rule packs NorthPoint built and ran internally, plus the MiCA pre-flight checklist, the crypto-CMO AI stack, and the company-context file every pack reads first. All of it free, in full, under MIT.
 
 Each skill is one `SKILL.md` — plain Markdown carrying the rules, the judgment notes and the output format. No code, no account, no runtime.
 
-> **Marketing skills live in [`jukkablomberg/marketingos`](https://github.com/jukkablomberg/marketingos)** — the marketing layer of Portfolio OS (job split, marketing check, AEO audit, competitor snapshot, weekly review). This repository is the compliance and crypto layer. The AEO audit moved there on 2026-11-09 as `aeo-visibility-audit`; `aeo-visibility-audit-pro` stays here until the public check at northpoint.fi/check/aeo repoints its pack link, then retires.
+> **Marketing skills live in [`jukkablomberg/marketingos`](https://github.com/jukkablomberg/marketingos)** — the marketing layer of Portfolio OS (job split, marketing check, AEO audit, competitor snapshot, weekly review). This repository is the compliance and crypto layer. The AEO audit moved there on 2026-11-09 as `aeo-visibility-audit`; `aeo-visibility-audit-pro` retired from this repository on 2026-11-17, when the public check at northpoint.fi/check/aeo repointed its pack link.
 
 ## Install
 
@@ -28,7 +28,6 @@ npx skills add jukkablomberg/northpoint --skill mas-marketing-self-audit-pro
 npx skills add jukkablomberg/northpoint --skill vara-marketing-self-audit-pro
 npx skills add jukkablomberg/northpoint --skill tge-launch-readiness-pro
 npx skills add jukkablomberg/northpoint --skill ad-creative-compliance-pro
-npx skills add jukkablomberg/northpoint --skill aeo-visibility-audit-pro
 npx skills add jukkablomberg/northpoint --skill mica-marketing-self-audit
 npx skills add jukkablomberg/northpoint --skill crypto-cmo-ai-stack
 ```
@@ -52,7 +51,6 @@ npx skills add jukkablomberg/northpoint --list
 /plugin install vara-marketing-self-audit-pro
 /plugin install tge-launch-readiness-pro
 /plugin install ad-creative-compliance-pro
-/plugin install aeo-visibility-audit-pro
 /plugin install mica-marketing-self-audit
 /plugin install crypto-cmo-ai-stack
 ```
@@ -74,7 +72,6 @@ Claude.ai: upload the file under Settings → Capabilities → Skills, or add it
 | [`vara-marketing-self-audit-pro`](./skills/vara-marketing-self-audit-pro/SKILL.md) | 38 rules | Dubai/UAE promotions under the VARA Marketing Regulations 2023 and the Rulebooks. |
 | [`tge-launch-readiness-pro`](./skills/tge-launch-readiness-pro/SKILL.md) | 28 rules | One multi-jurisdiction pass over a token-launch surface: EU, UK, US, SG, UAE. |
 | [`ad-creative-compliance-pro`](./skills/ad-creative-compliance-pro/SKILL.md) | 32 rules | The visual layer: disclosure prominence, dark patterns, fake UI, platform and app-store bans. |
-| [`aeo-visibility-audit-pro`](./skills/aeo-visibility-audit-pro/SKILL.md) | 12 rules | Whether AI answer engines cite you when asked about your category — and what is stopping them. |
 | [`mica-marketing-self-audit`](./skills/mica-marketing-self-audit/SKILL.md) | 40 rules | The pre-flight checklist version of the MiCA rules — pass/fail per rule, no interpretive notes. |
 | [`crypto-cmo-ai-stack`](./skills/crypto-cmo-ai-stack/SKILL.md) | the stack + 5 rules | The tools used to run crypto marketing solo, the judgment layer on top, and what not to use AI for. |
 

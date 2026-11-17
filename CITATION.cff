@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use these rule packs, please cite them as below."
 title: "NorthPoint compliance skill packs"
 abstract: >-
-  12 operator-grade marketing-compliance rule packs published as plain
-  Markdown SKILL.md files, 307 rules across 10 counted packs.
+  11 operator-grade marketing-compliance rule packs published as plain
+  Markdown SKILL.md files, 295 rules across 9 counted packs.
   Information, not legal advice.
 type: dataset
 authors:
@@ -12,8 +12,8 @@ authors:
   - family-names: Blomberg
     given-names: Jukka
 license: MIT
-version: "2026-11-04"
-date-released: "2026-11-04"
+version: "2026-11-17"
+date-released: "2026-11-17"
 url: "https://northpoint.fi/skills"
 repository-code: "https://github.com/jukkablomberg/northpoint"
 keywords:
@@ -29,12 +29,6 @@ references:
     abbreviation: "ad-creative-compliance-pro"
     notes: "32 rules (from its h1)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/ad-creative-compliance-pro/SKILL.md"
-    license: MIT
-  - type: data
-    title: "AEO / GEO Visibility Audit Pro"
-    abbreviation: "aeo-visibility-audit-pro"
-    notes: "12 rules (from its h1)"
-    url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/aeo-visibility-audit-pro/SKILL.md"
     license: MIT
   - type: data
     title: "crypto-cmo-ai-stack"

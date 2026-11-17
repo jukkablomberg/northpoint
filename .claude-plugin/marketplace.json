@@ -64,12 +64,6 @@
       "source": "./skills/ad-creative-compliance-pro"
     },
     {
-      "name": "aeo-visibility-audit-pro",
-      "displayName": "AEO / GEO Visibility Audit Pro",
-      "description": "Whether AI answer engines cite you when asked about your category — and what is stopping them.",
-      "source": "./skills/aeo-visibility-audit-pro"
-    },
-    {
       "name": "mica-marketing-self-audit",
       "displayName": "MiCA Marketing Self-Audit",
       "description": "The pre-flight checklist version of the MiCA rules — pass/fail per rule, no interpretive notes.",
