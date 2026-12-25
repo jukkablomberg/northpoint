@@ -133,16 +133,19 @@ export function treeVersion() {
   return VERSION_SHAPE.test(date) ? date : null;
 }
 
+/* [NP-ONE-SET 2026-12-25] A pack that repeats the rules of another one is listed, not counted twice. */
+const REPEATS = { 'mica-marketing-self-audit': 'mica-marketing-self-audit-pro' };
+
 export function renderCff(packs, version) {
-  const counted = packs.filter((p) => p.rules !== null);
+  const counted = packs.filter((p) => p.rules !== null && !REPEATS[p.slug]);
   const total = counted.reduce((a, p) => a + p.rules, 0);
   const lines = [
     'cff-version: 1.2.0',
     'message: "If you use these rule packs, please cite them as below."',
     'title: "NorthPoint compliance skill packs"',
     'abstract: >-',
-    `  ${packs.length} operator-grade marketing-compliance rule packs published as plain`,
-    `  Markdown SKILL.md files, ${total} rules across ${counted.length} counted packs.`,
+    `  ${packs.length} marketing-compliance skills published as plain`,
+    `  Markdown SKILL.md files, ${total} rules in ${counted.length} packs.`,
     '  Information, not legal advice.',
     'type: dataset',
     'authors:',
@@ -169,7 +172,7 @@ export function renderCff(packs, version) {
       `  - type: data`,
       `    title: "${p.title}"`,
       `    abbreviation: "${p.slug}"`,
-      `    notes: "${p.rules === null ? 'rule count not stated by the pack' : `${p.rules} rules (from its ${p.rulesFrom})`}"`,
+      `    notes: "${p.rules === null ? 'rule count not stated by the pack' : `${p.rules} rules (${REPEATS[p.slug] ? `the rules of ${REPEATS[p.slug]}, counted there` : `from its ${p.rulesFrom}`})`}"`,
       `    url: "${REPO_URL}/blob/main/skills/${p.slug}/SKILL.md"`,
       `    license: ${p.license || 'MIT'}`
     );

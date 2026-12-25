@@ -2,7 +2,7 @@
 
 Open playbooks from [NorthPoint](https://northpoint.fi?utm_source=github&utm_medium=readme&utm_campaign=northpoint-skills) — a crypto-native growth company. AI-fueled growth, run by an operator.
 
-Eleven skills: the eight marketing-compliance rule packs NorthPoint built and ran internally, plus the MiCA pre-flight checklist, the crypto-CMO AI stack, and the company-context file every pack reads first. All of it free, in full, under MIT.
+Eleven skills: the eight marketing-compliance rule packs NorthPoint built and ran internally, plus the MiCA checklist, the crypto-CMO AI stack, and the company-context file every pack reads first. All of it free, in full, under MIT.
 
 Each skill is one `SKILL.md` — plain Markdown carrying the rules, the judgment notes and the output format. No code, no account, no runtime.
 
@@ -64,18 +64,20 @@ Claude.ai: upload the file under Settings → Capabilities → Skills, or add it
 | Skill | Size | What it does |
 |---|---|---|
 | [`crypto-company-context`](./skills/crypto-company-context/SKILL.md) | context file | Run once per company, first: writes `.agents/crypto-company.md` — jurisdictions, licences, token status, claims inventory — which every other skill reads before it runs. |
-| [`mica-marketing-self-audit-pro`](./skills/mica-marketing-self-audit-pro/SKILL.md) | 40 rules | EU marketing under MiCA Title II–IV + ESMA guidance, with interpretive notes and rewrites. |
-| [`fca-financial-promotions-pro`](./skills/fca-financial-promotions-pro/SKILL.md) | 25 rules | UK financial promotions: s21 FSMA, COBS 4.12A, PERG 8, the Oct-2023 cryptoasset regime. |
-| [`gdpr-marketing-self-audit-pro`](./skills/gdpr-marketing-self-audit-pro/SKILL.md) | 30 rules | GDPR + ePrivacy for marketing: consent, cookie banners, forms, automation flows. |
-| [`sec-retail-communications-pro`](./skills/sec-retail-communications-pro/SKILL.md) | 25 rules | US retail communications: Howey, s17(a), Rule 10b-5, s17(b) anti-touting. |
-| [`mas-marketing-self-audit-pro`](./skills/mas-marketing-self-audit-pro/SKILL.md) | 37 rules | Singapore DPT marketing under the Payment Services Act and MAS PS-G02. |
-| [`vara-marketing-self-audit-pro`](./skills/vara-marketing-self-audit-pro/SKILL.md) | 38 rules | Dubai/UAE promotions under the VARA Marketing Regulations 2023 and the Rulebooks. |
-| [`tge-launch-readiness-pro`](./skills/tge-launch-readiness-pro/SKILL.md) | 28 rules | One multi-jurisdiction pass over a token-launch surface: EU, UK, US, SG, UAE. |
-| [`ad-creative-compliance-pro`](./skills/ad-creative-compliance-pro/SKILL.md) | 32 rules | The visual layer: disclosure prominence, dark patterns, fake UI, platform and app-store bans. |
-| [`mica-marketing-self-audit`](./skills/mica-marketing-self-audit/SKILL.md) | 40 rules | The pre-flight checklist version of the MiCA rules — pass/fail per rule, no interpretive notes. |
+| [`mica-marketing-self-audit-pro`](./skills/mica-marketing-self-audit-pro/SKILL.md) | 40 rules | Crypto marketing in the EU under MiCA (Regulation (EU) 2023/1114), with what national supervisors have published about adverts. |
+| [`fca-financial-promotions-pro`](./skills/fca-financial-promotions-pro/SKILL.md) | 25 rules | Crypto promotions in the UK: section 21 FSMA, the Financial Promotion Order, FCA Handbook COBS 4.12A and the advertising code. |
+| [`gdpr-marketing-self-audit-pro`](./skills/gdpr-marketing-self-audit-pro/SKILL.md) | 30 rules | GDPR and the ePrivacy Directive for marketing: consent, cookies, forms, email, profiling. |
+| [`sec-retail-communications-pro`](./skills/sec-retail-communications-pro/SKILL.md) | 25 rules | Crypto marketing to US consumers: section 17(a) and 17(b) of the Securities Act, Howey, consumer protection, stablecoins. |
+| [`mas-marketing-self-audit-pro`](./skills/mas-marketing-self-audit-pro/SKILL.md) | 29 rules | Crypto marketing in Singapore under MAS Guidelines PS-G02 and Notice PSN08. |
+| [`vara-marketing-self-audit-pro`](./skills/vara-marketing-self-audit-pro/SKILL.md) | 38 rules | Crypto marketing in Dubai under the VARA Marketing Regulations 2024 and the VARA rulebooks. |
+| [`tge-launch-readiness-pro`](./skills/tge-launch-readiness-pro/SKILL.md) | 28 rules | The marketing of a token launch in one pass: EU, UK, US, UAE, Singapore. |
+| [`ad-creative-compliance-pro`](./skills/ad-creative-compliance-pro/SKILL.md) | 32 rules | Pictures, video and app stores: warnings, paid posts, false reviews, and what the ad platforms allow. |
+| [`mica-marketing-self-audit`](./skills/mica-marketing-self-audit/SKILL.md) | 40 rules | The same 40 rules as the MiCA pack, as a short tick list without the notes. |
 | [`crypto-cmo-ai-stack`](./skills/crypto-cmo-ai-stack/SKILL.md) | the stack + 5 rules | The tools used to run crypto marketing solo, the judgment layer on top, and what not to use AI for. |
 
-`mica-marketing-self-audit` and `mica-marketing-self-audit-pro` are not duplicates: the first is the pass/fail pre-flight checklist, the second is the full audit engine with interpretive notes, rewrite patterns and a machine-readable output contract.
+The eight packs hold 247 rules (version 2, 25 December 2026). `mica-marketing-self-audit` adds none: it is the 40 rules of the MiCA pack as a short list, written by `scripts/gen-mica-checklist.mjs`.
+
+Every rule names the text it rests on and says whether that is law, an authority's view, a platform's rule or our own reading. Each pack folder has two lists: `known-texts.csv` (every text the pack cites, with its link and the day we read it) and `never-cite.csv` (texts that do not exist, are out of force or do not say what people claim). Some rules are marked “hold”: we could not open the text ourselves, so open it once before you rely on the rule.
 
 Every pack states, in its own words, that it is an operator-grade heuristic and not legal advice. That line is load-bearing. Do not delete it when you fork.
 

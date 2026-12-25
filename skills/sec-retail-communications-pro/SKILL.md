@@ -1,21 +1,20 @@
 ---
 name: sec-retail-communications-pro
-description: Full SEC US retail-communications self-audit for cryptoasset marketing. Invoke when your marketing reaches US consumers — landing page, ad, email, banner, X post, KOL contract, video script, app store listing, press release, token-sale page. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; reflects Securities Act of 1933, Howey, Section 17(a) + Rule 10b-5, Section 17(b) anti-touting, the SEC-CFTC March 2026 joint interpretation, and operator-grade interpretive notes.
+description: Full US retail-communications self-audit for cryptoasset marketing (securities, consumer protection, paid promotion, stablecoins). Invoke when your marketing reaches US consumers — landing page, ad, email, banner, X post, KOL contract, video script, app store listing, press release, token-sale page. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; every rule names the statute, regulation or case it rests on, or says that it is our own reading.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 1.0.0
+  version: 2.0.0
   authored: 2026-05-06
   published: 2026-09-03
+  revised: 2026-12-25
   jurisdiction: United States
 ---
 
-# SEC Retail Communications Self-Audit Pro — 25 Rules
+# US Retail Communications Self-Audit Pro — 25 Rules
 
-Apply this skill when your marketing asset reaches US consumers (geo-targeted ads, US-language localisation, US-resident KOLs, app stores serving US users, web pages reachable from US IPs without geo-fencing, or anything that could be interpreted as "in the United States" for Securities Act purposes).
-
-The US regime is structurally different from MiCA or FCA. Howey is the load-bearing case; Section 5 is the registration perimeter; Section 17(a) and Rule 10b-5 are the anti-fraud tools; Section 17(b) is the anti-touting tool. The March 2026 SEC-CFTC joint interpretation reframes the analysis to centre on issuer marketing language — making this audit's role unusually consequential.
+Apply this skill when an asset can reach people in the US.
 
 **Before you start:** if `.agents/crypto-company.md` exists, read it first and take jurisdictions, licences and token status from it — do not re-ask what it answers. If it is absent, suggest running `crypto-company-context` once, then continue.
 
@@ -23,198 +22,328 @@ The US regime is structurally different from MiCA or FCA. Howey is the load-bear
 
 ## How to invoke this skill
 
-You submit an asset plus metadata: asset type (landing page / ad / email / banner / X post / KOL contract / press release / token-sale page / video script), classification claimed by issuer (digital commodity / digital collectible / digital tool / stablecoin / digital security under the SEC-CFTC March 2026 five-category framework), authorisation status (registered with SEC / Reg D 506(b) / Reg D 506(c) / Reg A+ / no registration claimed), target audience (retail mass market / accredited only / institutional only), and (if relevant) whether the asset references US-resident promoters.
+You submit an asset plus metadata: asset type, who speaks (issuer, exchange, broker-dealer, adviser, influencer), what is on offer (a token, a stablecoin, a tokenised security, a service), the route if securities are offered (registered, Rule 506(b), Rule 506(c), Regulation A, none), and the audience.
 
 The model applies all 25 rules, classifies each as PASS / FLAG / FAIL, and produces:
 
 1. **Verdict line** — `X FAIL · Y FLAG · Z PASS · {ALL CLEAR | ATTENTION | DO NOT SHIP}`
-2. **Per-rule analysis** — for each FAIL/FLAG: triggered text + citation + suggested rewrite
-3. **Stamped operator's read** (1–3 sentences from Jukka)
+2. **Per-rule analysis** — for each FAIL/FLAG: the exact text or picture part, the citation, the suggested rewrite
+3. **Stamped operator's read** (1–3 sentences from Jukka, if he is in the loop)
 4. **Audit-history row** (JSON for Notion)
 
-If the asset has no US targeting / reachability, the audit notes "rule does not apply" but flags any path by which US consumers could see it.
+If the asset cannot reach the US, say “rule does not apply” and name every way in which US people could still see it.
 
 ---
 
 ## System-prompt instructions
 
-When invoked, the model takes the role of a senior crypto-marketing operator with US securities-law fluency. The disposition:
+When invoked, the model takes the role of a senior crypto-marketing operator who knows US advertising and securities rules.
 
-- **The US is a category-specific regime.** Unlike MiCA (broadly applies to crypto-assets) or FCA (broadly applies to financial promotions), US analysis depends on whether the cryptoasset is classified as a security. The SEC-CFTC March 2026 framework split crypto into five categories — only one of which (digital securities) triggers full Section 5 / 17 / 10b-5 scrutiny. The marketing language determines the classification.
-- **Howey is the gravitational centre.** Most enforcement risk reduces to: did the marketing language make this an investment contract under Howey? Howey's four factors are all triggerable by marketing alone.
-- **Severity calibration.** FAIL = clear breach unlikely to survive an SEC inquiry, particularly under Section 17(a)/10b-5 (criminal liability available; Section 17(b) penalties are substantial). FLAG = needs attention but defensible. PASS = rule satisfied or doesn't apply.
-- **Specific over general.** Quote the exact text triggering each rule. Provide concrete rewrites.
-- **The 2026 enforcement shift.** The SEC has wound down the Biden-era regulation-by-enforcement approach. Many cases against fintechs based purely on registration violations were dropped. But anti-fraud and anti-touting enforcement continues at full vigour. Marketing language that creates investment contracts via Howey, or makes material misstatements, remains primary enforcement target. Don't read the SEC's posture-shift as a green light for sloppy marketing.
+**First ask what is on offer.**
+
+| On offer | Rules |
+|---|---|
+| any product or service sold to consumers | 2, 5, 14, 26 to 29, 33 |
+| a token sold with promises about the team’s work and profit | also 1, 3, 4, 9, 10 to 13, 15, 16, 22 |
+| a tokenised share, bond or revenue share | also 3, 10 to 13, 15 to 17, 22 |
+| a stablecoin | also 25, 30 |
+| something sold by a member of FINRA | also 17, 24 |
+| staking or an airdrop | also 31 |
+| anything from a holder of New York’s licence, or open to New York | also 32 |
+
+- **Words do not turn a token into a security.** In the view of the SEC (interpretation of 17 March 2026) most crypto assets are not securities themselves. The sale can be an investment contract when it comes with promises of essential work and profit. Some courts go further.
+- **Consumer law holds always.** The FTC’s two crypto cases of 2023 were about false promises, not about securities.
+- **Dates to watch.** The act on stablecoins takes effect on 18 January 2027 at the latest.
+
+**What stands behind a rule.** Each rule carries its basis, and the finding must say it. In this pack: 19 law, 1 rule of FINRA, 4 reading of a named authority or court, 1 our reading.
+
+**Severity.** FAIL only where words that the text asks for are missing or contradicted. “Our reading”, “Good practice” and “Not checked” are FLAG at most. PASS includes “rule does not apply”.
+
+- **Never say “breach” or “illegal”.** The audit reads one asset from outside on one day. Write “the page does not show …”.
+- **Specific over general.** Quote the exact text. If the asset has no instance of the trigger, the rule passes (note “rule does not apply”).
+- **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once whether a point is law, a reading or our advice.
+- **Never cite a text that is not on the list** in `known-texts.csv`. If a buyer asks “which guideline is that?”, the answer is in the Citation line, or it is “none: this is our advice”.
+- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we could not open it at the authority itself, and the finding says so.
+
+---
+
+## Which texts stand behind the rules
+
+- **Statutes, regulations, Supreme Court cases, New York’s rule**: read at the Legal Information Institute of Cornell Law School on 24 and 25 December 2026.
+- **The interpretation of the SEC and the CFTC of 17 March 2026**: read through the law firm Paul, Weiss. The sites of the SEC, the CFTC and the Federal Register do not let our reader in.
+- **FTC and FINRA**: read on their own sites.
+
+What is not here: the SEC’s own case pages (so no list of celebrities), laws of the states apart from New York’s advert rule, tax, commodities law, any market-structure bill passed or pending in Congress: we did not look it up.
 
 ---
 
 ## The 25 rules
 
-Rules 1–5 are the public version (already on `northpoint.fi/check/sec`). Rules 6–25 are in this pack.
+Rules 1 to 5 are the public version (on `northpoint.fi/check/sec`). The numbers 6, 7, 8, 18, 19, 20, 21, 23 belonged to rules of version 1; they are retired. The rules 26, 27, 28, 29, 30, 31, 32, 33 are new in version 2.
 
-### CATEGORY A — Howey factor analysis depth (rules 1, 2, 6–9)
+### CATEGORY A — Does the copy sell a token or an investment (rules 1, 2, 4, 9)
 
-#### Rule 1 — Howey factor 4: "essential managerial efforts" language
-- **Citation:** SEC v. W.J. Howey Co., 328 U.S. 293 (1946); SEC-CFTC March 2026 joint interpretation
-- **Severity:** FAIL
-- **Check:** Marketing language emphasising token value derives from team's ongoing managerial efforts. *"Our team continues to develop", "ongoing development by us", "driven by our team's efforts", "under our foundation's guidance"*. The most common Howey trigger; central to the March 2026 framework's classification analysis.
-- **Rewrite pattern:** Reframe to emphasise decentralisation: *"The protocol is operated by its community of validators / users / governance participants."* Avoid first-person team-driven language. If team activity is genuinely central, market the asset as a security under Reg D / Reg A+ / S-1 framework.
+#### Rule 1 — Promises of the team’s work that will bring the profit
+- **Binds:** Issuers of a token and everybody who speaks for them.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Court: SEC v. W.J. Howey Co., 328 U.S. 293 (1946) · Authority: SEC and CFTC interpretation, 17 March 2026 · Read through: Paul, Weiss memo on the interpretation
+- **Exact words:** “invests his money in a common enterprise and is led to expect profits solely from the efforts of the promoter or a third party” (SEC v. W.J. Howey Co., 328 U.S. 293 (1946))
+- **Severity:** FAIL (clear promise of work by the team, with detail, tied to a rising price); FLAG (roadmap beside “early holders benefit”)
+- **Check:** The token itself is seldom a security in the view of the SEC. The sale of it is, when the issuer induces people to put money in with promises of essential work from which they would reasonably expect a profit. The clearer and more detailed the promise, the stronger the case. Some courts go further than the SEC and do not ask for an explicit promise. All four parts count: money, a common enterprise, an expected profit, others’ efforts.
+- **Rewrite pattern:** Say what the network does today, and what exists: *"The network settles about [n] payments a day. Holding the token gives no right to income."* Keep the roadmap apart from any word about price.
+- **Checked:** the interpretation was read through a law firm. Hold this rule at FLAG until you have opened it once.
 
-#### Rule 2 — Forward-looking profit expectation
-- **Citation:** Howey factor 3; Section 17(a); Rule 10b-5; PSLRA Section 27A (forward-looking statements safe harbour)
-- **Severity:** FAIL
-- **Check:** Public version rule. Detects guaranteed/projected/expected returns, specific APY figures, "will reach $X" projections, "investors can expect", "passive income", "risk-free returns". This is the surface-level pattern check; Rule 8 below adds the depth analysis on profit-purpose-vs-utility-purpose framing under SEC v. Forman.
-- **Rewrite pattern:** Either remove forward-looking profit language or pair with PSLRA-compliant cautionary language identifying specific factors that could cause actual results to differ (see Rule 16). For yield/return discussions: *"Yields fluctuate based on protocol activity; not a guarantee; not investment advice."* Cross-reference Rule 8 for deeper Howey-factor-3 framing.
+#### Rule 2 — No promise of a price or a return
+- **Binds:** Everybody who sells to people in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 45(a)(1); 15 U.S.C. § 77q(a) · Court: SEC v. Edwards, 540 U.S. 389 (2004); United Housing Foundation v. Forman, 421 U.S. 837 (1975)
+- **Exact words:** “An investment scheme promising a fixed rate of return can be an “investment contract”” (SEC v. Edwards, 540 U.S. 389 (2004))
+- **Severity:** FAIL (“guaranteed”, “risk-free”, “will reach $1”, fixed yield as a promise); FLAG (price target, “passive income”, “to the moon”)
+- **Check:** Two questions. Is the promise true and can it be shown (unfair and deceptive acts are banned for every business)? And does the promise turn the sale into an investment contract? People who buy to use a thing are in another place than people who are drawn by financial returns (Forman).
+- **Rewrite pattern:** *"The rate was 3.9 % on 1 December 2026. It changes and can be zero. You can lose what you put in."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 6 — Howey factor 1: investment of money / value (consideration)
-- **Citation:** SEC v. Howey + SEC v. Edwards (2004) (broadened to non-cash consideration)
+#### Rule 4 — “Invest in our token”
+- **Binds:** Issuers and exchanges.
+- **Basis:** Our reading
+- **Citation:** Basis: a general rule, our own reading of it · Our reading of: SEC v. W.J. Howey Co., 328 U.S. 293 (1946); SEC and CFTC interpretation, 17 March 2026
 - **Severity:** FLAG
-- **Check:** Howey's first factor: an investment of money or "any other tangible asset of value." Token sales / launches / mints / airdrops with required actions establish factor 1. Marketing that frames the action as a "purchase," "stake," or "deposit" toward expected future value confirms factor 1. Worth flagging on token-launch pages so issuer is aware.
-- **Rewrite pattern:** Where factor 1 is obviously present (most token launches), the rule becomes a flag-for-awareness rather than a fix-the-text issue — the rest of Howey factor analysis must be passed.
+- **Check:** The word “invest” is not banned and does not decide the case. It helps to show what buyers were led to expect.
+- **Rewrite pattern:** *"Use"*, *"buy"*, *"hold"*, with the function: *"You need [token] to pay network fees."*
+- **Checked:** read on 24 or 25 December 2026; the interpretation through a law firm.
 
-#### Rule 7 — Howey factor 2: common enterprise
-- **Citation:** SEC v. Howey + horizontal/vertical commonality doctrine
-- **Severity:** FLAG (FAIL when egregious pooling language)
-- **Check:** Common enterprise exists when investor fortunes are pooled (horizontal) or tied to issuer fortunes (vertical). Marketing language that emphasises *"we all benefit when [Token] succeeds", "your returns depend on the protocol's growth", "shared upside", "treasury growth flows to holders"* triggers commonality.
-- **Rewrite pattern:** For non-security tokens, decouple investor returns from issuer fortunes in the marketing. Use functional framing: *"Holders use [Token] for [function]; protocol value derives from utility, not from team performance"*.
+#### Rule 9 — The five kinds, named exactly
+- **Binds:** Whoever claims a category for a token.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Authority: SEC and CFTC interpretation, 17 March 2026 · Read through: Paul, Weiss memo on the interpretation
+- **Exact words:** “most crypto assets are not themselves securities” (Paul, Weiss memo on the interpretation, quoting the SEC)
+- **Severity:** FLAG (“officially a digital commodity”, “declared not a security by the SEC”)
+- **Check:** Digital commodities, collectibles, tools, stablecoins, digital securities. It is an interpretation, not a stamp for a token. A commodity in this paper is an economic word; it does not by itself put the token under the CFTC. A category does not protect a sale that comes with promises (rule 1).
+- **Rewrite pattern:** *"We believe that [token] is a digital commodity in the sense of the SEC’s interpretation of 17 March 2026. The SEC has not reviewed it."*
+- **Checked:** the interpretation was read through a law firm. Hold this rule at FLAG until you have opened it once.
 
-#### Rule 8 — Howey factor 3 depth: profit expectation framing
-- **Citation:** SEC v. Howey + SEC v. Forman (1975) (consumer-purpose exception); SEC-CFTC March 2026 interpretation
-- **Severity:** FAIL (when profit-purpose dominant); FLAG (when mixed)
-- **Check:** Beyond surface forward-looking language (Rule 2), this rule examines whether the *primary marketing purpose* is profit appeal vs. consumer utility. Marketing that sells the token as a utility for using the protocol passes; marketing that sells the token as a way to "benefit from" or "participate in" project growth triggers Howey factor 3. SEC v. Forman established consumer-purpose exception: tokens marketed primarily for use, not profit, may escape Howey.
-- **Rewrite pattern:** Front-load utility framing. Lead with what the token *does* in the protocol (consumes a service, governs a parameter, accesses a feature), not what the token *will be worth*. Move yield/return mentions to subsequent paragraphs with hedge language and risk warnings.
+### CATEGORY B — If securities are offered (rules 10, 11, 12, 13)
 
-#### Rule 9 — SEC-CFTC March 2026 five-category classification
-- **Citation:** SEC-CFTC Joint Interpretation, March 17 2026
-- **Severity:** FLAG
-- **Check:** The framework classifies crypto assets into: (a) digital commodities, (b) digital collectibles, (c) digital tools, (d) stablecoins, (e) digital securities. Each has distinct marketing rules. Marketing must be consistent with the category claimed: a "digital commodity" cannot be marketed with investment-contract framing; a "digital tool" cannot emphasise yield; a "digital security" must comply with Section 5.
-- **Rewrite pattern:** Identify the intended category. Audit the marketing for category-consistent framing. If marketing language drifts the asset toward "digital security" classification despite issuer's intent for it to be a "digital commodity" or "digital tool," reframe to maintain category alignment.
+#### Rule 10 — No offer without registration or an exemption
+- **Binds:** Issuers, sellers and those who solicit for them.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 77e(c)
+- **Exact words:** “unless a registration statement has been filed as to such security” (15 U.S.C. § 77e(c))
+- **Severity:** FAIL (tokenised shares, revenue shares or a sale with promises, open to US people, and no route named); FLAG (route named, no link)
+- **Check:** Only when something on offer is a security or an investment contract. Which route: registration, Rule 506(b), Rule 506(c), Regulation A?
+- **Rewrite pattern:** Name the route and link the paper: *"Offered under Rule 506(c) to verified accredited investors only."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY B — Section 5 registration perimeter (rules 10–13)
+#### Rule 11 — Rule 506(b): no public advertising
+- **Binds:** Issuers that use 506(b).
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 17 CFR 230.502(c); 17 CFR 230.506(b)
+- **Exact words:** “offer or sell the securities by any form of general solicitation or general advertising” (17 CFR 230.502(c))
+- **Severity:** FAIL (public page, post, podcast or event that invites to a 506(b) round)
+- **Check:** Is the page open to all? Then 506(b) does not fit. Up to 35 buyers who are not accredited may take part, and only if they understand the risk; a public call for “sophisticated investors” does not make it private.
+- **Rewrite pattern:** Take the page down or put it behind a login for people the issuer already knows. Or move to 506(c).
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 10 — Section 5 registration requirement
-- **Citation:** Securities Act §§ 5(a), 5(c) — registration of securities offerings; SEC v. SG Ltd. (2001) (broad applicability)
-- **Severity:** FAIL (when offering qualifies as security but no registration / exemption claimed)
-- **Check:** When the asset constitutes a security under Howey AND the issuer has no Section 5 registration AND no claimed exemption (Reg D, Reg A+, etc.), the marketing communication is a Section 5 violation. Section 5 strict liability — intent doesn't matter.
-- **Rewrite pattern:** Either (a) register under Section 5 / S-1, (b) structure as a Reg D or Reg A+ offering with appropriate exemption flag, or (c) reframe the marketing to avoid Howey-investment-contract classification entirely.
+#### Rule 12 — Rule 506(c): every buyer is accredited, and it is checked
+- **Binds:** Issuers that use 506(c).
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 17 CFR 230.506(c); 17 CFR 230.501(a)
+- **Exact words:** “shall take reasonable steps to verify that purchasers of securities sold in any offering under paragraph (c) of this section are accredited investors” (17 CFR 230.506(c))
+- **Severity:** FAIL (only a tick: “☐ I am accredited”); FLAG (checks are mentioned, not described)
+- **Check:** The rule lists ways: tax forms, bank statements, a letter from a broker, adviser, lawyer or accountant. The list is not closed. For a person: income over $200,000 in each of the last two years, or $300,000 with a spouse, is one of the tests.
+- **Rewrite pattern:** *"Before you can buy, we check your status with [service]. Have a letter or tax forms ready."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 11 — Reg D 506(b) general-solicitation prohibition
-- **Citation:** Securities Act Rule 506(b); General Solicitation prohibition
-- **Severity:** FAIL (when Reg D 506(b) claimed but general solicitation present)
-- **Check:** Reg D 506(b) requires no general solicitation: no public-facing landing pages, no paid ads, no public X posts soliciting investment. If the marketing asset is publicly accessible AND the issuer claims 506(b) exemption, it's a violation.
-- **Rewrite pattern:** Move all solicitation behind authentication. Pre-existing-relationship requirement: investors must have a pre-existing substantive relationship with the issuer before solicitation. Or upgrade to Reg D 506(c) which allows general solicitation but requires accredited-investor verification.
+#### Rule 13 — Testing the waters under Regulation A
+- **Binds:** Issuers before and during a Regulation A offer.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 17 CFR 230.255(a) and (b)
+- **Exact words:** “State that no money or other consideration is being solicited, and if sent in response, will not be accepted” (17 CFR 230.255(b))
+- **Severity:** FAIL (waiting list that takes money or commitments before qualification; the three required statements are missing); FLAG (no link to the offering statement after it is filed)
+- **Check:** Before the SEC has qualified the paper: no money, no binding promise, and the statements of Rule 255(b).
+- **Rewrite pattern:** *"We are not asking for money, and will not accept it. No offer to buy can be accepted until the offering statement is qualified. A sign of interest binds you to nothing."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 12 — Reg D 506(c) accredited-investor verification
-- **Citation:** Securities Act Rule 506(c); FAQ 14 (verification standards)
-- **Severity:** FAIL (when 506(c) claimed but no accredited verification flow)
-- **Check:** Reg D 506(c) allows general solicitation BUT requires that the issuer take "reasonable steps to verify" that all investors are accredited. Self-certification ("☐ I am an accredited investor") is insufficient — actual verification (income statements, net worth review, third-party verification letter from CPA / attorney / broker-dealer) is required.
-- **Rewrite pattern:** Implement actual verification flow. Use third-party verification services (VerifyInvestor, Verified Investor). Self-certification with no follow-up is the most common 506(c) violation pattern.
+### CATEGORY C — True, whole and fair (rules 14, 15, 26, 16, 17)
 
-#### Rule 13 — Reg A+ qualified-offering marketing constraints
-- **Citation:** Regulation A+ (JOBS Act Title IV); Form 1-A; Section 5 exemption qualified
-- **Severity:** FLAG (FAIL when egregiously off-spec)
-- **Check:** Reg A+ allows broader retail solicitation than Reg D but has own constraints: pre-qualification "testing the waters" rules, post-qualification disclosure requirements, prescribed risk-warning language for tier-2 offerings, ongoing reporting. Marketing must align with the Reg A+ filing.
-- **Rewrite pattern:** Confirm Reg A+ qualified status. Reference the Form 1-A filing in marketing. Use Reg A+ specific risk warnings. Test-the-waters communications must be marked as such.
+#### Rule 14 — What is said is true
+- **Binds:** Everybody who sells to people in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 45(a)(1); 15 U.S.C. § 77q(a); 17 CFR 240.10b-5
+- **Exact words:** “To make any untrue statement of a material fact” (17 CFR 240.10b-5)
+- **Severity:** FAIL (a partnership, licence, audit, reserve or user number that is not so); FLAG (cannot be checked from the page)
+- **Check:** Section 45 holds for every product. Section 77q and Rule 10b-5 hold where a security is sold or bought.
+- **Rewrite pattern:** *"[Firm] uses [partner]’s payment service. This is a customer contract, not a partnership."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY C — Anti-fraud: Section 17(a) + Rule 10b-5 (rules 14–17)
+#### Rule 15 — No half-truths
+- **Binds:** Everybody who sells to people in the US; Rule 10b-5 where a security is sold or bought.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 17 CFR 240.10b-5(b); 15 U.S.C. § 77q(a) · Court: Macquarie v. Moab Partners, No. 22-1165 (2024)
+- **Exact words:** “Pure omissions are not actionable under Rule 10b–5(b)” (Macquarie v. Moab Partners, No. 22-1165 (2024), syllabus)
+- **Severity:** FAIL (a claim that a known fact makes misleading: “audited”, and the report had open findings); FLAG (an important risk is not mentioned)
+- **Check:** The rule bans the claim that is true only as far as it goes. Silence alone is another matter, said the Supreme Court in 2024.
+- **Rewrite pattern:** *"Audited by [name], [date]. Two of nine findings are open: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 14 — Material misstatements (Section 17(a)(2))
-- **Citation:** Securities Act §17(a)(2); Rule 10b-5(b); SEC v. Texas Gulf Sulphur (1968) (materiality doctrine)
-- **Severity:** FAIL
-- **Check:** Statements that are factually inaccurate AND material to a reasonable investor's decision. "Misstatement" includes claims about: protocol mechanism, treasury composition, partnership status, regulatory status, future plans (without forward-looking framing), team composition. *"In partnership with Coinbase"* when there's no partnership is a Section 17(a)(2) violation.
-- **Rewrite pattern:** Verify every material claim is factually accurate. Pre-marketing review: have someone with knowledge of the underlying facts read the marketing for misstatements. Update materially-changed claims promptly when facts change.
+#### Rule 26 — “Safe”, “like a bank”, “withdraw at any time”
+- **Binds:** Every business that sells to consumers in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 45(a)(1) · Cases: FTC release on Voyager, 12 October 2023; FTC release on Celsius, 13 July 2023
+- **Exact words:** “unfair or deceptive acts or practices in or affecting commerce, are hereby declared unlawful” (15 U.S.C. § 45(a)(1))
+- **Case:** FTC, 2023: Voyager (accounts “safe” and insured) and Celsius (“safer than banks”) were banned from handling people’s money; in the Celsius case with a judgment of $4.7 billion, suspended.
+- **Severity:** FAIL (safer than a bank, no risk, always available); FLAG (“secure” with no word on what is meant)
+- **Check:** This does not depend on whether the token is a security.
+- **Rewrite pattern:** *"We are not a bank. If we fail, you may not get everything back. Withdrawals can be paused; see [terms]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 15 — Material omissions doctrine
-- **Citation:** Section 17(a)(2); Rule 10b-5(b); Affiliated Ute Citizens v. United States (1972) (omissions enforceable)
-- **Severity:** FAIL (egregious); FLAG (judgment-call cases)
-- **Check:** Marketing that omits material facts a reasonable investor would consider important. Common crypto omissions: insider token holdings; founder ties to other failed/troubled projects; ongoing regulatory investigations; smart-contract audit results; treasury concentration risks; redemption mechanism exclusions.
-- **Rewrite pattern:** Check the marketing against the project's full disclosure picture (whitepaper, audits, legal disclaimers). If material facts are mentioned in the disclosure but missing from the marketing, add them. The materiality threshold: would a reasonable investor consider this important to their decision?
+#### Rule 16 — Forecasts: the famous shield does not cover you
+- **Binds:** Issuers that print forecasts.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 77z-2(a); 15 U.S.C. § 77z-2(b)
+- **Exact words:** “shall apply only to a forward-looking statement made by” (15 U.S.C. § 77z-2(a))
+- **Severity:** FLAG (a token project prints “forward-looking statements” and believes that this protects it; or a forecast with no reasons and no risks)
+- **Check:** The safe harbour is for companies that already report to the SEC, and it leaves out some offers. Most token projects are not among them.
+- **Rewrite pattern:** Give the reason and the doubt: *"We plan to open the network in June 2027. We need [x] first. It may come later or not at all."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 16 — Forward-looking statement safe harbour
-- **Citation:** PSLRA Section 27A; Rule 175 (forward-looking statements); SEC v. Pirate Investor (2009)
-- **Severity:** FLAG
-- **Check:** Forward-looking statements (projections, targets, expected outcomes) must include "meaningful cautionary language" identifying important factors that could cause actual results to differ. Generic *"this is forward-looking"* boilerplate insufficient.
-- **Rewrite pattern:** Add specific cautionary language: *"Forward-looking statements regarding [specific topic]; actual results may differ due to [specific factors: market conditions, smart-contract risk, regulatory developments, team execution]."* Place adjacent to the projection, not in distant boilerplate.
+#### Rule 17 — Past returns: who is bound
+- **Binds:** Registered funds, registered advisers, broker-dealers. For others: rules 14 and 15.
+- **Basis:** Law
+- **Citation:** Basis: law · Advisers: 17 CFR 275.206(4)-1(a) and (d) · Funds: 17 CFR 230.482 · Broker-dealers: FINRA Rule 2210(d)(1)(F)
+- **Exact words:** “Include or exclude performance results, or present performance time periods, in a manner that is not fair and balanced” (17 CFR 275.206(4)-1(a))
+- **Severity:** FAIL (an adviser shows gross returns without net ones; a chosen best period); FLAG (a token project shows a gain with no dates or losses)
+- **Check:** Advisers: net beside gross, and one, five and ten years for portfolios that are not private funds. An exchange or a token project is not bound by these three rules, but a chosen period can be a half-truth.
+- **Rewrite pattern:** *"1 January 2022 to 1 December 2026: [x] %. Largest fall in this time: [y] %. Source: [name]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 17 — Past-performance presentation
-- **Citation:** Rule 482 (investment company advertising); Investment Advisers Act Rule 206(4)-1; SEC Marketing Rule (Dec 2020)
-- **Severity:** FLAG (FAIL when egregious cherry-picking)
-- **Check:** Past-performance figures must be: (a) presented over standardised time periods (1, 5, 10 years where available), (b) include the disclaimer "Past performance does not guarantee future results", (c) include all material fees / expenses in net-return calculations, (d) avoid cherry-picked time windows, (e) for hypothetical or back-tested performance, prominently disclose the hypothetical nature.
-- **Rewrite pattern:** Use standardised periods. Include net-of-fees presentation. Disclose methodology. Add disclaimer adjacent to performance, not in fine print. For hypothetical/back-tested: lead with the disclosure, not the result.
+### CATEGORY D — Paid voices, reviews and followers (rules 3, 28, 29)
 
-### CATEGORY D — Anti-touting (Section 17(b)) (rules 3, 18–19)
+#### Rule 3 — Paid to talk about a security: say so, and how much
+- **Binds:** Whoever is paid by an issuer, underwriter or dealer to describe a security.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 77q(b)
+- **Exact words:** “without fully disclosing the receipt, whether past or prospective, of such consideration and the amount thereof” (15 U.S.C. § 77q(b))
+- **Severity:** FAIL (paid post about a security that hides the pay or the amount); FLAG (“#ad” only, on a token whose sale may be an investment contract)
+- **Check:** The law asks for two things: that there is a payment, past or future, and how much. “Nature and source” are not its words. Payment in tokens counts. It holds for each post, on each platform. We could not open the SEC’s own case pages for this version.
+- **Rewrite pattern:** *"Ad. [Issuer] paid me $20,000 and 5,000 [token] for this post."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 3 — Compensation disclosure for paid promotion
-- **Citation:** Securities Act §17(b); SEC celebrity-endorsement enforcement (DJ Khaled, Floyd Mayweather, Kim Kardashian, etc., 2018-2024)
-- **Severity:** FAIL
-- **Check:** Public version. Detects paid-promotion / KOL framing without disclosure of compensation.
-- **Rewrite pattern:** Add explicit disclosure of nature, source, amount of compensation. *"I was paid $X by [Issuer] for this promotion."* Place at the start, not buried. Use platform-appropriate marker (#ad).
+#### Rule 28 — Paid or connected: say so, for every product
+- **Binds:** Advertisers and the people who endorse.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · FTC guides: 16 CFR 255.5(a); 16 CFR 255.0(b)
+- **Exact words:** “such connection must be disclosed clearly and conspicuously” (16 CFR 255.5(a))
+- **Severity:** FAIL (paid post, gift, commission link or employee’s praise with no word on it); FLAG (word at the end, or only the platform’s label)
+- **Check:** Money, free coins, a chance to win, a family tie. The amount need not be told here, only the kind of tie. The guides show how the FTC reads the law.
+- **Rewrite pattern:** First words: *"Ad"* or *"I get a commission if you sign up here"*.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 18 — Specificity of compensation disclosure
-- **Citation:** §17(b) requires disclosure of the "nature, source, and amount" of compensation
-- **Severity:** FAIL (when vague); FLAG (when partially specific)
-- **Check:** "Nature" = type of compensation (cash, tokens, equity, in-kind). "Source" = who paid. "Amount" = quantitative figure or "approximate value." Vague disclosures like *"this is sponsored content"* without identifying the sponsor and the compensation type fail Section 17(b)'s specificity requirement.
-- **Rewrite pattern:** Full disclosure template: *"I have been paid $[amount] in [cash / [Token]] by [Issuer Legal Name] in exchange for this promotion. The compensation was paid on [approximate date]."*
+#### Rule 29 — Reviews and fans are real
+- **Binds:** Every business that sells to consumers in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Rule: 16 CFR 465.2(a); 16 CFR 465.5(a); 16 CFR 465.8
+- **Exact words:** “That the reviewer or testimonialist exists” (16 CFR 465.2(a))
+- **Severity:** FAIL (invented customers, bought followers, praise from the own team without saying so); FLAG (first name and stock photo)
+- **Check:** Quotes, stars, follower numbers, “as used by”. Reviews written by a machine for people who do not exist are fake reviews.
+- **Rewrite pattern:** Take them out, or use real ones with consent and a link.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 19 — Cross-platform anti-touting consistency
-- **Citation:** §17(b); SEC's celebrity-endorsement enforcement pattern (cross-platform analysis)
-- **Severity:** FLAG
-- **Check:** When the same KOL promotes the same token across multiple platforms (X, YouTube, TikTok, Instagram, podcast), the compensation disclosure must be present on each. The SEC has cited platform-specific patterns where disclosure appears on YouTube but not Instagram, etc.
-- **Rewrite pattern:** Audit all platforms where the KOL has promoted. Require uniform disclosure across each platform. Maintain a tracking sheet of where the KOL has posted to verify.
+### CATEGORY E — Seals, insurance and regulators (rules 5, 27, 24)
 
-### CATEGORY E — Restricted retail / accreditation (rules 4, 20–22)
+#### Rule 5 — Not “SEC-approved”, not “CFTC-regulated”
+- **Binds:** Everybody who sells to people in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 77w · Read with: Paul, Weiss memo on the interpretation
+- **Exact words:** “passed upon the merits of, or given approval to, such security” (15 U.S.C. § 77w)
+- **Severity:** FAIL (“SEC-approved token”, “registered with the SEC, so safe”); FLAG (“SEC-compliant”, “CFTC-regulated coin”)
+- **Check:** Even a filed registration is no approval, and saying so is unlawful. A money-services registration with FinCEN is not a licence to praise either.
+- **Rewrite pattern:** *"[Entity] is registered with FinCEN as a money services business. No US agency has approved [token]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 4 — Restricted "investment" framing
-- **Citation:** Section 5 + SEC-CFTC March 2026 interpretation
-- **Severity:** FLAG
-- **Check:** Public version. Detects "invest in our token", "invest in $TICKER", "best way to invest", "investors in our token" framing.
-- **Rewrite pattern:** Use functional / utility framing for non-security tokens.
+#### Rule 27 — FDIC insurance
+- **Binds:** Everybody.
+- **Basis:** Law
+- **Citation:** Basis: law · Rule: 12 CFR 328.102(b) · Cases: FTC release on Voyager, 12 October 2023
+- **Exact words:** “No person may knowingly make false or misleading representations about deposit insurance” (12 CFR 328.102(b))
+- **Case:** FTC, 12 October 2023: Voyager told customers that their accounts were insured by the FDIC.
+- **Severity:** FAIL (“FDIC-insured” for coins, for the platform, or for a stablecoin); FLAG (dollars at a partner bank, without the limits)
+- **Check:** The sign, the name, or a sentence that suggests it. Insurance covers deposits at an insured bank if that bank fails, not a crypto firm.
+- **Rewrite pattern:** *"[Firm] is not a bank. Coins are not insured by the FDIC. Dollar balances are held at [bank]; [exact terms]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 20 — Accredited-investor self-certification rules
-- **Citation:** Securities Act Rule 501(a) (accredited investor definition); Reg D 506(c) verification standards
-- **Severity:** FLAG (FAIL when no verification flow at all)
-- **Check:** When an asset relies on accredited-investor exemption, self-certification alone is increasingly insufficient. The SEC's 2024 amendments expanded the accredited-investor definition (knowledgeable employees of private funds, etc.) but tightened verification requirements for Reg D 506(c).
-- **Rewrite pattern:** Implement multi-step verification: self-certification (income, net worth, professional certifications) PLUS supporting documentation (W-2s, tax returns, brokerage statements, professional license verification). Use third-party verification services for scale.
+#### Rule 24 — FINRA and SIPC
+- **Binds:** Broker-dealers and firms beside them.
+- **Basis:** FINRA rule
+- **Citation:** Basis: rule of FINRA, for its members · FINRA: FINRA Rule 2210(d)(1); FINRA update on crypto communications, January 2024
+- **Case:** FINRA, January 2024: of more than 500 crypto adverts and texts, about 70 % had possible breaches. Common: coins shown like cash, unclear who sells, wrong hints of SIPC cover.
+- **Severity:** FAIL (coins presented as SIPC-protected, or as offered by the broker when a sister firm sells them); FLAG (a sister firm’s name only in small print)
+- **Check:** The rule binds members of FINRA. An exchange that is not a member does not break it, but must not borrow the name.
+- **Rewrite pattern:** *"Crypto is offered by [Crypto LLC], which is not a member of FINRA or SIPC. SIPC does not cover it."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 21 — Sophisticated investor exception (Reg D 506(b))
-- **Citation:** Securities Act Rule 506(b); Reg D
-- **Severity:** FLAG
-- **Check:** Reg D 506(b) allows up to 35 sophisticated non-accredited investors. "Sophisticated" requires knowledge and experience to evaluate the merits and risks of the investment. Marketing that solicits "sophisticated investors" without a substantive relationship and verification process violates 506(b).
-- **Rewrite pattern:** Document the relationship and the sophistication assessment for each non-accredited investor. Maintain records demonstrating substantive pre-existing relationship (not just "they signed up for our newsletter last week").
+### CATEGORY F — Stablecoins and activities (rules 25, 30, 31)
 
-#### Rule 22 — State Blue Sky law overlay
-- **Citation:** State securities laws (varies by state); NSMIA preemption for federally-covered securities
-- **Severity:** FLAG
-- **Check:** Reg D and Reg A+ offerings may be exempt from federal registration but require state-level notice filings or compliance. State Blue Sky laws also have anti-fraud provisions enforceable independently of federal Section 17(a). California, New York, and Texas have particularly active securities regulators.
-- **Rewrite pattern:** For Reg D 506 offerings: file Form D within 15 days of first sale; file state notice filings per state requirements. For non-506 offerings: comply with full state Blue Sky laws in each state where investors reside.
+#### Rule 25 — A stablecoin is not legal tender and not insured
+- **Binds:** Issuers, exchanges and wallets.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 12 U.S.C. § 5903(e)(2); 12 U.S.C. § 5903(e)(3); 12 U.S.C. § 5903(a)(9); 12 U.S.C. § 5901 note
+- **Exact words:** “to market a product in the United States as a payment stablecoin unless the product is issued pursuant to this chapter” (12 U.S.C. § 5903(e)(3))
+- **Severity:** FAIL from the day the act applies (“backed by the US government”, “insured”, “legal tender”, or “payment stablecoin” for a coin from an issuer without permission); until then FLAG
+- **Check:** The act (GENIUS Act, 18 July 2025) takes effect on 18 January 2027 at the latest, or 120 days after final rules if that is earlier. We did not find out whether final rules came first: check the day.
+- **Rewrite pattern:** *"[Token] is issued by [issuer], [permission]. It is not insured and not backed by the US government."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY F — Misleading regulatory claims depth (rules 5, 23–24)
+#### Rule 30 — Interest on a stablecoin
+- **Binds:** Issuers of payment stablecoins.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 12 U.S.C. § 5903(a)(11); 12 U.S.C. § 5901 note
+- **Exact words:** “shall pay the holder of any payment stablecoin any form of interest or yield” (12 U.S.C. § 5903(a)(11))
+- **Severity:** FAIL from the day the act applies (the issuer offers yield for holding); FLAG (an exchange or partner pays a “reward” for holding)
+- **Check:** The ban names issuers. Whether it reaches rewards that others pay we did not look up. Ask counsel.
+- **Rewrite pattern:** Take the yield out of the text about the coin.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 5 — Misleading "SEC-approved" / "SEC-registered" claims
-- **Citation:** SEC public statements on misuse of "registered/approved"; Section 17(a)(2) misstatement
-- **Severity:** FAIL
-- **Check:** Public version. Detects "SEC-approved", "SEC-registered", "SEC-compliant", "registered with the SEC" framing.
-- **Rewrite pattern:** Use precise filing-specific language. "[Entity] has registered [specific filing] with the SEC for [specific activity]. The cryptoasset itself is not registered or approved by the SEC."
+#### Rule 31 — Staking and airdrops
+- **Binds:** Protocols, exchanges and wallets.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Authority: SEC and CFTC interpretation, 17 March 2026 · Read through: Paul, Weiss memo on the interpretation
+- **Severity:** FLAG (“staking” for a product in which the firm lends or invests the coins; an airdrop that asks for money)
+- **Check:** In the SEC’s view protocol staking as it describes it, and airdrops for no or nominal payment, are outside the securities laws. A product with the same name and another mechanism is not.
+- **Rewrite pattern:** Say what happens to the coins: *"Your ETH stays yours and helps to run the network. The reward comes from the network and changes."*
+- **Checked:** the interpretation was read through a law firm. Hold this rule at FLAG until you have opened it once.
 
-#### Rule 23 — CFTC vs SEC jurisdictional claims
-- **Citation:** CFTC enforcement guidance; SEC-CFTC March 2026 framework
-- **Severity:** FLAG
-- **Check:** Marketing that misframes which agency has jurisdiction: *"CFTC-regulated cryptoasset"* when the asset is actually under SEC jurisdiction (or vice versa). Post-March 2026 framework, the categorisation determines jurisdiction: digital commodities → CFTC; digital securities → SEC; stablecoins → joint depending on type.
-- **Rewrite pattern:** Use precise language matching the asset's actual category and supervisory status. *"[Asset] is classified as a digital commodity under the SEC-CFTC March 2026 framework, with CFTC supervisory jurisdiction over derivatives markets."*
+### CATEGORY G — States and e-mail (rules 22, 32, 33)
 
-#### Rule 24 — Self-regulatory organization claims (FINRA, etc.)
-- **Citation:** FINRA Rule 2210 (communications with the public); FINRA enforcement on misleading SRO claims
-- **Severity:** FAIL (when material misframing)
-- **Check:** *"FINRA-regulated crypto exchange"*, *"FINRA member firm offering [token]"* — claims that imply FINRA endorsement of cryptoassets are problematic. FINRA may oversee the broker-dealer that touches the asset but does not "regulate" the asset itself. Similar patterns for NFA (futures) and other SROs.
-- **Rewrite pattern:** Be precise about what's regulated by which body. *"[Entity] is a FINRA member broker-dealer offering [specific service]. The cryptoassets traded through this service are not regulated by FINRA."*
+#### Rule 22 — The states have a word too
+- **Binds:** Issuers that rely on Rule 506, and others that sell in single states.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 77r; 17 CFR 230.503(a)
+- **Exact words:** “no later than 15 calendar days after the first sale of securities in the offering” (17 CFR 230.503(a))
+- **Severity:** FLAG (offer open to “all US residents” with no word on notices)
+- **Check:** Form D goes to the SEC within 15 days of the first sale. Federal law stops the states from registering such offers, but leaves them notices, fees and the pursuit of fraud.
+- **Rewrite pattern:** *"Not offered in [states] until notices are filed."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY G — Cryptoasset-specific (rule 25)
+#### Rule 32 — New York: the licence sentence
+- **Binds:** Holders of the New York virtual currency licence.
+- **Basis:** Law
+- **Citation:** Basis: law · Regulation: 23 NYCRR 200.18(a); 23 NYCRR 200.18(d)
+- **Exact words:** “Licensed to engage in Virtual Currency Business Activity by the New York State Department of Financial Services.” (23 NYCRR 200.18(a))
+- **Severity:** FAIL (licence holder’s advert in New York without name and sentence); FLAG (no licence, and New York is not left out)
+- **Check:** The sentence is prescribed. The adverts are kept for seven years.
+- **Rewrite pattern:** *"[Licensee] is Licensed to engage in Virtual Currency Business Activity by the New York State Department of Financial Services."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 25 — Stablecoin marketing under five-category framework
-- **Citation:** SEC-CFTC March 2026 joint interpretation, stablecoin section; Section 5 (when stablecoin is digital security)
-- **Severity:** FAIL (when reserve claims misframed); FLAG (otherwise)
-- **Check:** Stablecoin marketing under the March 2026 framework: claims about reserves must be accurate per actual reserve composition, not "1:1 backed" generically when reserves include riskier assets. Yield-bearing stablecoins likely classified as digital securities, requiring full Section 5 compliance. Marketing must reflect classification.
-- **Rewrite pattern:** Specify reserve composition: *"Backed 1:1 by [specific assets: USD cash, US Treasury bills, etc.] held in custody at [custodian]."* For yield-bearing stablecoins, include Section 5 framework: registered offering or qualified exemption; appropriate risk warnings.
+#### Rule 33 — Marketing e-mail
+- **Binds:** Everybody who sends marketing by e-mail to people in the US.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: 15 U.S.C. § 7704(a)(3); 15 U.S.C. § 7704(a)(5)
+- **Exact words:** “a valid physical postal address of the sender” (15 U.S.C. § 7704(a)(5))
+- **Severity:** FAIL (no way to stop it, or no postal address); FLAG (not clear that it is an advert)
+- **Check:** US law does not ask for consent first; it asks for a working way out, a postal address and honesty about what it is. Mail to Europe follows other rules: use the GDPR pack.
+- **Rewrite pattern:** Foot: *"Advertisement from [Firm], [postal address]. Stop these mails: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
 ---
 
@@ -312,14 +441,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: SEC Retail Communications Self-Audit Pro v1.0.0 · 25 rules · MIT · northpoint.fi/skills/sec?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: US Retail Communications Self-Audit Pro v2.0.0 · 25 rules · MIT · northpoint.fi/skills/sec?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"SEC Retail Communications Self-Audit Pro","version":"1.0.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/sec?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"US Retail Communications Self-Audit Pro","version":"2.0.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/sec?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
@@ -330,42 +459,28 @@ schema defines — never add `provenance` to it.
 
 ## When to escalate to Jukka
 
-The AI applies all 25 rules and produces analysis. Jukka stamps before delivery. Cases requiring explicit Jukka review:
+The AI applies all rules and produces the analysis. Jukka stamps before delivery. Cases that need his eyes:
 
-1. **Section 5 perimeter unclear.** When it's unclear whether the asset is a security under Howey. Howey is fact-intensive; legal counsel is required for binding determinations.
-2. **Token launch / TGE / ICO landing pages.** High-stakes; Jukka stamps every one.
-3. **Reg D / Reg A+ exemption claims.** Verification flows, accredited investor compliance, state Blue Sky filings — these are structural product decisions.
-4. **Cryptoasset classification under March 2026 framework.** Edge cases between digital commodity / digital tool / digital security need senior judgment + counsel.
-5. **Material misstatement / omission cases.** Section 17(a) and Rule 10b-5 carry criminal liability; ambiguous cases go to counsel.
-6. **Stablecoin marketing.** The yield-bearing-stablecoin classification question is currently live; Jukka + counsel decide path.
-7. **Customer's first three weeks of using this pack.** Onboarding-period calibration.
+1. **Something on offer may be a security (rules 1, 10).** Counsel.
+2. **Token launch, sale or airdrop pages.** Jukka stamps every one.
+3. **Exemptions (rules 11 to 13).** These are decisions about the offer, not about copy.
+4. **Stablecoins (rules 25, 30).** The act starts in January 2027; ask counsel for the day.
+5. **False or half-true claims (rules 14, 15, 26).**
+6. **The customer’s first three weeks.**
 
 ---
 
 ## Operational reminders
 
-- **The audit is heuristic, not legal advice.** US securities-law violations carry criminal liability under multiple statutes. For binding regulatory advice, retain qualified US securities counsel — non-negotiable for the Section 5 perimeter question and any Howey-borderline asset.
-- **Audit-history rows are evidence.** Every SEC audit logs to the customer's Notion Audit History database. Material when SEC enforcement opens — documented compliance processes have weighted in mitigation factors historically.
-- **The 2026 enforcement environment is shifting.** The Biden-era enforcement-first approach has been wound down; March 2026 framework signals guidance-first. But anti-fraud (Section 17(a) / Rule 10b-5) and anti-touting (Section 17(b)) enforcement continues at full vigour. Don't read the SEC's posture-shift as a green light.
-- **Update this skill when SEC publishes new guidance.** The framework is evolving. Quarterly review against latest SEC enforcement actions, releases, and FAQs.
+- **The audit is heuristic, not legal advice.** Every output says so at the top. For the question whether a sale is a securities offer a US lawyer is needed.
+- **Audit-history rows are evidence.** Each audit is logged with the version of this pack.
+- **A rule changes only with a text in hand.** Open the text, note the place, add a row to `known-texts.csv`. A test on our side stops a citation that is not on the list. Read the list again every three months.
 
 ---
 
 ## Cross-skill workflow
 
-A US-EU-UK-facing asset typically requires all four jurisdiction audits. The combined workflow:
-
-1. Run `mica-marketing-self-audit-pro` — EU lens
-2. Run `fca-financial-promotions-pro` — UK lens
-3. Run `sec-retail-communications-pro` — US lens
-4. Run `gdpr-marketing-self-audit-pro` — EU data lens (often overlaps)
-5. Combine verdicts: *"MiCA: 2 FAIL · 1 FLAG. FCA: 1 FAIL · 2 FLAG. SEC: 3 FAIL. GDPR: 0 FAIL · 1 FLAG. Combined: DO NOT SHIP."*
-6. Rewrite that satisfies all four lenses (often requires structural re-design — flag this to Jukka).
-7. Single audit-history row in Notion with all four rule-engines' findings.
-
-When jurisdictions produce conflicting requirements (rare but possible), default to the more conservative interpretation OR maintain separate jurisdiction-specific marketing copy. The most common conflict: SEC's preference to avoid investment framing vs. MiCA's allowance of yield framing with proper warnings — typically resolved by separate US-facing copy excluding investment framing entirely.
-
-The pre-flight review should ask: *"Does this asset reach US consumers?"* If yes, SEC Pro applies. The geo-targeting design decision is upstream of the audit — flag any asset that is implicitly US-reaching without conscious geo-fencing. The HTX precedent (FCA-side) and the SEC's enforcement of overseas crypto firms reaching US consumers (BitMEX, Binance, etc.) confirm: reach matters, not entity location.
+An asset for several markets needs several packs: `mica-marketing-self-audit-pro` (EU), `fca-financial-promotions-pro` (UK), this pack (US) and `gdpr-marketing-self-audit-pro` (EU data). Show the verdicts side by side. Often the best answer is a version for each market.
 
 ---
 

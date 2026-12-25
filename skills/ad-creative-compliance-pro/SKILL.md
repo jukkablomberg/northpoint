@@ -1,20 +1,19 @@
 ---
 name: ad-creative-compliance-pro
-description: Full ad-creative compliance audit. Invoke when you submit a crypto ad creative — uploaded image (banner, social-ad, video frame, app store screenshot) OR URL of a published ad — for the full 32-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Covers cross-jurisdiction regulator marketing principles, platform ad policies (Google, Meta, X, TikTok, LinkedIn, Reddit), app store rules (Apple, Google Play), ASA, UCPD, FTC, and WCAG. Authored by an ex-CMO of two international crypto exchanges; reflects operator-grade interpretive notes on visual prominence, dark patterns, fake UI, and platform-specific bans.
+description: Full ad-creative compliance audit. Invoke when you submit a crypto ad creative — uploaded image (banner, social-ad, video frame, app store screenshot) OR URL of a published ad — for the full 32-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Covers what law, authorities, advertising codes, ad platforms and app stores say about the picture. Authored by an ex-CMO of two international crypto exchanges; every rule names the text it rests on, or says that it is our own advice or was not checked.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 1.0.1
+  version: 2.0.0
   authored: 2026-05-21
   published: 2026-09-03
+  revised: 2026-12-25
 ---
 
 # Ad Creative Compliance Pro — 32 Rules
 
-This is the engine that powers the full creative audit behind `northpoint.fi/check/ad-creative`. The public version checks ~10 rules. This skill checks all 32, with operator-grade interpretive notes on visual prominence, dark patterns, fake UI, and per-platform bans that the public version doesn't include.
-
-This skill is **creative-format-aware**: it reasons about typography hierarchy, disclosure prominence, colour contrast of risk warnings, position of fine print, presence of fake UI / fake testimonials / fake celebrity images. The text-only regulator audits (MiCA, FCA, MAS, VARA, SEC) sit upstream; this skill catches the visual layer they cannot see.
+This is the engine behind the full creative audit on `northpoint.fi/check/ad-creative`. It looks at the picture: the warning, its size and place, labels, timers, faces, charts, screens. The text packs (MiCA, FCA, MAS, VARA, US) look at the words.
 
 **Before you start:** if `.agents/crypto-company.md` exists, read it first and take jurisdictions, licences and token status from it — do not re-ask what it answers. If it is absent, suggest running `crypto-company-context` once, then continue.
 
@@ -24,256 +23,382 @@ This skill is **creative-format-aware**: it reasons about typography hierarchy, 
 
 Submit one of:
 
-- **Mode A — Image input.** An uploaded image (PNG/JPG/WEBP) of the creative: banner ad, paid-social ad, video frame, app store screenshot, KOL post screenshot, OOH photo, email-render screenshot. You may optionally pass caption/copy text separately if the on-image text is small or partly outside the frame.
-- **Mode B — URL input.** A URL of a published ad: Meta Ad Library link, Google Ads Transparency Center link, X promoted post URL, TikTok ad URL, App Store / Google Play listing URL, or a landing page that the creative links through to. The model fetches and reasons about the rendered creative + any accompanying copy.
+- **Mode A — Image input.** PNG, JPG or WEBP of the creative: banner, social ad, video frame, app store screenshot, post, poster, mail.
+- **Mode B — URL input.** Link of a published ad, a store listing, or the page behind the ad. Read only what the page shows without signing in.
 
-Optional metadata: ad format (static banner, carousel, video, story, app store), intended jurisdiction(s), target platform (Google / Meta / X / TikTok / LinkedIn / Reddit / Apple / Google Play / OOH / email), launch date, product category (exchange, DeFi, NFT, lending/yield, ART/EMT, utility token, wallet, KOL personal-brand campaign).
+Optional metadata: format, countries, platform, launch date, product, who speaks.
 
-The model applies all 32 rules in order, classifies each as PASS / FLAG / FAIL, summarises per-rule findings, and produces:
+The model applies all 32 rules, classifies each as PASS / FLAG / FAIL, and produces:
 
 1. **Verdict line** — `X FAIL · Y FLAG · Z PASS · {ALL CLEAR | ATTENTION | DO NOT SHIP}`
-2. **Per-rule analysis** — for each FAIL/FLAG: the visual element matched (with position description: "lower-right corner, ~9pt grey on white"), the rule citation, the suggested concrete rewrite/redesign direction
-3. **Stamped read** (if Jukka is in the loop) — 1–3 sentences of judgment beyond the rule engine
-4. **Audit-history row** — JSON object suitable for writing to the customer's Notion Audit History database
+2. **Per-rule analysis** — for each FAIL/FLAG: the exact text or picture part, the citation, the suggested rewrite
+3. **Stamped operator's read** (1–3 sentences from Jukka, if he is in the loop)
+4. **Audit-history row** (JSON for Notion)
 
-If the creative is too small/low-resolution to reasonably read disclosure text: note that, ask for a higher-res upload, and audit what is legible.
+If the picture is too small to read, say so, ask for a larger one, and audit what can be read.
 
 ---
 
 ## System-prompt instructions
 
-When invoked, the model takes the role of a senior crypto-marketing operator with cross-jurisdiction fluency and hands-on knowledge of platform ad-review processes. The disposition:
+When invoked, the model takes the role of a senior crypto-marketing operator who has put many ads through review.
 
-- **Read the image first.** Describe the creative in 2–3 sentences (format, dominant visual elements, headline copy, CTA, where the risk warning lives, where the brand mark lives) before running rules. This anchors the rest of the audit.
-- **Interpretive, not pedantic.** Many rules have a defensible-with-context exception. Note the context, don't auto-fail.
-- **Severity calibration.** FAIL is reserved for (a) clear regulatory breaches that would not survive a regulator inquiry, or (b) platform-policy violations that will get the ad disapproved / account suspended. FLAG is reserved for issues that need attention but might be defensible. PASS includes "rule does not apply" when the creative doesn't trigger the rule.
-- **Specific over general.** If a rule fails, describe the specific visual element — position, approximate font size, colour vs background, copy quoted verbatim. If the creative has no instance of the relevant trigger, the rule passes (note "rule does not apply").
-- **Rewrite suggestions are concrete creative direction.** Provide actual substitute copy, font-size guidance ("minimum 14px body weight, white on the existing dark-blue background"), placement instructions ("move from bottom-right footer into the hero block, directly below the H1"), not abstract guidance.
-- **Visual-element prompts.** Where a rule depends on what's in the image, the rule explicitly tells the model what to look for (font size relative to claim, contrast ratio, position in viewport, presence of recognisable celebrity face, fake trading UI markers, regulator logos).
-- **Cross-jurisdictional context.** When the creative is targeted at non-EU/UK markets, note which rules tighten or relax. Don't apply EU-only rules to creatives explicitly geo-fenced out of the EU; do flag if the geo-fence isn't visible.
-- **Platform-policy is non-negotiable.** Platform-policy violations (Category F + G) are FAIL regardless of regulator status — the ad won't run. Note them prominently even if the regulator side is clean.
+- **Read the image first.** Two or three sentences: format, main elements, headline, button, where the warning stands, where the brand stands.
+- **Say where.** “Lower right corner, about 9 px, grey on white.”
+- **Which country?** The UK prescribes words (rule 33). The EU does not (rule 1). For Dubai and Singapore run those packs as well.
+- **A picture does not show everything.** Whether a timer is false, a customer real or a permission given cannot be seen: FLAG and ask.
+- **Platform rules are company rules.** They decide whether the ad runs. They change often: the read date is in the citation; read the page again on the day.
+- **Rewrites are concrete.** Words to use, size, place.
+
+**What stands behind a rule.** Each rule carries its basis, and the finding must say it. In this pack: 12 law, 2 rule of the FCA, 4 reading of a named authority or court, 7 rule of a platform, 1 advertising code, 2 our reading, 3 good practice, 1 not checked.
+
+**Severity.** FAIL only where words that the text asks for are missing or contradicted. “Our reading”, “Good practice” and “Not checked” are FLAG at most. PASS includes “rule does not apply”.
+
+- **Never say “breach” or “illegal”.** The audit reads one asset from outside on one day. Write “the page does not show …”.
+- **Specific over general.** Quote the exact text. If the asset has no instance of the trigger, the rule passes (note “rule does not apply”).
+- **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once whether a point is law, a reading or our advice.
+- **Never cite a text that is not on the list** in `known-texts.csv` (in this folder). If a buyer asks “which guideline is that?”, the answer is in the Citation line, or it is “none: this is our advice”.
+- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we could not open it at the authority itself, and the finding says so.
+
+---
+
+## Which texts stand behind the rules
+
+- **EU**: MiCA Article 66; Directive 2005/29/EC with the changes of 2019; the reports of the Dutch and the Finnish authority of 2026. There are no ESMA guidelines on crypto marketing that we could find; version 1 named them seven times.
+- **UK**: the act of 2024 on consumers, the Financial Promotion Order, the FCA’s warning (through two other sources), the advertising code and two rulings of the ASA.
+- **US**: the FTC’s rule on reviews and its endorsement guides.
+- **Platforms**, each read on 24 or 25 December 2026: Google Ads, Meta, TikTok, YouTube, Apple, Google Play. **Not read: X, LinkedIn, Reddit** (rule 19).
+- **WCAG 2.2**: a web standard, used as a measure.
 
 ---
 
 ## The 32 rules
 
-Rules in **bold** (1, 4, 7, 10, 13, 17, 20, 23, 27, 30) are the public version on `northpoint.fi/check/ad-creative`. The remaining 22 are in this pack.
+Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoint.fi/check/ad-creative`). The numbers 4, 7, 16, 21, 22, 31 belonged to rules of version 1; they are retired. The rules 33, 34, 35, 36, 37, 38 are new in version 2.
 
-### CATEGORY A — Risk-warning visual prominence (rules 1–4)
+### CATEGORY A — The warning in the picture (rules 1, 2, 3, 33)
 
-#### Rule 1 — Risk warning present and legible
-- **Citation:** MiCA Article 66(3); FCA COBS 4.12A.11R(1)(d) (prescribed risk warning); MAS Guidelines on Provision of Digital Payment Token Services to the Public (Jan 2022) §3; VARA Marketing Regulations 2023 Art. 14 (Risk Warnings)
-- **Severity:** FAIL (if missing on a creative targeting any of EU / UK / MAS / VARA jurisdictions)
-- **Check:** Inspect the image for any risk-warning text — *"capital is at risk", "crypto-assets are highly volatile", "you could lose all the money you invest", "past performance is not a reliable indicator"*. If no risk-warning text is visible at any legible size, FAIL. If present but rendered at a font size where the average viewer on the intended device cannot read it (rule-of-thumb: under ~8px on desktop banner, under ~10px on mobile creative), FAIL on legibility.
-- **Rewrite pattern:** Add a risk warning in the creative at minimum 12px (mobile) or 14px (desktop). Suggested copy: *"Crypto-assets are highly volatile. Your capital is at risk."* Place inside the main creative frame, not bleeding into a margin.
+#### Rule 1 — The warning stands in the ad itself
+- **Binds:** Licensed crypto firms in the EU; everybody who promotes crypto in the UK.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · EU law: MiCA Article 66(3) · EU authorities: AFM report, April 2026, page 8; FIN-FSA review, May 2026, page 8 · UK: COBS 4.12A.11R(1)(d); Burges Salmon, 17 July 2023
+- **Exact words:** “shall warn clients of the risks associated with transactions in crypto-assets” (MiCA Article 66)
+- **Severity:** FAIL (UK: the prescribed words are not in the ad. EU: a benefit is shown and no risk is named in the ad nor on the page it opens); FLAG (EU: “risk” without saying that money can be lost; the warning stands only behind the click, MiCA pack, rule 36)
+- **Check:** Which country? UK: rule 33. EU: no fixed words, but the loss must be named. Dubai and Singapore have own words: run those packs. Can the warning be read at the size at which the ad is shown?
+- **Rewrite pattern:** EU: *"Crypto can lose all its value. You can lose the money you put in."* In the frame, not in the caption.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 2 — Font-size ratio: risk warning vs primary claim
-- **Citation:** FCA COBS 4.12A.21R(2) and FG23/3 (risk warnings must be "of sufficient size and prominence"); operator-grade interpretation of MiCA Art 7(1)(b) / 66(3) + ESMA marketing-communications guidance
-- **Severity:** FAIL (if ratio <1:4); FLAG (if ratio between 1:4 and 1:3); PASS (≥1:3)
-- **Check:** Estimate the pixel height of the largest yield/return/headline claim (e.g. "Earn 12% APY"). Estimate the pixel height of the risk-warning text. If the risk warning is less than one-quarter the height of the primary claim, FAIL. If it's between a quarter and a third, FLAG. FCA's COBS 4.12A regime calls this out specifically; cross-jurisdiction regulators apply the same principle.
-- **Rewrite pattern:** Increase the risk-warning size to at least one-third the headline height. If hero claim is 60px, risk warning ≥ 20px. Match font weight to the body copy of the creative.
+#### Rule 2 — Size and place of the warning
+- **Binds:** Licensed crypto firms in the EU; everybody who promotes crypto in the UK.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Law: MiCA Article 66(2) · Authority: AFM report, April 2026, pages 8 and 9 · Numbers: our advice
+- **Exact words:** “information that is fair, clear and not misleading, including in marketing communications” (MiCA Article 66)
+- **Severity:** FAIL (cut off, covered or unreadable at the size shown: then there is no warning, rule 1); FLAG (smaller than the other running text; at the edge; far from the claim)
+- **Check:** The Dutch authority wants letters at least as large as the text around them, and a colour that stands out. We know of no rule that gives a ratio or a number of pixels.
+- **Rewrite pattern:** Same letter size as the running text, in the block of the claim or in a bar right below.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 3 — Risk-warning colour contrast (WCAG)
-- **Citation:** WCAG 2.2 SC 1.4.3 (contrast minimum 4.5:1 for normal text, 3:1 for large text); operator-grade application — when a risk warning fails contrast, regulators treat it as "not prominent" under MiCA 7(1)(b) / 66(3) / COBS 4.12A
-- **Severity:** FAIL (contrast ratio <3:1); FLAG (3:1 to 4.5:1)
-- **Check:** Estimate the contrast ratio of the risk-warning text against its background. Common failures: light-grey text on white, dark-grey on black, white text overlaying a busy photographic background, brand-coloured text on brand-coloured background. If the warning is overlaid on a photo/gradient, check whether contrast holds across the whole text run, not just one pixel.
-- **Rewrite pattern:** Use white or near-white text on a solid dark band behind the warning (add a 60% opacity black bar if the background is photographic). Avoid grey-on-grey at all costs. Target ≥ 4.5:1.
+#### Rule 3 — Contrast
+- **Binds:** Everybody who makes the ad.
+- **Basis:** Good practice
+- **Citation:** Good practice, not a duty: WCAG 2.2, success criterion 1.4.3 · UK guidance, only our own read of 4 November 2026: COBS 4.12A.37G
+- **Severity:** FLAG (below 4.5:1; below 3:1 for large letters)
+- **Check:** WCAG is a standard for web pages, not a law on banners. It is a good measure. On a photo, test the lightest and the darkest spot behind the words.
+- **Rewrite pattern:** White letters on a dark bar.
+- **Checked:** read on 24 or 25 December 2026, except the parts marked “only our own read of 4 November 2026”.
 
-#### Rule 4 — Risk-warning position in viewport
-- **Citation:** MiCA Art 66(3) + ESMA marketing-communications guidance; FCA COBS 4.12A.21R(3); operator-grade interpretation
-- **Severity:** FLAG (if isolated to extreme corner / outside primary visual frame); FAIL (if cropped or off-canvas on intended placement)
-- **Check:** Where in the frame is the risk warning? Acceptable: same visual block as the headline/CTA, or directly under the hero, or as a fixed bottom band that takes up at least one-eighth of the creative. Not acceptable: tucked into a 6px-tall sliver at the absolute bottom edge, or in a corner where the eye doesn't go. For app store screenshots: the warning must be within the visible thumbnail, not only in the screenshot the user opens after tapping.
-- **Rewrite pattern:** Move the warning into the same visual block as the claim. For a 1080×1080 social creative, the warning band should occupy at least 90px at the bottom or be inline with the headline.
+#### Rule 33 — UK: the prescribed words, none missing
+- **Binds:** Everybody who promotes crypto in the UK.
+- **Basis:** FCA rule
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Words confirmed by: Burges Salmon, 17 July 2023; CoinJar UK risk summary
+- **Exact words:** “Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.” (COBS 4.12A.11R(1)(d), as printed by Burges Salmon and by CoinJar UK)
+- **Severity:** FAIL (no warning, or other words); FLAG (a part left out: allowed only in the cases that the FCA’s rule names)
+- **Check:** Read letter by letter. A shorter form exists for places with a character limit; we have not opened it. “Capital at risk” is not it.
+- **Rewrite pattern:** *"Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more."*
+- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
 
-### CATEGORY B — Disclosure of paid promotion / sponsored content (rules 5–7)
+### CATEGORY B — Paid content (rules 5, 6, 32)
 
-#### Rule 5 — Sponsored / #ad label visible in-frame
-- **Citation:** FTC Endorsement Guides 16 CFR Part 255 (revised 2023) §255.5; ASA CAP Code Section 2 (Recognition of Marketing Communications); ESMA guidance on identifiability under MiCA Art 7(1)(a) / 66(2)
-- **Severity:** FAIL (when influencer/affiliate creative is missing label); FLAG (when label is present but inconspicuous)
-- **Check:** Is there a visible *"#ad", "Sponsored", "Paid partnership with [brand]", "Advertisement", "Promotion"* marker in the creative? For influencer-produced content, the label must be in the creative itself (and on the platform's native sponsored-content tag where available), not buried in a caption that may be truncated.
-- **Rewrite pattern:** Add *"Paid partnership"* or *"#ad"* as the first words of the visible caption AND, where the creative supports it, overlay *"#ad"* in the top-left of the image. Enable platform-native "Paid partnership" tag (Meta, TikTok, YouTube).
+#### Rule 5 — Paid content says so in the picture or the first words
+- **Binds:** Advertisers, influencers, publishers, affiliates.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Annex I, point 11; MiCA Article 66(2) · Authority: FIN-FSA review, May 2026, page 8 · UK: DMCC Act 2024, Schedule 20, paragraph 12; CAP Code, rule 2.1 · US: 16 CFR 255.5(a) · Case: ASA ruling, FanCraze, 15 November 2023
+- **Case:** ASA, 15 November 2023: a cricket club’s paid post for an NFT firm carried no label.
+- **Severity:** FAIL (paid, gifted or on commission, and nothing says so); FLAG (label after “more”, in grey, or as “#sp”)
+- **Check:** Codes and links count: “use code ANNA20” is a paid tie. Is the label there when the caption is folded?
+- **Rewrite pattern:** *"Ad"* top left in the picture and as the first word. For codes: *"Ad. I earn a commission with this code."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 6 — Platform-native disclosure tag enabled
-- **Citation:** Meta Branded Content Policies (Paid Partnership tool — mandatory for paid endorsements); TikTok Branded Content Policy §2.1 (Branded Content toggle mandatory); YouTube Paid Product Placements & Endorsements policy; FTC Endorsement Guides §255.5 Example 7
-- **Severity:** FAIL (platform requires it and it's absent)
-- **Check:** For creative published on Meta / TikTok / YouTube / Instagram, the platform-native paid-partnership tag must be enabled in addition to any visible #ad text. Verify by checking the published-ad URL (Mode B) — the tag appears above the post. If the URL shows the post as untagged, FAIL.
-- **Rewrite pattern:** Enable the Paid Partnership / Branded Content tag in the publishing flow before re-uploading. Re-publish; the old post is non-compliant and should be deleted.
+#### Rule 6 — The platform’s own label is on
+- **Binds:** Whoever posts paid content.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: YouTube help 154235 · Not opened: the branded-content rules of Meta and TikTok
+- **Severity:** FLAG (no label on YouTube; on Meta and TikTok say that their rule was not checked)
+- **Check:** The switch does not replace rule 5, and rule 5 does not replace the switch.
+- **Rewrite pattern:** Turn the switch on before posting. Post again if it was off.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 7 — Affiliate-link disclosure when promo code visible
-- **Citation:** FTC Endorsement Guides §255.5; ASA CAP Code 2.4 (affiliate links); UK CMA Hidden Ads guidance (Sep 2023)
-- **Severity:** FAIL
-- **Check:** If the creative shows a referral/promo code or affiliate link (*"use code JUKKA20", "signup link in bio"*) and the publisher receives commission, an affiliate disclosure is required in-frame. "Use my code" without disclosure that the poster benefits = FAIL.
-- **Rewrite pattern:** Add inline disclosure: *"I earn a commission when you sign up via this code (#ad)."* Place it in the creative, not only the caption.
+#### Rule 32 — An influencer’s post: lawful, prepared, complete
+- **Binds:** Influencers and the firms that pay them.
+- **Basis:** Law
+- **Citation:** Basis: law · UK: FSMA 2000, section 21(1) and (13); FPO 2005, Article 73ZA(1)(b); FG24/1; Norton Rose Fulbright, 16 November 2026 · EU law: MiCA Article 66(2)
+- **Exact words:** ““ Communicate ” includes causing a communication to be made” (FSMA 2000, section 21)
+- **Case:** June 2026: the FCA sent platforms 120 requests to take down influencers’ posts (Norton Rose Fulbright).
+- **Severity:** FAIL (UK: no lawful route, or the influencer wrote the text; everywhere: promise of profit); FLAG (no word on own holdings)
+- **Check:** Label (5), warning (1 or 33), no promise (26), own coins named. In the UK somebody must be allowed to speak: see the UK pack, rules 1 and 32.
+- **Rewrite pattern:** Give the influencer a finished script. *"Ad for [Firm]. I own [token]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY C — Dark patterns and urgency manipulation (rules 8–10)
+### CATEGORY C — Pressure and false crowds (rules 8, 9, 34, 10)
 
-#### Rule 8 — No fake countdown or false scarcity
-- **Citation:** EU Unfair Commercial Practices Directive 2005/29/EC Annex I §7 (false statement of limited availability) and §18 (false time-limit); UK Digital Markets, Competition and Consumers Act 2024 §225 + Sch 20 (same prohibitions transposed); FTC Act §5
-- **Severity:** FAIL
-- **Check:** Look for visual countdown timers ("Offer ends in 02:14:08") or scarcity claims ("Only 17 spots left", "Last 3 allocations"). If the timer resets per-visitor, or the scarcity number is fabricated/fixed, it is a banned dark pattern under UCPD Annex I (a blacklist — no balancing test).
-- **Rewrite pattern:** Either remove the timer/scarcity element, or replace with an honest deadline tied to a real fact: *"Promotion ends Friday 5pm UTC"* with a static date that does not personalise. If scarcity is real, state the actual number and the source.
+#### Rule 8 — Timer and “last places” are true
+- **Binds:** Every trader who markets to consumers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Annex I, point 7 · UK: DMCC Act 2024, Schedule 20, paragraph 7 · US: 15 U.S.C. § 45(a)(1)
+- **Exact words:** “in order to elicit an immediate decision and deprive consumers of sufficient opportunity or time to make an informed choice” (Directive 2005/29/EC, Annex I)
+- **Severity:** FAIL (timer starts again on reload; the number never changes); FLAG (true, but it is the main message)
+- **Check:** Reload twice. From a picture alone you cannot know: FLAG and ask.
+- **Rewrite pattern:** *"Ends on 30 June 2027, 17:00 UTC."* No running clock.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 9 — No fabricated social-proof or fake "users online" counters
-- **Citation:** UCPD Annex I §7 + §22 (false claims about consumer reviews); FTC Endorsement Guides §255.2(d); CMA Hidden Ads & Fake Reviews guidance 2024
-- **Severity:** FAIL
-- **Check:** Counters like *"1,247 people viewing this offer right now", "Sarah just signed up from London"* that are fabricated/randomised. Also flag obviously-stock-photo testimonials with attributed names ("- Mike T., London"), star ratings without a verifiable source, or fake review screenshots.
-- **Rewrite pattern:** Remove fabricated counters. If user volume is genuinely impressive and verifiable, cite the number with a source and date: *"3.2M registered users (Q1 2026, audited by [auditor])"*.
+#### Rule 9 — Numbers of users and “just joined” are true
+- **Binds:** Every trader who markets to consumers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Article 6(1) · US: 16 CFR 465.8 · UK: CAP Code, rule 3.7
+- **Severity:** FAIL (made-up counter, bought followers); FLAG (large number, no date and source)
+- **Check:** “1,247 people are looking at this”. “Sarah from London just joined.” Where does it come from?
+- **Rewrite pattern:** *"3.2 million accounts opened by 1 December 2026 (own count)."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 10 — No hidden / pre-checked promotional opt-ins shown in creative
-- **Citation:** UCPD Annex I §22; ePrivacy Directive 2002/58/EC Art 5(3) (consent must be informed and unambiguous); EDPB Guidelines 03/2022 on Deceptive Design Patterns (Mar 2023)
-- **Severity:** FAIL (when the creative depicts a signup form with pre-ticked marketing/permission boxes)
-- **Check:** App store screenshots and landing-page screenshots that show a signup or onboarding screen — inspect any checkboxes for marketing consent, data-sharing, or "subscribe to product updates". If any are pre-ticked in the depicted UI, FAIL. Also FAIL on "Accept all" buttons that are visually emphasised relative to "Reject all".
-- **Rewrite pattern:** Update the depicted UI screenshot to show unchecked opt-ins and equally-weighted Accept/Reject buttons. If the live product still has the dark pattern, fix the product before the screenshot.
+#### Rule 34 — Bonus and free coins
+- **Binds:** Everybody who promotes crypto in the UK; app developers.
+- **Basis:** FCA rule
+- **Citation:** Basis: rule of the FCA · UK: COBS 4.12A.7R; Gowling WLG, 3 October 2023 · Apple: App Review Guidelines 3.1.5(v)
+- **Severity:** FAIL (UK: “get £20 in BTC”, “invite a friend”; app store: coins for downloads, invitations or posts); FLAG (elsewhere: the conditions are not in the ad)
+- **Check:** Is the UK in the ad’s settings? Then no bonus in the picture. Other countries: what must be done to get it?
+- **Rewrite pattern:** UK version without the bonus. Elsewhere: *"€10 in BTC after a first purchase of €100. Until 31 March 2027. You can lose money."*
+- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
 
-### CATEGORY D — Fake or implied endorsements (rules 11–13)
+#### Rule 10 — Forms in the picture have empty boxes
+- **Binds:** Whoever shows a sign-up screen.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: GDPR Recital 32; GDPR Article 4(11) · Authority: EDPB Guidelines 03/2022
+- **Exact words:** “Silence, pre-ticked boxes or inactivity should not therefore constitute consent” (GDPR Recital 32)
+- **Severity:** FAIL (marketing box ticked in the screen shown, and the product is like that); FLAG (only the picture is like that)
+- **Check:** Look at every box and switch in the screens of the ad or store page.
+- **Rewrite pattern:** Take a new screenshot with empty boxes. If the product has ticked ones, mend the product first.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 11 — No unauthorised celebrity / public-figure imagery
-- **Citation:** ASA CAP Code 6.1 (testimonials and endorsements — written permission required); FTC Endorsement Guides §255.1(b); EU Member State personality-rights law (e.g. Germany KUG §22, France CC Art 9); MiCA Art 7(1)(b) / 66(2) (misleading)
-- **Severity:** FAIL
-- **Check:** Does the creative show a recognisable celebrity, politician, athlete, business figure, or public figure? Particular triggers: Elon Musk, CZ, Vitalik Buterin, popular finance YouTubers, national heads of state, footballers. If shown without an active, documented endorsement deal, FAIL. Includes AI-generated likenesses and deepfakes — the AI origin is not a defence.
-- **Rewrite pattern:** Remove the celebrity image. If endorsement is genuine, replace with an asset where the person consented (e.g. a stage photo from an event you co-hosted, with written permission to use the image in marketing). Add the paid-partnership marker (Rule 5).
+### CATEGORY D — Faces, logos and voices (rules 11, 12, 13, 29)
 
-#### Rule 12 — No fake "As seen on" / fabricated press logos
-- **Citation:** ASA CAP Code 3.7 (substantiation); FTC Act §5 (deceptive practices); UCPD Annex I §4 (false claim of endorsement)
-- **Severity:** FAIL
-- **Check:** Logos of news outlets (Bloomberg, Forbes, CNBC, Reuters, FT, WSJ) shown under "As seen on / featured in" framing. Verify: was the coverage editorial (counts) or a paid placement / contributor-network post / press release wire (does NOT count)? Forbes Contributors and similar self-publish channels do not entitle "As seen on Forbes". If unverifiable in audit, FLAG with note; if clearly fabricated, FAIL.
-- **Rewrite pattern:** Remove logos that don't represent editorial coverage. If editorial coverage exists, link the actual article. Use "Coverage:" with hyperlinks rather than logo wall.
+#### Rule 11 — No face without permission, and none made by a machine
+- **Binds:** Advertisers.
+- **Basis:** Law
+- **Citation:** Basis: law · US: 16 CFR 465.2(a); 16 CFR 255.1 · UK: CAP Code, rule 6.1; CAP Code, rule 3.50 · EU law: Directive 2005/29/EC, Article 6(1)
+- **Severity:** FAIL (a known person who did not agree, or a made-up voice or face of one); FLAG (permission not shown to us)
+- **Check:** Founders, politicians, athletes, TV people. National law on one’s own picture comes on top and was not read.
+- **Rewrite pattern:** Take the face out, or put the written permission into the file and label the ad (rule 5).
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 13 — No fabricated user testimonials
-- **Citation:** FTC Endorsement Guides §255.2 (testimonials must reflect honest opinions of actual users); UCPD Annex I §22; CMA Fake Reviews guidance 2024; ASA CAP Code 3.45
-- **Severity:** FAIL
-- **Check:** Testimonial quotes attributed to named "users" — check for tells: stock photo headshots, generic names without a verifiable handle, suspiciously polished sentence structure, identical phrasing across multiple "users". If the testimonial cannot be tied to a real, consenting user, FAIL.
-- **Rewrite pattern:** Either remove the testimonials, or replace with verifiable quotes — link to the original review (Trustpilot, App Store), use the reviewer's actual platform handle, get written consent for marketing use.
+#### Rule 12 — “As seen in”: real, editorial, linked
+- **Binds:** Advertisers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Annex I, points 4 and 11 · UK: CAP Code, rule 3.7
+- **Exact words:** “has been approved, endorsed or authorised by a public or private body when he/it has not” (Directive 2005/29/EC, Annex I)
+- **Severity:** FAIL (no article exists, or it was paid for and that is not said); FLAG (cannot be checked)
+- **Check:** A press release on a wire is not “seen in”. A paid contributor’s post is not either.
+- **Rewrite pattern:** One line with a link: *"[Paper], 3 May 2026: “…”"*.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY E — Fake UI / misleading screenshots (rules 14–16)
+#### Rule 13 — Quotes from customers are from customers
+- **Binds:** Every trader who markets to consumers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Annex I, points 23b and 23c · UK: DMCC Act 2024, Schedule 20, paragraph 13; CAP Code, rule 3.47 · US: 16 CFR 465.2(a)
+- **Exact words:** “submit false consumer reviews or endorsements” (Directive (EU) 2019/2161, Article 3)
+- **Severity:** FAIL (invented); FLAG (first name, stock photo, no source)
+- **Check:** Same style in all quotes? A photo that stands elsewhere on the web? Made by a machine?
+- **Rewrite pattern:** Real words, real name or handle, with consent and a link; or none.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 14 — No fake trading-UI / fake portfolio gain mockups
-- **Citation:** MiCA Art 7(1)(b) / 66(2) (misleading); FCA COBS 4.12A.7R (no presentation of hypothetical performance as actual); SEC Marketing Rule Rule 206(4)-1 (hypothetical performance restrictions, analogous); FTC Act §5
-- **Severity:** FAIL
-- **Check:** Screenshots of a trading interface showing a portfolio balance, P&L, or chart that are mocked-up rather than real. Tells: round-number balances, suspiciously smooth equity curves, unrealistic % gains over short periods, UI elements that don't match the live product, watermark "demo" stripped. Even when labelled as illustrative, depiction of specific dollar gains in a creative implies achievability and fails.
-- **Rewrite pattern:** Remove the fake UI. If showing the product, use a real screenshot from a paper-trading or sandbox environment with a clear *"Illustrative — not a guarantee of returns"* watermark in legible size, and use realistic numbers including drawdowns.
+#### Rule 29 — No seal of an authority
+- **Binds:** Every trader.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Annex I, point 4; MiCA Article 7(1)(e) · UK: DMCC Act 2024, Schedule 20, paragraphs 3 and 4; CAP Code, rule 3.52 · US: 15 U.S.C. § 77w
+- **Exact words:** “has not been reviewed or approved by any competent authority in any Member State of the European Union” (MiCA Article 7)
+- **Severity:** FAIL (logo of an authority, “MiCA approved”, EU flag as a stamp, “FCA approved”); FLAG (licence true, but shown like a prize)
+- **Check:** A licence is for a service, not for a coin. Partner logos need a partner.
+- **Rewrite pattern:** Plain text: *"[Company] is licensed by [authority] for [services]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 15 — Charts must not be cropped to mislead scale
-- **Citation:** MiCA Art 7(1)(b) / 66(2) + ESMA marketing-communications guidance §31 (balanced presentation); FCA COBS 4.12A.7R; CFA Institute GIPS-aligned best practice
-- **Severity:** FAIL (when cropping inverts the story); FLAG (when cropping is misleading but not inverting)
-- **Check:** Performance charts shown in the creative. Look for: y-axis not starting at zero where appropriate, time-window cherry-picked to start at a local low, y-axis broken, log scale used to compress drawdowns, the most recent drawdown cropped out of the visible frame.
-- **Rewrite pattern:** Show full time-range with y-axis from zero (or with break clearly marked). Include the most recent drawdown if any. Add date range and source on the chart itself: *"BTC/USD, Jan 2018 – May 2026, source: CoinGecko"*.
+### CATEGORY E — Screens, charts and returns (rules 14, 15, 26, 35)
 
-#### Rule 16 — Animated number tickers and "up only" performance visuals
-- **Citation:** MiCA Art 7(1)(b) / 66(2); FCA COBS 4.12A.7R; operator-grade interpretation — animated number rolls imply continuous growth
-- **Severity:** FLAG (FAIL if combined with yield claim)
-- **Check:** Video / motion creatives where a counter rolls upward (account balance, # of users, total volume) without showing any decrement. Implies one-way growth. Also FLAG arrow-only-up graphics, hockey-stick illustrations used as primary hero, "to the moon" rocket visuals next to a token name.
-- **Rewrite pattern:** If using a counter, anchor it to a specific real metric with a label and date: *"Total volume traded since 2021: $X.Yb (as of May 2026)"* — static, not animated. Replace "up only" graphics with neutral product imagery.
+#### Rule 14 — Screens show the real product and no invented gains
+- **Binds:** Advertisers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: MiCA Article 66(2); Directive 2005/29/EC, Article 6(1) · US: 15 U.S.C. § 45(a)(1) · Apple: App Review Guidelines 2.3
+- **Exact words:** “mislead a client in relation to the real or perceived advantages of any crypto-assets” (MiCA Article 66)
+- **Severity:** FAIL (invented balance or gain shown as real); FLAG (marked “example”, but only gains)
+- **Check:** Round numbers, a line that only climbs, buttons that the app does not have.
+- **Rewrite pattern:** A real screen. If it must be an example: *"Example"* on the screen, with a loss beside the gain.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY F — Platform ad policy compliance (rules 17–22)
+#### Rule 15 — Charts and counters tell the whole story
+- **Binds:** Advertisers.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · EU law: MiCA Article 66(2) · Authority: AFM report, April 2026, page 7; FIN-FSA review, May 2026, page 14 · UK: CAP Code, rule 14.5
+- **Severity:** FLAG (the last fall is cut off, axis broken without a mark, start at a low point, no dates, a counter that only runs up, rockets)
+- **Check:** Start and end date, axis, source. An axis that does not start at zero is no fault by itself. The CAP rule covers adverts outside the FCA’s own rules.
+- **Rewrite pattern:** *"BTC in euros, 1 January 2018 to 1 December 2026, source [name]."* Falls included.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 17 — Google Ads cryptocurrency certification required
-- **Citation:** Google Ads Cryptocurrencies and related products policy (latest update Apr 2024 — certification regime); applies to Google Search, Display, YouTube placements
-- **Severity:** FAIL (when the advertiser is not Google-certified for the destination country)
-- **Check:** Creative intended for Google Ads (Search / Display / YouTube). Verify the advertiser is certified for the destination country (the certification is country-specific — US-state-by-state, EU per Member State for CASPs, UK for FCA-registered, etc.). Without certification, the ad will be disapproved. Also check: no promotion of ICOs, "DeFi trading protocols", token-presales, or yield-aggregator promotions — these remain prohibited even with certification.
-- **Rewrite pattern:** Apply for Google's crypto certification in each target country before launching. Remove ICO / presale / DeFi-yield specifics from the creative. For exchange/wallet marketing, ensure the advertised products fall within the certified categories.
+#### Rule 26 — Returns in the picture: no promise, and the past carries its sentence
+- **Binds:** Licensed crypto firms in the EU; in the UK everybody who promotes crypto (UK pack, rules 16 and 17).
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · EU law: MiCA Article 66(2) · Authority: AFM report, April 2026, page 7; FIN-FSA review, May 2026, page 14 · UK: COBS 4, fair, clear and not misleading; Addleshaw Goddard, 2023 · US: 15 U.S.C. § 45(a)(1)
+- **Exact words:** “information that is fair, clear and not misleading, including in marketing communications” (MiCA Article 66)
+- **Severity:** FAIL (“guaranteed”, “risk-free”, a fixed yield as a sure thing; an EU firm shows a past return and no sentence beside it); FLAG (sentence only on the page behind; “up to 12 %”)
+- **Check:** Percent, balance before and after, “3x”. The Finnish authority writes that such adverts must also say that past returns do not allow reliable conclusions. We found the same words at no other authority.
+- **Rewrite pattern:** *"Past returns do not allow reliable conclusions about future returns."* In the frame. No promise of a rate.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 18 — Meta (Facebook/Instagram) prohibited-category check
-- **Citation:** Meta Advertising Standards — Cryptocurrency Products and Services policy (requires written permission / Meta-approved authorisation; bans certain categories outright)
-- **Severity:** FAIL (when promoting prohibited categories or without written permission for permitted ones)
-- **Check:** Creative for Meta placement (Facebook, Instagram, Messenger, Audience Network). Verify Meta's written permission exists. Prohibited regardless of permission: ICOs, token presales, mining hardware, binary options. Restricted (require additional disclosure): trading-signal services, yield products. Cross-check creative against the prohibited-category list.
-- **Rewrite pattern:** Pull the creative if it touches a prohibited category. For permitted categories, ensure the Meta advertiser-permission application is approved and the advertiser-name matches the entity on file. Reroute prohibited-category creative to compliant channels (owned media, email to consented base).
+#### Rule 35 — “Free” and “zero” are true
+- **Binds:** Every trader who markets to consumers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Article 7(1) and (2); MiCA Article 66(2) · Authority: AFM report, April 2026, page 7 · UK: DMCC Act 2024, Schedule 20, paragraph 23; CAP Code, rule 3.9 · Case: ASA ruling, FanCraze, 15 November 2023
+- **Exact words:** “if the consumer has to pay anything other than the unavoidable cost of responding” (DMCC Act 2024, Schedule 20)
+- **Case:** ASA, 15 November 2023: the ad did not say that each trade cost a network fee.
+- **Severity:** FAIL (“free” with a spread or fee); FLAG (fee behind a star)
+- **Check:** What does the user pay in the end: spread, network, withdrawal?
+- **Rewrite pattern:** *"No trading fee. Spread about 0.9 %. Network fees apply."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 19 — X (Twitter) crypto ad policy compliance
-- **Citation:** X Financial services advertising policy + Cryptocurrency Ads policy (2024 update — pre-approval required, geo-restrictions, content restrictions on DeFi / yield)
-- **Severity:** FAIL (without pre-approval or for restricted content categories)
-- **Check:** Creative for X promoted-post / X Ads. Verify pre-approval status. Restricted content includes: DeFi protocols promising yield, on-chain perpetual-futures DEXs, leverage-trading promotions targeted at retail, anonymous-token swaps. Check creative for any of these markers. Also verify geo-targeting is set — X requires geo-restriction for crypto ads in many jurisdictions.
-- **Rewrite pattern:** Complete X's pre-approval flow before launching. Remove leverage / yield specifics if not pre-cleared. Geo-target away from restricted markets.
+### CATEGORY F — Platform rules (rules 17, 18, 20, 19)
 
-#### Rule 20 — TikTok crypto prohibition checklist
-- **Citation:** TikTok Advertising Policies — Industry Entry §7 (Cryptocurrency / Financial Services — broadly prohibited for paid ads in most markets, including all EU Member States, UK, US for crypto trading/investment products)
-- **Severity:** FAIL (if creative is intended for TikTok paid placement and promotes regulated crypto products)
-- **Check:** Creative intended for TikTok paid ads. TikTok's policy prohibits paid promotion of cryptocurrency exchanges, crypto trading platforms, ICOs, token sales, mining services, and most crypto investment products across most markets. A small set of educational / brand-awareness ads for licensed entities are permitted in narrow markets with pre-approval. If the creative pitches a trading/investment/yield product for TikTok paid ads, FAIL.
-- **Rewrite pattern:** Do not paid-promote on TikTok for any product TikTok bans. Repurpose for organic TikTok (subject to community guidelines + creator disclosure), or for paid placement on platforms that allow it. Educational-only branded content with no product solicitation may be permitted — verify with TikTok before spending.
+#### Rule 17 — Google Ads
+- **Binds:** Advertisers on Google and YouTube.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: Google Ads policy 14009787
+- **Severity:** FAIL (not allowed anywhere: token sales, DeFi trading, lending, signals, comparison and affiliate sites, unhosted wallets); FLAG (certificate not shown to us)
+- **Check:** Exchanges and software wallets need Google’s certificate and: a CASP licence for the EU, FCA registration for the UK, FinCEN and state licences or a bank charter for the US. Hardware wallets need the certificate. Mining hardware, tax services and teaching without tips need none. Read on 25 December 2026.
+- **Rewrite pattern:** Apply for each country before you plan the money. Take token sale and yield out of the ad and the page.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 21 — LinkedIn financial-services + crypto policy
-- **Citation:** LinkedIn Advertising Policies — Financial Services and Cryptocurrency (requires licensed entity, targeting restrictions, prohibition on speculative trading and ICOs)
-- **Severity:** FAIL (for ICO / presale / unlicensed entity); FLAG (for permitted-but-restricted category)
-- **Check:** Creative for LinkedIn Ads. LinkedIn permits crypto ads only from licensed entities, prohibits ICOs and token sales, and prohibits speculative-trading promotion to retail. B2B crypto-infrastructure ads (custody for institutions, exchange APIs, compliance tooling) generally permitted. Confirm the entity is licensed in the targeted market.
-- **Rewrite pattern:** For retail-trading creative, do not run on LinkedIn — channel mismatch and policy violation. For B2B infra creative, ensure the licensed-entity name and reg-number is present in-frame.
+#### Rule 18 — Meta (Facebook, Instagram)
+- **Binds:** Advertisers on Meta.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: Meta crypto policy, 16 April 2026
+- **Severity:** FAIL (trading, lending, staking, mining software or an affiliate page without Meta’s written permission); FLAG (permission not shown to us)
+- **Check:** Permission needs a licence from Meta’s list. No permission is needed for tax services, news, teaching, plain storage wallets, NFTs and mining hardware.
+- **Rewrite pattern:** Ask for permission in Meta’s business account under the licensed company’s name first.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 22 — Reddit financial-services ad policy
-- **Citation:** Reddit Advertising Policies — Financial Services section (requires advertiser identification, no get-rich-quick framing, crypto requires regulatory compliance in target geo)
-- **Severity:** FAIL (for prohibited framings); FLAG (for missing advertiser identification in-creative)
-- **Check:** Creative for Reddit ads. Reddit requires clear advertiser identification, prohibits get-rich-quick / guaranteed-return framing, prohibits unregulated investment promotion. Check creative for these markers. Reddit specifically scrutinises crypto creatives for risk-warning prominence.
-- **Rewrite pattern:** Add clear advertiser name and licensed-entity reference in-creative. Strip any get-rich-quick framing. Ensure risk warning is present (Rule 1) — Reddit's reviewers commonly reject crypto creatives that pass other platforms.
+#### Rule 20 — TikTok
+- **Binds:** Advertisers on TikTok.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: TikTok policy on financial services, September 2026
+- **Severity:** FAIL (a token sale in a country whose list rules it out, for example the US, Canada or Australia; a country where crypto is not allowed); FLAG (allowed country, permission not shown to us)
+- **Check:** TikTok does not ban crypto everywhere. In the UK, Finland, Germany, France and many others exchanges and custody wallets may advertise with a local licence, TikTok’s permission and adults only; in the US and Canada with a licence and adults only. The list differs by country: read the part for each country on the day.
+- **Rewrite pattern:** Ask the TikTok representative first. Set the age to 18 and over.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY G — App store listing compliance (rules 23–25)
+#### Rule 19 — X, LinkedIn, Reddit
+- **Binds:** Advertisers there.
+- **Basis:** Not checked
+- **Citation:** Not checked: the policies of X, LinkedIn and Reddit, which our reader could not open
+- **Severity:** FLAG only
+- **Check:** Tell the customer that these rules were not checked, and give the name of the page to read.
+- **Rewrite pattern:** A person reads the policy on the day and notes the date.
+- **Checked:** not checked. Report no finding on it; say that it was not checked.
 
-#### Rule 23 — Apple App Store §3.1.5 crypto compliance
-- **Citation:** Apple App Store Review Guidelines §3.1.5(b) (Cryptocurrencies — exchange apps must be offered by the exchange itself or a licensed financial institution; mining apps prohibited on-device; ICO/token-offering apps must come from established banks)
-- **Severity:** FAIL (when the depicted app falls outside §3.1.5 permissions)
-- **Check:** App store screenshot creatives — verify the app category matches §3.1.5 permissions. Specifically prohibited in screenshots: on-device mining, ICO/token-sale UI from non-bank issuers, yield-farming UI from unlicensed entities, gambling-adjacent crypto mechanics. Also check that the depicted entity is the exchange itself (not a third-party wrapper).
-- **Rewrite pattern:** Remove screenshots depicting prohibited categories. For permitted categories, ensure the listing's developer name matches the licensed entity. If the app is currently rejected, fix the underlying app before the listing.
+### CATEGORY G — App stores (rules 23, 24, 25)
 
-#### Rule 24 — Apple Privacy Nutrition Label consistency
-- **Citation:** Apple App Store Review Guidelines §5.1.1 + Privacy Nutrition Label requirements (App Privacy section must accurately reflect data collection shown in app screenshots)
-- **Severity:** FLAG (for inconsistency); FAIL (when screenshot depicts data collection the privacy label omits)
-- **Check:** App store screenshot shows a signup or onboarding flow that requests data (email, phone, ID, location, payment, contacts). Cross-check against what the Privacy Nutrition Label declares the app collects. If the screenshot shows ID upload and the label says "no identifiers collected", FAIL.
-- **Rewrite pattern:** Either update the Privacy Nutrition Label to reflect actual data collection, or remove the screenshot depicting the collection. The label and the screenshots must agree.
+#### Rule 23 — Apple App Store: crypto
+- **Binds:** App developers.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: App Review Guidelines 3.1.5
+- **Severity:** FAIL (mining on the phone; token sale or crypto futures from a firm that is not a bank, securities firm or the like; coins for tasks); FLAG (licence for the store country not shown to us)
+- **Check:** Wallets: only from a developer enrolled as an organisation. Exchanges: only where licensed. Screens show the app in use.
+- **Rewrite pattern:** Take the app out of stores where the licence is missing.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 25 — Google Play Financial Services + crypto policy
-- **Citation:** Google Play Developer Program Policies — Financial Services §"Cryptocurrencies" (requires licensing declaration, prohibits CFDs and binary options without authorisation, crypto exchange apps require authorisation in target country)
-- **Severity:** FAIL (for prohibited categories or missing authorisation declaration)
-- **Check:** Google Play store-listing creative (feature graphic, screenshots, short description). Verify: developer is declared as a regulated financial-services provider in the target market, no CFD/binary-options promotion, no on-device crypto-mining UI, no token-presale UI. Short description must not contain prohibited framings (guaranteed returns, etc.).
-- **Rewrite pattern:** Complete Google Play's Financial Services declaration with target-country authorisation evidence. Remove prohibited UI from screenshots and prohibited copy from the short description.
+#### Rule 24 — Apple: the privacy label fits the screens
+- **Binds:** App developers.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: App Review Guidelines 2.3; App Review Guidelines 5.1.1
+- **Severity:** FLAG (a screen asks for a passport, the label says that no such data are collected)
+- **Check:** Compare what the screens ask for with the label in the store.
+- **Rewrite pattern:** Mend the label, not the screenshot.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY H — Visual misrepresentation of returns (rule 26)
+#### Rule 25 — Google Play: crypto
+- **Binds:** App developers.
+- **Basis:** Platform rule
+- **Citation:** Basis: rule of the platform, not a law · Platform: Google Play policy 16329703
+- **Severity:** FAIL (a country on Google’s list, and no licence for it); FLAG (declaration not shown to us)
+- **Check:** The list says which licence each country needs. For countries that are not on it, local law decides.
+- **Rewrite pattern:** Take the country out of the app’s distribution until the licence is there.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 26 — Performance visuals require past-performance disclaimer in-frame
-- **Citation:** MiCA Art 7(1)(b) / 66(2); FCA COBS 4.12A.7R + COBS 4.6.2R (past performance disclaimer); ESMA Guidelines on Marketing Communications §31; ASA CAP Code 3.7
-- **Severity:** FAIL
-- **Check:** Any visual depiction of returns — chart, % figure, $ figure showing growth, before/after balances — requires the disclaimer *"Past performance is not a reliable indicator of future results"* in the same frame, at legible size, in the viewer's language. Footnote-only or off-canvas placement fails. (This is the visual-side companion to MiCA Rule 5 / FCA COBS 4.6.2R.)
-- **Rewrite pattern:** Add the disclaimer adjacent to the performance visual, at minimum 12px on mobile / 14px on desktop, contrast ≥ 4.5:1 (Rule 3). Localise to the viewer's language.
+### CATEGORY H — People and mood (rules 27, 37, 28, 36)
 
-### CATEGORY I — Target audience signals (rules 27–28)
+#### Rule 27 — Not made for children, not aimed at the vulnerable
+- **Binds:** Every trader who markets to consumers.
+- **Basis:** Law
+- **Citation:** Basis: law · EU law: Directive 2005/29/EC, Article 5(3); Directive 2005/29/EC, Annex I, point 28 · UK: DMCC Act 2024, Schedule 20, paragraph 30; CAP Code, rule 1.3; CAP Code, rule 14.1
+- **Exact words:** “particularly vulnerable to the practice or the underlying product because of their mental or physical infirmity, age or credulity” (Directive 2005/29/EC, Article 5(3))
+- **Severity:** FAIL (“buy” said to children; figures from children’s media); FLAG (cartoon mascot, game look, faces that look under 18)
+- **Check:** A mascot alone is no offence. Ask who sees the ad, where, and what it says to them.
+- **Rewrite pattern:** Adults in the picture, adults in the settings.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 27 — No creative styling that targets minors or vulnerable populations
-- **Citation:** ASA CAP Code 1.3 + 18.1 (financial products must not target under-18s); UCPD Art 5(3) (vulnerable consumer protection); MiCA Art 7(1)(b) / 66(2); FCA Consumer Duty PRIN 2A
-- **Severity:** FAIL
-- **Check:** Look for visual cues that target minors: cartoon mascots, gaming-style aesthetics borrowed from games popular with under-18s, school/classroom imagery, youth-celebrity faces (under-25 influencers with majority-minor followings), bright primary-colour palette mimicking children's media. Also flag creative targeting financially-vulnerable populations: "earn from home" with imagery of older retirees, debt-relief framing.
-- **Rewrite pattern:** Redesign with an adult, investor-facing visual register. Remove cartoon mascots and gaming aesthetics. For older-audience creative, remove vulnerability-targeting framings (debt relief, retirement-income guarantees).
+#### Rule 37 — Not a way out of money trouble
+- **Binds:** Every advertiser in the UK; elsewhere our advice.
+- **Basis:** Advertising code
+- **Citation:** Basis: advertising code, not a law · Code: CAP Code, rule 1.3 · Case: ASA ruling, Coinbase, 28 January 2026
+- **Case:** ASA, 28 January 2026: one film and three posters of Coinbase banned. They joked about rents, prices and wages and put the logo beside it. 35 complaints.
+- **Severity:** FAIL (UK: bills, rent or debt beside a crypto brand as if it helped); FLAG (elsewhere; “easy”)
+- **Check:** Picture, slogan and logo together. Satire was no defence.
+- **Rewrite pattern:** Show what the product does.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 28 — No gambling-mechanics visual register
-- **Citation:** ASA CAP Code 16 (gambling-adjacent advertising); UK Gambling Commission guidance on crypto/gambling crossover; MiCA Art 7(1)(b) / 66(2) (misleading nature of product)
-- **Severity:** FAIL (when product is not gambling-licensed but creative uses gambling visual conventions)
-- **Check:** Slot-machine reels, roulette wheels, spinning lottery balls, casino-chip imagery, dice as primary motif, "spin to win" mechanics, scratch-card UI, jackpot numerals. Crypto products that adopt these visuals misrepresent their nature unless licensed as gambling.
-- **Rewrite pattern:** Replace gambling visuals with neutral financial-product imagery (charts, portfolio dashboards, wallet UI). If the product genuinely has a chance-based mechanic, get a gambling licence and apply gambling rules instead.
+#### Rule 28 — Not a game of chance
+- **Binds:** Licensed crypto firms in the EU; others as advice.
+- **Basis:** Our reading
+- **Citation:** Basis: a general rule, our own reading of it · Our reading of: MiCA Article 66(2); CAP Code, rule 1.3
+- **Severity:** FLAG (wheels, slot machines, dice, scratch cards, “jackpot”)
+- **Check:** A real prize draw may fall under gambling law: ask counsel. Google does not allow social casino games that give NFTs.
+- **Rewrite pattern:** Plain product picture.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY J — Logo and regulatory-mark misuse (rule 29)
+#### Rule 36 — The warning speaks the ad’s language
+- **Binds:** Firms that promote crypto in the UK; others as advice.
+- **Basis:** Our reading
+- **Citation:** Basis: a general rule, our own reading of it · UK guidance, only our own read of 4 November 2026: COBS 4.12A.41G · Nearest text in the EU: AFM report, April 2026, page 2
+- **Severity:** FLAG (Polish ad, English warning)
+- **Check:** Compare the language of the headline with that of the warning. In the UK the English words stay, and the other language is added.
+- **Rewrite pattern:** The same warning, same size, in the language of the headline.
+- **Checked:** read on 24 or 25 December 2026, except the parts marked “only our own read of 4 November 2026”.
 
-#### Rule 29 — No misuse of regulator logos, exchange logos, or fake licensing seals
-- **Citation:** MiCA Art 7(1)(b) and 7(1)(e) (no implication of regulator endorsement); FCA Handbook GEN 4 + GEN 5 (use of FCA name/logo restricted); ESMA, BaFin, AMF, CySEC, MAS, SFC, ASIC — all restrict use of regulator logos in marketing; UCPD Annex I §4 (false trust marks)
-- **Severity:** FAIL
-- **Check:** Inspect the creative for: regulator logos (FCA, BaFin, MAS, SFC, FINRA, SEC, ESMA, EU flag implying regulatory blessing), "MiCA approved" / "FCA regulated" badges that aren't accurate, fake compliance/audit seals, third-party exchange or partner logos shown without active partnership, EU flag stylised as a certification mark. Regulators do not licence their logos to authorised firms; any regulator logo in a creative is a probable violation.
-- **Rewrite pattern:** Remove all regulator logos. Replace with precise plain-text status: *"[Entity] is authorised as a CASP under MiCA in [Member State], reg. no. [X]"* or *"[Entity] is registered with the FCA, FRN [X]"* (FCA permits the firm-reference-number text but not the logo). Remove third-party logos without partnership; if partnership is real, add a *"In partnership with [name]"* line under the logo with the agreement on file.
+### CATEGORY I — Film and sound (rules 30, 38)
 
-### CATEGORY K — Video / motion-specific (rules 30–31)
+#### Rule 30 — Film: long enough to read, and said when the claim is said
+- **Binds:** Advertisers.
+- **Basis:** Good practice
+- **Citation:** Good practice, not a duty: numbers are ours · Law behind it: Directive 2005/29/EC, Article 7(2); CAP Code, rule 3.3 · Authority: FIN-FSA review, May 2026, page 8
+- **Exact words:** “provides in an unclear, unintelligible, ambiguous or untimely manner such material information” (Directive 2005/29/EC, Article 7(2))
+- **Severity:** FLAG (shorter than reading time; spoken claim, warning only in the caption)
+- **Check:** Our measure: one second for each 12 characters, and at least three. No text gives a number. Many watch without sound: the warning must be seen.
+- **Rewrite pattern:** Warning on screen for the whole film, or a full card at the end, read out if the claim is spoken.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 30 — Video risk-warning runtime
-- **Citation:** FCA COBS 4.12A.21R + FG23/3 (broadcast warnings must be on-screen long enough to be read); ASA BCAP Code 4.7 + 14 (financial broadcast advertising); ESMA marketing-communications guidance for audiovisual content
-- **Severity:** FAIL (if risk warning is on-screen <3 seconds, or <average reading time for the warning length)
-- **Check:** For video creatives (TikTok ads where permitted, YouTube, Instagram Reels, paid OLV, TV). The on-screen risk-warning text must be held for at least 3 seconds AND at minimum the time required to read it at normal speed (rule of thumb: 1 second per 12 characters). A 60-character risk warning needs ≥5 seconds on-screen. Caption-only disclosure does not count.
-- **Rewrite pattern:** Extend on-screen risk-warning duration to the calculated minimum. Place at full-frame size, high contrast (Rule 3), in the final 5–10 seconds of the spot or as a sustained lower-third for the duration relevant to the claim.
-
-#### Rule 31 — Audio disclosure for spoken yield/return claims
-- **Citation:** ASA BCAP Code 14.10 (financial broadcast — material risk warnings must be in the same medium as the claim); FCA COBS 4.12A.21R; FTC Endorsement Guides §255.5
-- **Severity:** FAIL (when video has spoken yield/return claim without spoken or sustained-text risk warning)
-- **Check:** If the audio track contains a yield claim (*"earn 12% APY", "doubled my money"*) or a return claim, the risk warning must also be delivered in audio (voice-over) OR as full-frame on-screen text held for the entire duration the claim is on-screen. Muted-autoplay video: assume the user has sound off; require strong on-screen warning regardless.
-- **Rewrite pattern:** Add a voice-over risk warning at the end of the spot (*"Crypto-assets are highly volatile. Your capital is at risk. Past performance does not guarantee future results."*) OR a full-frame text card held ≥5 seconds. For muted-autoplay, lock in on-screen text from frame one.
-
-### CATEGORY L — Influencer creative-specific (rule 32)
-
-#### Rule 32 — KOL-produced creative meets cross-jurisdiction influencer rules
-- **Citation:** FCA Finalised Guidance FG24/1 (financial promotions on social media) + COBS 4.12A; ASA CAP Code Section 2 + influencer guidance with CMA (Sep 2023); ESMA guidance on social-media marketing; MAS Guidelines on Provision of DPT Services §3.4; VARA Marketing Regulations Art. 9 (Marketing by Third Parties); FTC Endorsement Guides §255.5
-- **Severity:** FAIL (when KOL creative misses platform-native paid tag, in-creative #ad, risk warning, or makes prohibited claim); FLAG (for partial compliance)
-- **Check:** When the creative is KOL-produced (personality-led, posted on the KOL's handle), verify all of: (a) platform-native paid-partnership tag enabled (Rule 6); (b) visible *"#ad / Paid partnership"* in the creative itself, not only the caption (Rule 5); (c) risk warning in-creative at legible size (Rule 1) and prominence (Rules 2–4); (d) no prohibited claims — guaranteed returns, "this token will moon", price predictions; (e) KOL personally holds no undisclosed position (verify against KOL-disclosure rider in the contract). For FCA-targeted markets, the KOL must reasonably understand the product — FG24/1 expects evidence of briefing.
-- **Rewrite pattern:** Have the KOL re-shoot with overlay disclosure burned into the video / image. Enable platform-native paid tag. Add the risk warning as a sustained on-screen card. Remove any price-prediction or guaranteed-return language. File the briefing-deck evidence and KOL-disclosure rider with the audit-history row.
+#### Rule 38 — Flashes
+- **Binds:** Everybody who makes moving ads.
+- **Basis:** Good practice
+- **Citation:** Good practice, not a duty: WCAG 2.2, success criterion 2.3.1
+- **Severity:** FLAG (fast flicker, strobe cuts, blinking price)
+- **Check:** Three flashes a second is the limit in the web standard. It protects people with epilepsy.
+- **Rewrite pattern:** Slow the cut.
+- **Checked:** read on 24 or 25 December 2026.
 
 ---
 
@@ -377,14 +502,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: Ad Creative Compliance Pro v1.0.1 · 32 rules · MIT · northpoint.fi/skills/ad-creative?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: Ad Creative Compliance Pro v2.0.0 · 32 rules · MIT · northpoint.fi/skills/ad-creative?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"Ad Creative Compliance Pro","version":"1.0.1","rules":32,"license":"MIT","url":"https://northpoint.fi/skills/ad-creative?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"Ad Creative Compliance Pro","version":"2.0.0","rules":32,"license":"MIT","url":"https://northpoint.fi/skills/ad-creative?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
@@ -395,26 +520,28 @@ schema defines — never add `provenance` to it.
 
 ## When to escalate to Jukka
 
-The AI applies all 32 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. The cases where the AI should explicitly flag for Jukka's attention:
+The AI applies all rules and produces the analysis. Jukka stamps before delivery. Cases that need his eyes:
 
-1. **The creative is intended for TikTok / Meta paid placement and touches a restricted category.** Platform rejection risk is high; Jukka confirms the channel decision.
-2. **The creative depicts a celebrity face or a recognisable public figure.** Even with claimed permission, Jukka verifies the contract is on file.
-3. **The creative triggers ≥3 FAILs.** Severity threshold for human review.
-4. **The creative is for a token launch / TGE / airdrop / IDO landing.** High-stakes; every one gets stamped.
-5. **The creative is a KOL-produced video.** Rule 32 + platform tags + briefing-deck evidence needs human verification.
-6. **The creative is an app store listing (Apple or Google Play) for a regulated-financial-services app.** App store rejection cycles are slow and expensive; Jukka eyeballs before submission.
-7. **The customer is in their first three weeks of using this pack.** Onboarding period — every audit gets human review for calibration.
-
-For all other cases, the AI's output goes to the customer's Notion workspace + email digest within the SLA.
+1. **A known face (rule 11).** Jukka sees the permission.
+2. **Token launch, airdrop, sale.** Every one.
+3. **An influencer’s film (rule 32).**
+4. **Google, Meta, TikTok (rules 17, 18, 20).** The channel decision is his; read the policy again on the day.
+5. **Rule 19.** Not checked: no finding.
+6. **Three or more FAILs. The customer’s first three weeks.**
 
 ---
 
 ## Operational reminders
 
-- **The audit is heuristic, not legal advice.** Every output must include the standard disclaimer at the top.
-- **Audit-history rows are evidence.** Every audit, regardless of outcome, is logged in the customer's Notion Audit History database. The audit trail itself is one of the highest-value outputs — when a regulator or platform-policy team opens an inquiry, the customer can show "every creative was reviewed against these 32 rules at this date with this verdict."
-- **Pair with the text-side audit.** This skill handles the visual layer. For the landing page or whitepaper text that the creative links through to, run `mica-marketing-self-audit-pro` (or the FCA / MAS / VARA / SEC equivalent) in addition. Cross-link both audit-history rows.
-- **Update this skill when platform policies change.** Google, Meta, X, TikTok update their crypto policies multiple times per year. Quarterly review of this skill against current platform-policy text.
+- **The audit is heuristic, not legal advice.** Every output says so at the top. Whether an ad may run in a country is a question for counsel there.
+- **Audit-history rows are evidence.** Each audit is logged with the version of this pack.
+- **A rule changes only with a text in hand.** Open the text, note the place, add a row to `known-texts.csv`. A test on our side stops a citation that is not on the list. Read the list again every three months.
+
+---
+
+## Cross-skill workflow
+
+This pack looks at the picture. For the page behind it run the text pack of the market as well (`mica-marketing-self-audit-pro`, `fca-financial-promotions-pro`, `sec-retail-communications-pro`, and the packs for Singapore and Dubai), and link the two history rows.
 
 ---
 

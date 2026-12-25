@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use these rule packs, please cite them as below."
 title: "NorthPoint compliance skill packs"
 abstract: >-
-  11 operator-grade marketing-compliance rule packs published as plain
-  Markdown SKILL.md files, 295 rules across 9 counted packs.
+  11 marketing-compliance skills published as plain
+  Markdown SKILL.md files, 247 rules in 8 packs.
   Information, not legal advice.
 type: dataset
 authors:
@@ -57,13 +57,13 @@ references:
   - type: data
     title: "MAS Marketing Self-Audit Pro"
     abbreviation: "mas-marketing-self-audit-pro"
-    notes: "37 rules (from its h1)"
+    notes: "29 rules (from its h1)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/mas-marketing-self-audit-pro/SKILL.md"
     license: MIT
   - type: data
     title: "mica-marketing-self-audit"
     abbreviation: "mica-marketing-self-audit"
-    notes: "40 rules (from its description)"
+    notes: "40 rules (the rules of mica-marketing-self-audit-pro, counted there)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/mica-marketing-self-audit/SKILL.md"
     license: MIT
   - type: data
@@ -73,7 +73,7 @@ references:
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/mica-marketing-self-audit-pro/SKILL.md"
     license: MIT
   - type: data
-    title: "SEC Retail Communications Self-Audit Pro"
+    title: "US Retail Communications Self-Audit Pro"
     abbreviation: "sec-retail-communications-pro"
     notes: "25 rules (from its h1)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/sec-retail-communications-pro/SKILL.md"

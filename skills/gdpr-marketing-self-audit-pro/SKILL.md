@@ -1,19 +1,20 @@
 ---
 name: gdpr-marketing-self-audit-pro
-description: Full GDPR + ePrivacy marketing self-audit. Invoke when you submit a marketing asset (email, signup form, cookie banner, landing page, privacy notice, ad creative, KOL contract, marketing automation flow) for the full 30-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; reflects GDPR, ePrivacy Directive, EDPB Guidelines, and operator-grade interpretive notes.
+description: Full GDPR + ePrivacy marketing self-audit. Invoke when you submit a marketing asset (email, signup form, cookie banner, landing page, privacy notice, ad creative, KOL contract, marketing automation flow) for the full 30-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; every rule names the article, the court case or the paper of the authorities it rests on, or says that it is our own reading.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 1.0.0
+  version: 2.0.0
   authored: 2026-05-05
   published: 2026-09-03
+  revised: 2026-12-25
   jurisdiction: EU/EEA (GDPR + ePrivacy)
 ---
 
 # GDPR Marketing Self-Audit Pro — 30 Rules
 
-This is the engine that powers the full audit behind `northpoint.fi/check/gdpr`. The public version checks 5 rules. This skill checks all 30+, with operator-grade interpretive notes that the public version doesn't include.
+This is the engine behind the full audit on `northpoint.fi/check/gdpr`. The public version checks 5 rules. This skill checks all 30.
 
 **Before you start:** if `.agents/crypto-company.md` exists, read it first and take jurisdictions, licences and token status from it — do not re-ask what it answers. If it is absent, suggest running `crypto-company-context` once, then continue.
 
@@ -21,230 +22,375 @@ This is the engine that powers the full audit behind `northpoint.fi/check/gdpr`.
 
 ## How to invoke this skill
 
-You submit a marketing asset (text, URL, screenshot, or PDF excerpt) plus optional metadata: asset type (email / signup form / cookie banner / landing page / privacy notice / ad / KOL contract / marketing-automation flow), intended jurisdiction(s), audience characteristics (B2C retail vs B2B vs mixed, EU/EEA only or global, includes minors etc.).
+You submit a marketing asset (text, URL, screenshot or PDF excerpt) plus metadata: asset type, countries, consumers or companies, and whether minors may see it.
 
-The model applies all 30 rules in order, classifies each as PASS / FLAG / FAIL, summarises the per-rule findings, and produces:
+The model applies all 30 rules, classifies each as PASS / FLAG / FAIL, and produces:
 
 1. **Verdict line** — `X FAIL · Y FLAG · Z PASS · {ALL CLEAR | ATTENTION | DO NOT SHIP}`
-2. **Per-rule analysis** — for each FAIL/FLAG: the specific text matched, the rule citation, the suggested rewrite
-3. **Stamped read** (if Jukka is in the loop) — 1–3 sentences of judgment beyond the rule engine
-4. **Audit-history row** — JSON object suitable for writing to the customer's Notion Audit History database
+2. **Per-rule analysis** — for each FAIL/FLAG: the exact text or picture part, the citation, the suggested rewrite
+3. **Stamped operator's read** (1–3 sentences from Jukka, if he is in the loop)
+4. **Audit-history row** (JSON for Notion)
 
-If the asset is a screenshot or PDF, describe what's visible and apply the rules to the visible content.
+If the asset is a screenshot or PDF, describe what is visible and apply the rules to that. What happens after a click cannot be judged from a picture: say so.
 
 ---
 
 ## System-prompt instructions
 
-When invoked, the model takes the role of a senior crypto-marketing operator with GDPR + ePrivacy fluency. The disposition:
+When invoked, the model takes the role of a senior crypto-marketing operator who knows GDPR and the ePrivacy rules.
 
-- **Marketing-side, not privacy-side.** This skill audits marketing-channel GDPR exposure (consent flows, cookie banners, profiling, unsubscribe, transparency at point of collection). It does NOT audit DPO-level work — vendor DPAs, breach response, full ROPA, DPIAs, transfer-impact assessments. If the asset crosses into DPO territory, note that and recommend qualified counsel.
-- **Severity calibration.** FAIL = blackletter breach unlikely to survive a DPA inquiry; FLAG = needs attention but defensible with context; PASS = rule satisfied or doesn't apply.
-- **Member-state nuance matters.** GDPR is EU-wide but national supervisors interpret and enforce differently. When relevant, note which national DPAs are stricter (e.g. France/CNIL on cookie banners; Germany/Bundesländer on consent; Ireland/DPC for big-tech adjacency).
-- **ePrivacy is its own regime.** Cookies, marketing emails, B2B vs B2C distinctions sit under the ePrivacy Directive (and the upcoming ePrivacy Regulation), not under GDPR alone. Cite both when relevant.
-- **Specific over general.** Quote the exact text from the asset that triggers the rule. Provide concrete rewrites.
+- **Marketing side, not privacy side.** Forms, banners, mails, profiles, notices at the point of collection. Contracts with processors, data breaches, impact assessments and transfer assessments are for the data protection officer and counsel.
+- **Two laws.** The GDPR holds directly. The ePrivacy Directive (cookies, e-mail, SMS) holds through the law of each country, and the countries differ. The proposal for an ePrivacy Regulation was withdrawn; the directive stays.
+- **Mail to companies follows national law** (rule 34).
+
+**What stands behind a rule.** Each rule carries its basis, and the finding must say it. In this pack: 24 law, 3 reading of a named authority or court, 2 our reading, 1 good practice.
+
+**Severity.** FAIL only where words that the text asks for are missing or contradicted. “Our reading”, “Good practice” and “Not checked” are FLAG at most. PASS includes “rule does not apply”.
+
+- **Never say “breach” or “illegal”.** The audit reads one asset from outside on one day. Write “the page does not show …”.
+- **Specific over general.** Quote the exact text. If the asset has no instance of the trigger, the rule passes (note “rule does not apply”).
+- **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once whether a point is law, a reading or our advice.
+- **Never cite a text that is not on the list** in `known-texts.csv`. If a buyer asks “which guideline is that?”, the answer is in the Citation line, or it is “none: this is our advice”.
+- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we could not open it at the authority itself, and the finding says so.
+
+---
+
+## Which texts stand behind the rules
+
+- **GDPR and the ePrivacy Directive**: read at legislation.gov.uk, which prints the GDPR as adopted in 2016 and EU directives as they stood at the end of 2020. The EU’s own law site was closed to our reader. We did not search for later changes: check the EU’s consolidated text once before a paid audit goes out.
+- **The European Data Protection Board**: Guidelines 05/2020 (consent), 2/2023 (trackers), 03/2022 (deceptive design), Opinion 08/2024 (pay or accept), report on cookie banners (January 2023); and WP251rev.01.
+- **The Court of Justice**: Planet49, SCHUFA, StWL and Schrems II, read in the Court’s press releases.
+- **Fines**: the list of the French authority CNIL. It describes the firms and does not name them.
+
+What is not here: the rules of the 27 countries on e-mail and cookies, apart from the table named in rule 34 and France’s age for children.
 
 ---
 
 ## The 30 rules
 
-Rules 1–5 are the public version (already on `northpoint.fi/check/gdpr`). Rules 6–30 are in this pack.
+Rules 1 to 5 are the public version (on `northpoint.fi/check/gdpr`). The numbers 10, 17, 21, 23, 24, 26, 27, 30 belonged to rules of version 1; they are retired. The rules 31, 32, 34, 35, 36, 37, 38, 39 are new in version 2.
 
-### CATEGORY A — Lawful basis & consent quality (rules 1, 6–9)
+### CATEGORY A — Consent (rules 1, 8, 6, 31, 9)
 
-#### Rule 1 — Consent must be freely given (no forced/bundled consent)
-- **Citation:** GDPR Art. 7 + EDPB Guidelines on Consent (05/2020)
-- **Severity:** FAIL
-- **Check:** Phrases that bundle marketing consent with account creation or terms acceptance: *"by signing up you agree to receive marketing", "you will be added to our newsletter automatically", "we'll send you marketing"*. Marketing consent must be a separate, granular, explicit opt-in.
-- **Rewrite pattern:** Separate the consent: *"☐ I would like to receive product updates by email"* — unticked, opt-in, removable from the signup flow without preventing account creation.
+#### Rule 1 — Marketing consent is not a condition of the account
+- **Binds:** The company that decides why and how data are used (the controller).
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 4(11); GDPR Article 7(4); GDPR Recital 43 · Authority: EDPB Guidelines 05/2020, paragraphs 13 and 14
+- **Exact words:** “freely given, specific, informed and unambiguous indication of the data subject’s wishes” (GDPR Article 4(11))
+- **Severity:** FAIL (“by signing up you agree to receive offers”); FLAG (a separate box, but the form does not go on without it)
+- **Check:** Can a person open the account and say no to marketing? Look at the sentence under the button and at required fields.
+- **Rewrite pattern:** *"☐ Send me product news by e-mail. You can stop at any time."* Empty box, not required.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 6 — Granularity of consent (per purpose, per channel)
-- **Citation:** GDPR Art. 7(2) + Recital 32 + EDPB Guidelines on Consent
-- **Severity:** FAIL (when missing); FLAG (when partial)
-- **Check:** A single tick-box covering "marketing emails AND SMS AND third-party promotions AND analytics AND personalisation" fails the granularity requirement. Each distinct purpose / channel should have its own consent.
-- **Rewrite pattern:** Provide separate checkboxes: *"☐ Email updates  ☐ SMS alerts  ☐ Third-party offers  ☐ Personalised recommendations"*. Each unticked. Each individually withdrawable.
+#### Rule 8 — The person acts: no box ticked in advance, no silence
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 4(11); GDPR Recital 32 · Court: CJEU C-673/17 Planet49, press release 125/19 · Authority: EDPB Guidelines 05/2020, paragraph 86
+- **Exact words:** “Silence, pre-ticked boxes or inactivity should not therefore constitute consent” (GDPR Recital 32)
+- **Case:** Court of Justice, 1 October 2019 (Planet49): a box ticked in advance is not consent.
+- **Severity:** FAIL (box ticked in advance, “by scrolling you agree”, “if we do not hear from you”)
+- **Check:** The state of every box and switch when the page opens. Scrolling and swiping are never consent, writes the European board of authorities.
+- **Rewrite pattern:** All boxes and switches off. The person turns them on.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 7 — Withdrawability of consent (as easy to withdraw as to give)
-- **Citation:** GDPR Art. 7(3) — withdrawal must be as easy as giving
-- **Severity:** FAIL
-- **Check:** If giving consent is one click and withdrawing requires emailing customer support, calling a phone number, or filling out a form, fail.
-- **Rewrite pattern:** Provide one-click unsubscribe and a self-serve preferences centre matching the granularity of the original consent. Match the affordance.
+#### Rule 6 — One box for each purpose, and the channels are named
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Recital 32; GDPR Recital 43; GDPR Article 7(2) · Authority: EDPB Guidelines 05/2020, paragraphs 42 to 44 · Channels: Directive 2002/58/EC, Article 13(1)
+- **Exact words:** “does not allow separate consent to be given to different personal data processing operations despite it being appropriate in the individual case” (GDPR Recital 43)
+- **Severity:** FAIL (one box for own news, partners’ offers and ad profiles together); FLAG (“marketing” without naming e-mail, SMS or messenger)
+- **Check:** The law asks for one choice for each purpose. For channels we found no text that asks for one box each; naming them is what makes the consent specific. A “yes” to e-mail does not cover SMS or WhatsApp if those were not named.
+- **Rewrite pattern:** *"☐ [Firm]’s news by e-mail  ☐ by SMS  ☐ Offers from partners we list here ([link])"*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 8 — Pre-ticked or silence-as-consent
-- **Citation:** GDPR Art. 4(11) + Recital 32 + Planet49 (CJEU C-673/17) + EDPB Guidelines
-- **Severity:** FAIL
-- **Check:** Pre-ticked consent boxes, "by continuing to scroll you consent", silence-as-acceptance, or "deemed consent" patterns. All fail under GDPR's affirmative-action requirement.
-- **Rewrite pattern:** Default state for consent is unticked / unselected. Affirmative action (clicking, ticking, sliding a toggle) is required.
+#### Rule 31 — You can show who agreed, when and to what
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 7(1); GDPR Recital 42 · Cases: CNIL list of sanctions
+- **Exact words:** “shall be able to demonstrate that the data subject has consented” (GDPR Article 7(1))
+- **Case:** France, 15 May 2025: EUR 900,000 against a marketing company; proof of consent is one of the points (CNIL list).
+- **Severity:** FLAG (from outside we see only the form: ask for the record); FAIL (the firm says it has none)
+- **Check:** Text of the form at that time, date, channel, source. A list without this is a list without consent.
+- **Rewrite pattern:** Store with each address: the wording, the version of the form, date and time, and the page.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 9 — Children's consent (under 16, or 13 in some MS)
-- **Citation:** GDPR Art. 8 (digital services to children); Member-State variation (DE/FR: 16; UK pre-Brexit: 13; PL: 16; etc.)
-- **Severity:** FAIL (when targeting children without parental consent)
-- **Check:** When the asset is or could be reasonably reaching minors, age verification + parental consent for under-16s is required. Crypto-marketing rarely targets children, but if asset is on TikTok/YouTube without 18+ gating, flag.
-- **Rewrite pattern:** Add age gate: *"You must be 18 or over to use [Service]."* Verify at signup if material.
+#### Rule 9 — Children
+- **Binds:** The controller of an online service offered directly to a child.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 8(1) and (2); GDPR Recital 38 · National age: CNIL recommendation 4 (France: 15)
+- **Exact words:** “shall be lawful where the child is at least 16 years old” (GDPR Article 8(1))
+- **Severity:** FAIL (aimed at children, consent asked, nobody asks for a parent); FLAG (a game, a sticker pack or a school theme with a sign-up form)
+- **Check:** The age for a child’s own consent is 16, and a country may lower it to 13. In France it is 15. Look up the others. A box “I am over 18” is a statement, not a check.
+- **Rewrite pattern:** *"This service is for adults. We ask for your date of birth when you open an account."* No newsletter form on pages made for children.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY B — Right to object & unsubscribe (rules 2, 10–11)
+### CATEGORY B — No means no (rules 7, 2, 11, 35)
 
-#### Rule 2 — Unsubscribe / opt-out mechanism in marketing emails
-- **Citation:** GDPR Art. 21(2) + ePrivacy Directive Art. 13(3)
-- **Severity:** FAIL
-- **Check:** Every marketing email must contain a clear, working, free-of-charge opt-out mechanism. *"Reply STOP"* alone insufficient; should be a one-click link.
-- **Rewrite pattern:** Add: *"You're receiving this because you signed up at [domain]. [Unsubscribe](URL) at any time."* Link must be functional and one-click.
+#### Rule 7 — As easy to stop as to start
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 7(3) · Authority: EDPB Guidelines 05/2020, paragraphs 113 and 114
+- **Exact words:** “It shall be as easy to withdraw as to give consent” (GDPR Article 7(3))
+- **Case:** France, 15 May 2025: EUR 80,000 against a mailing company with a data business; withdrawal of consent is one of the points (CNIL list).
+- **Severity:** FAIL (one click to join, a letter or a phone call to leave); FLAG (a login or a question “why?” in between)
+- **Check:** Count the steps in and the steps out.
+- **Rewrite pattern:** *"Unsubscribe"* in each message, done with one click, and a page where each choice can be changed.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 10 — One-click unsubscribe (RFC 8058 + ePrivacy)
-- **Citation:** ePrivacy Directive Art. 13(3) + Gmail/Yahoo bulk-sender requirements (effective 2024) + RFC 8058
-- **Severity:** FLAG (FAIL for senders >5,000/day to Gmail/Yahoo)
-- **Check:** For commercial senders, the unsubscribe link must work in one click — no login required, no confirmation page that requires another click. Major ESPs (Mailchimp, Klaviyo, ActiveCampaign) handle this if configured correctly.
-- **Rewrite pattern:** Configure ESP for one-click unsubscribe. For high-volume senders, implement RFC 8058 List-Unsubscribe-Post header.
+#### Rule 2 — A way out in every marketing message
+- **Binds:** Everybody who sends marketing by e-mail or text.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 13(2) and (4); GDPR Article 21(2) and (3)
+- **Exact words:** “free of charge and in an easy manner” (Directive 2002/58/EC, Article 13(2))
+- **Severity:** FAIL (no link and no address to write to); FLAG (link that needs a login, or white on white)
+- **Check:** A valid address for the request to stop is the minimum. One click is our advice for the law; the big mailbox firms ask bulk senders for a one-click header, which is their own rule and was not opened for this version.
+- **Rewrite pattern:** *"You get this because you signed up at [site]. Unsubscribe: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 11 — Right to object disclosure (separate from unsubscribe)
-- **Citation:** GDPR Art. 21(1) — right to object to processing based on legitimate interest
+#### Rule 11 — The right to object to marketing is said clearly and apart
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 21(2) to (4); GDPR Recital 70
+- **Exact words:** “shall be presented clearly and separately from any other information” (GDPR Article 21(4))
+- **Severity:** FAIL (nothing about it at sign-up or in the first message); FLAG (only somewhere inside the privacy policy)
+- **Check:** It covers profiles made for marketing. It is absolute: no weighing of interests. It is due at the latest with the first message.
+- **Rewrite pattern:** *"You can object to marketing, and to profiles made for it, at any time: [link]. We then stop."*
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 35 — After a no, it stops
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 21(3); Directive 2002/58/EC, Article 5(3) · Cases: CNIL list of sanctions
+- **Exact words:** “the personal data shall no longer be processed for such purposes” (GDPR Article 21(3))
+- **Case:** France, 1 September 2025: EUR 150 million against an online clothes shop for cookies, on information and consent (CNIL list).
+- **Severity:** FAIL (trackers load after “Reject”, or mail comes after “Unsubscribe”); FLAG (not tested)
+- **Check:** Click “Reject”, reload, and look at what the browser sends. From a picture or a text alone this cannot be judged: say so.
+- **Rewrite pattern:** Tie each tag to the choice, and test it after every change of the tag manager.
+- **Checked:** read on 24 or 25 December 2026.
+
+### CATEGORY C — Cookies and trackers (rules 3, 12, 13, 36, 14, 15)
+
+#### Rule 3 — No tracker before the yes
+- **Binds:** Whoever runs the website or app.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 5(3) · Court: CJEU C-673/17 Planet49, press release 125/19 · Cases: CNIL list of sanctions
+- **Exact words:** “is only allowed on condition that the subscriber or user concerned has given his or her consent” (Directive 2002/58/EC, Article 5(3))
+- **Case:** France, 1 September 2025: EUR 325 million against a company with several online services (cookies, and marketing by electronic mail). 27 November 2025: EUR 1.5 million against a payment card company (CNIL list).
+- **Severity:** FAIL (“by using this site you accept cookies”; advertising tags fire when the page opens); FLAG (a banner without a choice)
+- **Check:** Only what is strictly needed for the service the user asked for is free of consent. It does not matter whether the data are personal.
+- **Rewrite pattern:** *"We would like to use cookies for statistics and adverts. [Accept] [Reject] [Choose]"* Nothing loads before the click.
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 12 — “Reject” stands beside “Accept”
+- **Binds:** Whoever runs the website or app.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Authorities: EDPB cookie banner report, January 2023, paragraphs 8 and 17
+- **Exact words:** “a vast majority of authorities considered that the absence of refuse/reject/not consent options on any layer with a consent button” (EDPB cookie banner report, January 2023)
+- **Severity:** FAIL (accept button, and no way to refuse on the same layer); FLAG (refusing is there, but pale or as a small link)
+- **Check:** Most authorities want it; a few did not agree. They set no rule on colour or contrast: they look at each banner and ask whether it misleads.
+- **Rewrite pattern:** Two buttons in the same size and style: *"Accept all"*, *"Reject all"*. A third: *"Choose"*.
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 13 — “Necessary” is really necessary
+- **Binds:** Whoever runs the website or app.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 5(3); GDPR Recital 43 · Authorities: EDPB cookie banner report, January 2023
+- **Exact words:** “as strictly necessary in order for the provider of an information society service explicitly requested by the subscriber or user to provide the service” (Directive 2002/58/EC, Article 5(3))
+- **Severity:** FAIL (adverts or social media tags under “necessary”); FLAG (statistics under “necessary”: the countries differ, and we did not look them up)
+- **Check:** Open the list behind “Choose”. Which names stand under “necessary”?
+- **Rewrite pattern:** Necessary: login, basket, security, the choice itself. Everything else gets its own switch, off.
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 36 — The banner says how long and who else
+- **Binds:** Whoever runs the website or app.
+- **Basis:** Law
+- **Citation:** Basis: law · Court: CJEU C-673/17 Planet49, press release 125/19 · Law: Directive 2002/58/EC, Article 5(3)
+- **Exact words:** “includes the duration of the operation of cookies and whether or not third parties may have access to those cookies” (CJEU C-673/17 Planet49, press release 125/19)
+- **Case:** Court of Justice, 1 October 2019 (Planet49).
+- **Severity:** FLAG (no word on duration or on third parties, or only in a long policy)
+- **Check:** First layer: what for, and that others get the data. One click further: names and duration for each cookie.
+- **Rewrite pattern:** *"Partners (12) can read these cookies for up to 13 months. See the list."*
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 14 — “Pay or accept”
+- **Binds:** First of all large online platforms; for others it is a warning.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Authority: EDPB Opinion 08/2024, paragraph 179
+- **Exact words:** “if they confront users only with a binary choice between consenting to processing of personal data for behavioural advertising purposes and paying a fee” (EDPB Opinion 08/2024)
 - **Severity:** FLAG
-- **Check:** When the asset processes data on legitimate-interest basis (not consent), the data subject's right to object must be communicated *clearly and separately* from the privacy policy. This is separate from the unsubscribe right.
-- **Rewrite pattern:** In privacy notice or signup flow: *"We process your data on the basis of legitimate interest in [purpose]. You can object at any time by [process]."*
+- **Check:** The opinion speaks of large platforms: “in most cases” the two-way choice will not do. A crypto site is seldom one. Ask for counsel before you build such a wall.
+- **Rewrite pattern:** Offer a third way without a fee: adverts that do not follow the person.
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY C — Cookie consent & ePrivacy specifics (rules 3, 12–15)
+#### Rule 15 — Pixels, links and app kits count as cookies
+- **Binds:** Whoever runs the website, app or mailing.
+- **Basis:** Authority
+- **Citation:** Basis: a general rule, as named authorities or courts read it · Law: Directive 2002/58/EC, Article 5(3) · Authority: EDPB Guidelines 2/2023, paragraphs 47 to 50
+- **Exact words:** “In the case of an email, the sender may include a tracking pixel to detect when the receiver reads the email” (EDPB Guidelines 2/2023)
+- **Severity:** FLAG (open tracking in mails, fingerprints, ad pixels or app kits that the banner or the form does not name)
+- **Check:** The board reads the cookie rule broadly: pixels in e-mails, links with an ID, storage in the browser, data that an app kit sends. Exceptions for what is strictly needed stay.
+- **Rewrite pattern:** In the sign-up text: *"We see whether you open our mails and which links you click. You can turn this off here."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 3 — No implied or pre-checked cookie consent
-- **Citation:** GDPR Art. 7 + ePrivacy Art. 5(3) + Planet49 (CJEU C-673/17)
-- **Severity:** FAIL
-- **Check:** Phrases that imply consent: *"by using this site you agree", "we use cookies to improve your experience"* without consent prompt, *"non-essential cookies on by default"*. All fail.
-- **Rewrite pattern:** Cookie banner with separate "Accept" and "Reject" buttons of equal prominence. Non-essential cookies off until explicit consent. Granular categories (analytics, marketing, etc.) toggleable separately.
+### CATEGORY D — What people are told (rules 4, 16, 18, 19, 37)
 
-#### Rule 12 — "Reject" button parity with "Accept"
-- **Citation:** EDPB Guidelines on cookie consent (2023) + Planet49 + CNIL guidance
-- **Severity:** FAIL
-- **Check:** "Accept all cookies" prominent button without an equivalent "Reject all" / "Decline" / "Only essential" option of equal visual weight. CNIL has been particularly active here. Burying the reject option behind "Customise" or smaller links fails.
-- **Rewrite pattern:** Equal visual weight for Accept and Reject buttons. Same colour, size, prominence. *"Customise"* is acceptable as a third option but not a substitute for *"Reject"*.
+#### Rule 4 — The company behind the form has a name and an address
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(1)(a); GDPR Recital 42
+- **Exact words:** “the identity and the contact details of the controller” (GDPR Article 13(1))
+- **Severity:** FAIL (no legal name anywhere on the way from the form to the policy); FLAG (only the brand at the form)
+- **Check:** “AcmeExchange” is a brand. Who is the company? The notice is due when the data are collected.
+- **Rewrite pattern:** *"Acme Crypto Services Oy, [address], [e-mail], is responsible for your data. More: [privacy notice]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 13 — Granular cookie categories
-- **Citation:** GDPR Art. 7(2) + ePrivacy + EDPB Guidelines
-- **Severity:** FLAG (FAIL when bundling many trackers under "essential")
-- **Check:** Cookie banners that lump analytics, marketing, advertising, and personalisation under a single "Accept" decision fail granularity. Also: classifying behavioural-advertising cookies as "essential" fails the strict-necessity test.
-- **Rewrite pattern:** Separate categories: Strictly Necessary (no opt-in), Functional, Analytics, Marketing/Advertising, Personalisation. Each user-toggleable. Strictly Necessary should genuinely be necessary.
+#### Rule 16 — Each purpose with its legal basis
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(1)(c) and (d); GDPR Article 6(1)
+- **Exact words:** “the purposes of the processing for which the personal data are intended as well as the legal basis for the processing” (GDPR Article 13(1))
+- **Severity:** FAIL (marketing is not named although the address is used for it); FLAG (“to improve our services”; one basis for everything)
+- **Check:** What is the address used for? For each use: consent, contract, legal duty, or a legitimate interest that is named.
+- **Rewrite pattern:** *"Order confirmations: contract. Newsletter: your consent. Identity check: legal duty."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 14 — Consent or pay (cookie wall) validity
-- **Citation:** EDPB Opinion 08/2024 on Consent or Pay (April 2024)
-- **Severity:** FLAG (FAIL in some MS for retail audiences)
-- **Check:** "Pay or accept advertising cookies" walls. EDPB's 2024 opinion: large online platforms can rarely satisfy "freely given" consent via pay-walls. For most crypto marketing surfaces, the cookie wall option is a flag — possible to do compliantly but most implementations fail.
-- **Rewrite pattern:** Default to a balanced banner without a paywall. If using paywall, ensure the alternative is "free with no advertising tracking" (not "free with advertising"), and obtain qualified counsel review.
+#### Rule 18 — Who receives the data
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(1)(e)
+- **Exact words:** “the recipients or categories of recipients of the personal data” (GDPR Article 13(1))
+- **Severity:** FLAG (“trusted partners”)
+- **Check:** The law allows categories. They must tell the reader something: mail service, identity check, chain analysis, ad platforms.
+- **Rewrite pattern:** *"Identity check: [name]. Mail: [name]. Adverts: Meta, Google. Chain analysis: [name]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 15 — Tracking technologies beyond cookies
-- **Citation:** ePrivacy Art. 5(3) — applies to "storing or accessing information stored on terminal equipment", not just cookies
+#### Rule 19 — How long the data are kept
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(2)(a)
+- **Exact words:** “the period for which the personal data will be stored, or if that is not possible, the criteria used to determine that period” (GDPR Article 13(2))
+- **Severity:** FLAG (“as long as necessary”); FAIL (nothing)
+- **Check:** Marketing data and identity papers have different periods. We have not opened the money-laundering rules: do not print “five years” from this pack.
+- **Rewrite pattern:** *"Newsletter address: until you unsubscribe, or 24 months after you last opened a mail. Identity papers: as long as the law on money laundering asks ([law, period])."*
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 37 — Contacts that came from somewhere else
+- **Binds:** The controller that got the data from others or from the web.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 14(2)(f); GDPR Article 14(3)(b) · Cases: CNIL list of sanctions
+- **Exact words:** “at the latest at the time of the first communication to that data subject” (GDPR Article 14(3))
+- **Case:** France, 4 April 2024: EUR 525,000 against a seller of telecom goods, on consent for electronic marketing and on information under Article 14 (CNIL list).
+- **Severity:** FAIL (first message does not say where the address comes from, or the partner’s form did not name the firm); FLAG (bought or rented list)
+- **Check:** Prize games, partner lists, events, scraped profiles. Did the person agree to mail from this firm by name?
+- **Rewrite pattern:** *"We have your address from [source], where you agreed on [date] to mail from [Firm]. Stop it here: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
+
+### CATEGORY E — Profiles and automatic decisions (rules 5, 20, 38)
+
+#### Rule 5 — Say that there is a profile
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(1)(c); GDPR Article 21(2) and (4)
+- **Exact words:** “which includes profiling to the extent that it is related to such direct marketing” (GDPR Article 21(2))
+- **Severity:** FLAG (“made for you”, “based on what you looked at”, “because you hold more than 1 BTC”, and no word on the profile or how to stop it)
+- **Check:** Were trades and balances collected for this? For adverts the article is 21. Articles 13(2)(f) and 22 are about automatic decisions with serious effects (rule 20).
+- **Rewrite pattern:** *"We choose these offers from what you did in the app. Turn it off: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 20 — A machine decides about the account
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 22(1) and (3); GDPR Article 13(2)(f) · Court: CJEU C-634/21 SCHUFA, press release 186/23 · Authority: WP251rev.01
+- **Exact words:** “meaningful information about the logic involved, as well as the significance and the envisaged consequences” (GDPR Article 13(2))
+- **Case:** Court of Justice, 7 December 2023 (SCHUFA): a score counts as such a decision if others lean on it heavily.
+- **Severity:** FAIL (“our system refuses accounts by itself, final”); FLAG (automatic refusal, limit or block without a word on a human look)
+- **Check:** Only decisions with legal or similarly serious effect. Most adverts are not that, says the paper of the authorities.
+- **Rewrite pattern:** *"A program checks your papers first. If it says no, ask us and a person looks again: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
+
+#### Rule 38 — Customer lists sent to ad platforms
+- **Binds:** The controller, together with the platform.
+- **Basis:** Our reading
+- **Citation:** Basis: a general rule, our own reading of it · Law, our reading: GDPR Article 13(1)(e); GDPR Article 26(1); GDPR Article 28(3)
+- **Exact words:** “Where two or more controllers jointly determine the purposes and means of processing, they shall be joint controllers” (GDPR Article 26(1))
 - **Severity:** FLAG
-- **Check:** Browser fingerprinting, web beacons, pixel trackers, local storage, IndexedDB tracking, postMessage tracking — all fall under ePrivacy 5(3) consent requirements. If the asset uses any of these without prompt, flag.
-- **Rewrite pattern:** Audit your tag manager / analytics setup. Apply the same consent requirements to fingerprinting, pixels, etc. as you do to cookies.
+- **Check:** “Custom audiences”, “lookalikes”, “conversion API”. Were people told that their address goes to the platform, and can they say no? Which contract covers it?
+- **Rewrite pattern:** *"We send a coded form of your e-mail to Meta to show or hide our adverts. Say no here: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY D — Transparency at point of collection (rules 4, 16–19)
+### CATEGORY F — Data that leaves, data that is delicate (rules 22, 25, 39)
 
-#### Rule 4 — Controller identity & contact disclosed
-- **Citation:** GDPR Art. 13(1)(a)
-- **Severity:** FLAG
-- **Check:** Data-collection contexts must identify the data controller. *"AcmeExchange"* is insufficient if the legal entity is *"Acme Crypto Services Oy"*. Also: provide contact info (email or postal).
-- **Rewrite pattern:** Near the data-collection point: *"Data controller: [Legal Entity], [registered address], [contact email]. See [Privacy Policy] for full details."*
+#### Rule 22 — Data that leave the EEA
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 13(1)(f); GDPR Article 45; GDPR Article 46; GDPR Article 49(1) · Court: CJEU C-311/18 Schrems II, press release 91/20
+- **Exact words:** “the existence or absence of an adequacy decision by the Commission” (GDPR Article 13(1))
+- **Severity:** FAIL (US tools in use, and the notice says that data stay in the EU); FLAG (“may be transferred abroad” without country or safeguard)
+- **Check:** Name the country and the ground: a decision of the Commission, standard clauses, or consent for a single case. Which countries have a decision today was not looked up for this version: check the Commission’s list on the day.
+- **Rewrite pattern:** *"Our mail service is in the United States. Ground: [Commission decision / standard contractual clauses]. Copy: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 16 — Purpose of processing disclosed
-- **Citation:** GDPR Art. 13(1)(c) + EDPB Transparency Guidelines (2018)
-- **Severity:** FLAG (when missing); FAIL (when materially misframed)
-- **Check:** Generic "to improve our services" purposes fail specificity. Each specific purpose must be disclosed at the point of collection — not buried in a 20-page privacy policy.
-- **Rewrite pattern:** List the specific purposes: *"Your email is used to: send order confirmations, send weekly product updates (with your consent), and verify your identity for AML compliance."*
+#### Rule 25 — Faces and other delicate data
+- **Binds:** The controller.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: GDPR Article 9(1) and (2)(a)
+- **Exact words:** “biometric data for the purpose of uniquely identifying a natural person” (GDPR Article 9(1))
+- **Severity:** FAIL (face check used for adverts or given on; or consent to it hidden in the terms); FLAG (face check without a word on its ground and on deletion)
+- **Check:** Health, religion, politics, union, sexual life, origin, genes, and biometric data used to identify somebody. Consent must be explicit, or another point of Article 9(2) must fit: ask counsel which.
+- **Rewrite pattern:** *"We compare your face with your passport to check who you are. ☐ I agree. We delete the scan after [period]. Other way: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 17 — Lawful basis disclosed per purpose
-- **Citation:** GDPR Art. 13(1)(c) + EDPB Guidelines
-- **Severity:** FLAG
-- **Check:** Each processing purpose has a lawful basis (consent, contract, legal obligation, vital interests, public task, legitimate interest). Marketing is typically consent. KYC processing is typically legal obligation. Mixed disclosure that obscures which basis applies to which purpose flags.
-- **Rewrite pattern:** Per-purpose: *"Order confirmations: Article 6(1)(b) — necessary for performance of contract. Marketing emails: Article 6(1)(a) — your consent. Identity verification: Article 6(1)(c) — legal obligation under AMLD."*
+#### Rule 39 — A wallet address can be personal data
+- **Binds:** The controller.
+- **Basis:** Our reading
+- **Citation:** Basis: a general rule, our own reading of it · Law, our reading: GDPR Article 4(1)
+- **Exact words:** “‘personal data’ means any information relating to an identified or identifiable natural person” (GDPR Article 4(1))
+- **Severity:** FLAG (“your data are anonymous”, “we collect nothing”, while addresses are stored with an account, an e-mail or an IP address)
+- **Check:** Airdrop forms, “connect wallet” buttons, leaderboards. If the firm can link the address to a person, all rules above apply.
+- **Rewrite pattern:** *"We store your wallet address together with your e-mail. This is personal data; see [notice]."*
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 18 — Recipients / categories of recipients
-- **Citation:** GDPR Art. 13(1)(e)
-- **Severity:** FLAG
-- **Check:** Privacy notice must list recipients of personal data. "We may share your data with our partners" without specifying who/why fails. Crypto-specific: KYC providers (Sumsub, Onfido, Persona), AML providers (Chainalysis, Elliptic, TRM), payment processors, analytics, advertising platforms.
-- **Rewrite pattern:** List categories with examples: *"Identity verification: [Sumsub]. Blockchain analytics: [Chainalysis, TRM]. Email delivery: [Postmark, Mailchimp]. Customer support: [Intercom]."*
+### CATEGORY G — E-mail, SMS and other messages (rules 28, 32, 34, 29)
 
-#### Rule 19 — Retention period disclosure
-- **Citation:** GDPR Art. 13(2)(a) + EDPB guidance
-- **Severity:** FLAG (FAIL when fundamentally absent)
-- **Check:** Retention periods must be disclosed. Vague language ("we keep your data as long as necessary") flags. KYC data has different retention obligations (typically 5+ years post account closure under AML rules) than marketing data (typically until consent withdrawn).
-- **Rewrite pattern:** Specific periods: *"KYC data: retained 5 years post account closure (AMLD requirement). Marketing data: retained until consent withdrawn or 24 months without engagement, whichever comes first."*
+#### Rule 28 — Own customers, own similar products
+- **Binds:** A firm that mails without consent.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 13(2)
+- **Exact words:** “in the context of the sale of a product or a service” (Directive 2002/58/EC, Article 13(2))
+- **Severity:** FAIL (used for people who never bought, or for other firms’ products); FLAG (customers were not told at sign-up that they can say no)
+- **Check:** Five conditions: the firm got the address itself, in a sale, for its own similar products, with a clear way to say no when the address was taken, and again in each message. Countries differ on whether a free account is a “sale”.
+- **Rewrite pattern:** At sign-up: *"We will send you news about [Firm]’s own similar services. ☐ No thanks."*
+- **Checked:** read on 24 or 25 December 2026.
 
-### CATEGORY E — Profiling & automated decision-making (rules 5, 20–21)
+#### Rule 32 — The mail says who it is from and that it is advertising
+- **Binds:** Everybody who sends marketing by e-mail.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 13(4) · Court: CJEU C-102/20 StWL, press release 210/21
+- **Exact words:** “disguise or conceal the identity of the sender on whose behalf the communication is made” (Directive 2002/58/EC, Article 13(4))
+- **Case:** Court of Justice, 25 November 2021 (StWL): adverts that look like mails in the inbox count as electronic mail and need consent.
+- **Severity:** FAIL (hidden or false sender; an advert dressed as a private mail or a system alert); FLAG (the brand only, no company)
+- **Check:** Subject line, sender’s name, foot of the mail. “RE: your account” for an offer is a disguise.
+- **Rewrite pattern:** Sender: *"[Firm]"*. Foot: *"[Legal name], [address]"*.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 5 — Profiling & personalization disclosed
-- **Citation:** GDPR Art. 13(2)(f) + Art. 22 + Recital 71
-- **Severity:** FLAG
-- **Check:** Personalization or behavioral-advertising language without profiling disclosure. *"Personalised recommendations"*, *"based on your browsing"*, *"behavioural targeting"* — all require profiling disclosure.
-- **Rewrite pattern:** *"We use your browsing activity to personalize content. You can object at any time — see Privacy Policy or [opt out here]."*
+#### Rule 34 — Business addresses: the country decides
+- **Binds:** Everybody who writes to companies.
+- **Basis:** Law
+- **Citation:** Basis: law · Law: Directive 2002/58/EC, Article 13(5) · Countries that want consent: Dutch Telecommunicatiewet, Article 11.7; Spanish Law 34/2002, Article 21(1); German UWG, § 7(2) no. 2; Czech Act 480/2004, § 7(2); Maltese S.L. 586.01, regulation 9(1) · Authorities: Italian Garante, guidelines of 4 July 2013, sections 2.2 and 2.5; Danish Consumer Ombudsman, guide of 15 December 2026
+- **Exact words:** “legitimate interests of subscribers other than natural persons with regard to unsolicited communications are sufficiently protected” (Directive 2002/58/EC, Article 13(5))
+- **Severity:** FAIL (cold mail to companies in a country that asks for consent there too); FLAG (country not looked up)
+- **Check:** Seven countries of our table ask for consent for companies too: the Netherlands, Italy, Spain, the Czech Republic, Denmark, Germany and Malta. (In the Netherlands an address that the company itself published for such mail is free; an ordinary contact address is not.) In others a general company address is allowed on conditions. A person’s work address is judged more strictly.
+- **Rewrite pattern:** Look the country up first. Where allowed: say who you are, why this firm, and how to stop it.
+- **Checked:** read on 24 or 25 December 2026.
 
-#### Rule 20 — Significance and consequences of automated decisions (Art. 22)
-- **Citation:** GDPR Art. 22 + Recital 71 + EDPB Guidelines on Automated Individual Decision-Making (WP251rev.01)
-- **Severity:** FAIL (when automated-only and significant)
-- **Check:** When the asset describes processes that produce legal or similarly significant effects on the user (KYC pass/fail, transaction blocking, account suspension, credit decisions) AND those decisions are made solely by automated means without human intervention, the user must be informed of the logic, significance, and consequences.
-- **Rewrite pattern:** *"We use automated systems to assess [transaction risk / KYC verification / account behaviour]. Decisions affecting your account include human review at [process step]. You have the right to request human review of automated decisions and to contest their outcome."*
-
-#### Rule 21 — Right to opt out of profiling for marketing
-- **Citation:** GDPR Art. 21(2) — right to object to direct marketing including profiling
-- **Severity:** FLAG
-- **Check:** Right to opt out of profiling for direct-marketing purposes is absolute (cannot be balanced against legitimate interest). Must be communicated at the point of first collection.
-- **Rewrite pattern:** *"You can object to your data being used for marketing-related profiling at any time, and we must comply. Manage profiling preferences at [URL]."*
-
-### CATEGORY F — International data transfers (rules 22–24)
-
-#### Rule 22 — Third-country transfer disclosure (Art. 44+)
-- **Citation:** GDPR Art. 44–49 + Schrems II ruling (CJEU C-311/18)
-- **Severity:** FAIL (when materially absent)
-- **Check:** When personal data is transferred outside the EU/EEA — typical for crypto: US-hosted analytics (Google, Mixpanel), US-hosted email (Sendgrid, Mailchimp), US-hosted CRM (HubSpot), US-hosted payment processors (Stripe), data residency in non-adequate countries — disclosure required.
-- **Rewrite pattern:** In privacy notice: *"Some of your data may be transferred to: United States (analytics, email delivery), United Kingdom (KYC providers). Transfers covered by [adequacy decisions / SCCs / BCRs] — see [URL] for details."*
-
-#### Rule 23 — Adequacy decision references
-- **Citation:** GDPR Art. 45
-- **Severity:** FLAG
-- **Check:** When transfers go to countries with adequacy decisions (UK, Switzerland, Japan, etc.), citing the adequacy decision strengthens transparency. When transfers go to countries WITHOUT adequacy (US post-Schrems II, India, etc.), additional safeguards must be cited.
-- **Rewrite pattern:** *"Transfers to UK: covered by EU adequacy decision. Transfers to US: covered by EU-US Data Privacy Framework (where applicable) or Standard Contractual Clauses (SCCs)."*
-
-#### Rule 24 — SCCs / BCRs / Transfer-Impact-Assessment visibility
-- **Citation:** GDPR Art. 46 + EDPB Recommendations 01/2020 (Schrems II implementation)
-- **Severity:** FLAG
-- **Check:** When transfers rely on SCCs or BCRs, the privacy notice should reference these mechanisms. Transfer Impact Assessments (TIAs) are not generally required to be published but their existence should be implied through proper SCC referencing.
-- **Rewrite pattern:** *"Where transfers occur outside the EEA without an adequacy decision, we use Standard Contractual Clauses (SCCs) approved by the European Commission, supplemented by additional measures where necessary."*
-
-### CATEGORY G — Sensitive category data (rules 25–27)
-
-#### Rule 25 — Special categories require explicit consent (Art. 9)
-- **Citation:** GDPR Art. 9
-- **Severity:** FAIL (when collecting sensitive data without explicit consent or other Art. 9(2) basis)
-- **Check:** Special categories per Art. 9: race/ethnicity, political opinions, religious/philosophical beliefs, trade-union membership, genetic data, biometric data (for identification), health data, sex life or sexual orientation. KYC processes may collect biometric data (face scans for liveness) — this requires explicit consent specifically for biometric processing under Art. 9.
-- **Rewrite pattern:** Where biometric verification is used: *"We collect biometric data (face scan) for identity verification, with your explicit consent under GDPR Article 9(2)(a). Biometric data is [retention / deletion timeline] and is not used for any other purpose."*
-
-#### Rule 26 — Crypto-specific: financial data sensitivity in marketing
-- **Citation:** GDPR Art. 6 + EDPB guidance + national data-protection laws (some MS treat financial data as quasi-sensitive)
-- **Severity:** FLAG
-- **Check:** While GDPR doesn't explicitly classify financial data as Art. 9 special category, several Member States (DE, IT, FR) treat it with heightened sensitivity. Marketing that segments based on portfolio holdings, transaction volume, P&L data without explicit consent should flag.
-- **Rewrite pattern:** Get specific consent for marketing segmentation based on financial data: *"To send you relevant updates about [yield products / large-volume trader features], we'd like to use your transaction history. ☐ Yes, use my transaction data for personalised marketing."*
-
-#### Rule 27 — Children's data extra protection (Art. 8 + Recital 38)
-- **Citation:** GDPR Art. 8, Recital 38 (children's data deserves specific protection)
-- **Severity:** FAIL (when children's data collected without parental consent)
-- **Check:** Crypto marketing typically excludes minors via 18+ KYC, but if any data flow could capture children's data (analytics on un-aged-gated landing pages, e.g.), that data needs special protection.
-- **Rewrite pattern:** Age-gate before any data collection. Configure analytics to anonymize/strip data from sessions identifying as <18 if reachable.
-
-### CATEGORY H — Direct marketing & ePrivacy specifics (rules 28–30)
-
-#### Rule 28 — Soft opt-in (existing customer + similar products)
-- **Citation:** ePrivacy Directive Art. 13(2) — soft opt-in exception
-- **Severity:** FLAG
-- **Check:** "Soft opt-in" allows marketing to existing customers about similar products without separate consent, IF: (a) the data was collected in the course of a sale or negotiations, (b) the marketing is for similar products/services, (c) the customer was given an opportunity to object at the point of collection, (d) every subsequent message offers opt-out. If asset relies on soft opt-in but conditions not met, flag.
-- **Rewrite pattern:** Verify conditions: original collection was in-context, products are similar, opt-out was offered at collection AND every subsequent message. Document the legal basis when storing the consent record.
-
-#### Rule 29 — Frequency restrictions
-- **Citation:** ePrivacy + Member-State guidance + UK PECR (analogous)
-- **Severity:** FLAG
-- **Check:** Excessive marketing frequency without configurable preferences. Sending daily emails when consent was for a "weekly newsletter" can fail. Frequency should be honestly disclosed.
-- **Rewrite pattern:** Disclose expected frequency: *"You'll receive ~1 email per week. You can adjust frequency in [preferences URL]."* Honour stated frequency.
-
-#### Rule 30 — Cross-channel consent (email vs SMS vs push vs WhatsApp vs in-app)
-- **Citation:** GDPR Art. 7(2) + ePrivacy Art. 13 + EDPB Guidelines on Consent
-- **Severity:** FAIL (when consent for email used to justify SMS/WhatsApp); FLAG (when channel ambiguous)
-- **Check:** Consent given for one marketing channel cannot be reused for another without separate consent. Granting "marketing consent" via newsletter signup does NOT authorise SMS, WhatsApp, push notifications, in-app messages, or direct mail.
-- **Rewrite pattern:** Per-channel consent: *"☐ Email   ☐ SMS   ☐ WhatsApp   ☐ Push notifications"*. Each channel separately enabled and disablable. SMS / WhatsApp particularly: ePrivacy treats as direct marketing, requires opt-in, and many Member States have specific phone-marketing rules.
+#### Rule 29 — As often as promised
+- **Binds:** Everybody who sends marketing.
+- **Basis:** Good practice
+- **Citation:** Good practice, not a duty: no article sets a number
+- **Severity:** FLAG (daily mail after “weekly newsletter”)
+- **Check:** No law we read limits the number of mails. A “weekly” that comes daily is not what the person agreed to.
+- **Rewrite pattern:** *"About one mail a week. Change it here: [link]."*
+- **Checked:** read on 24 or 25 December 2026.
 
 ---
 
@@ -344,14 +490,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: GDPR Marketing Self-Audit Pro v1.0.0 · 30 rules · MIT · northpoint.fi/skills/gdpr?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: GDPR Marketing Self-Audit Pro v2.0.0 · 30 rules · MIT · northpoint.fi/skills/gdpr?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"GDPR Marketing Self-Audit Pro","version":"1.0.0","rules":30,"license":"MIT","url":"https://northpoint.fi/skills/gdpr?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"GDPR Marketing Self-Audit Pro","version":"2.0.0","rules":30,"license":"MIT","url":"https://northpoint.fi/skills/gdpr?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
@@ -362,40 +508,28 @@ schema defines — never add `provenance` to it.
 
 ## When to escalate to Jukka
 
-The AI applies all 30 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. Cases where the AI should explicitly flag for Jukka's attention:
+The AI applies all rules and produces the analysis. Jukka stamps before delivery. Cases that need his eyes:
 
-1. **The asset crosses into DPO territory.** Vendor DPAs, breach response, full ROPA, DPIAs, transfer-impact assessments — Jukka redirects to qualified counsel.
-2. **The asset triggers ≥3 FAILs.** Severity threshold for human review.
-3. **The asset references special-category data (Art. 9).** Biometric, health, political, religious, sexual orientation. Jukka eyeballs.
-4. **The asset processes children's data (or could).** Art. 8 — Jukka reviews before delivery.
-5. **Cookie banner audits.** CNIL has been very active on cookie-banner enforcement; cookie banner audits are higher-stakes than general marketing audits and warrant Jukka's review.
-6. **Cross-channel consent reuse.** SMS / WhatsApp / push consent reuse is one of the highest-fine-risk areas in EU enforcement. Jukka stamps these.
-7. **Customer's first three weeks of using this pack.** Onboarding-period calibration.
-
-For all other cases, the AI's output goes to the customer's Notion workspace + email digest within the SLA.
+1. **The asset goes into the data protection officer’s field** (contracts, breaches, impact or transfer assessments): send to counsel.
+2. **Three or more FAILs.**
+3. **Delicate data (rule 25), children (rule 9).**
+4. **Cookie banners.** Most of the French fines on marketing concern cookies.
+5. **A mailing to companies in several countries (rule 34).**
+6. **The customer’s first three weeks.**
 
 ---
 
 ## Operational reminders
 
-- **The audit is heuristic, not legal advice.** Every output must include the standard disclaimer at the top. For binding regulatory guidance, retain qualified counsel — particularly for cookie-banner remediation, transfer-impact assessments, and breach-response work.
-- **Audit-history rows are evidence.** Every audit, regardless of outcome, is logged in the customer's Notion Audit History database. The audit trail is the regulatory-defence value.
-- **DPA-specific stricter interpretation.** When the customer's primary regulator is CNIL (France), DPC (Ireland), BfDI (Germany), or AEPD (Spain), apply the stricter local interpretation rather than the EDPB minimum. Note the local stringency in the operator's read.
-- **Update this skill when EDPB publishes new guidance.** GDPR is evolving; ePrivacy Regulation may finalise during 2026. Quarterly review.
+- **The audit is heuristic, not legal advice.** Every output says so at the top. For banners, transfers and national mail rules a lawyer in the country is needed.
+- **Audit-history rows are evidence.** Each audit is logged with the version of this pack.
+- **A rule changes only with a text in hand.** Open the text, note the place, add a row to `known-texts.csv`. A test on our side stops a citation that is not on the list. Read the list again every three months.
 
 ---
 
 ## Cross-skill workflow
 
-Assets are typically submitted for **both** MiCA and GDPR check in the same request — particularly a landing page, email, or signup form. The fulfilment workflow:
-
-1. Run `mica-marketing-self-audit-pro` on the asset.
-2. Run `gdpr-marketing-self-audit-pro` on the same asset.
-3. Combine the verdicts in a single response: *"MiCA: 2 FAIL · 1 FLAG. GDPR: 1 FLAG · 0 FAIL. Combined: DO NOT SHIP."*
-4. Single audit-history row in Notion with both rule-engines' findings.
-5. Single rewrite suggestion document combining both lenses.
-
-When MiCA and GDPR rules both apply (e.g. a yield-product email needs both risk warnings AND unsubscribe + consent), the rewrite must satisfy both. Jukka stamps the combined output.
+A landing page, mail or form usually needs both packs. Run `mica-marketing-self-audit-pro` and this pack, show both verdicts, and write one rewrite that satisfies both.
 
 ---
 

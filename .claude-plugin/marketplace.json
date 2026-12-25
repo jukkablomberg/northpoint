@@ -18,55 +18,55 @@
     {
       "name": "mica-marketing-self-audit-pro",
       "displayName": "MiCA Marketing Self-Audit Pro",
-      "description": "EU marketing under MiCA Title II–IV + ESMA guidance, with interpretive notes and rewrites.",
+      "description": "Crypto marketing in the EU under MiCA (Regulation (EU) 2023/1114), with what national supervisors have published about adverts.",
       "source": "./skills/mica-marketing-self-audit-pro"
     },
     {
       "name": "fca-financial-promotions-pro",
       "displayName": "FCA Financial Promotions Pro",
-      "description": "UK financial promotions: s21 FSMA, COBS 4.12A, PERG 8, the Oct-2023 cryptoasset regime.",
+      "description": "Crypto promotions in the UK: section 21 FSMA, the Financial Promotion Order, FCA Handbook COBS 4.12A and the advertising code.",
       "source": "./skills/fca-financial-promotions-pro"
     },
     {
       "name": "gdpr-marketing-self-audit-pro",
       "displayName": "GDPR Marketing Self-Audit Pro",
-      "description": "GDPR + ePrivacy for marketing: consent, cookie banners, forms, automation flows.",
+      "description": "GDPR and the ePrivacy Directive for marketing: consent, cookies, forms, email, profiling.",
       "source": "./skills/gdpr-marketing-self-audit-pro"
     },
     {
       "name": "sec-retail-communications-pro",
       "displayName": "SEC Retail Communications Pro",
-      "description": "US retail communications: Howey, s17(a), Rule 10b-5, s17(b) anti-touting.",
+      "description": "Crypto marketing to US consumers: section 17(a) and 17(b) of the Securities Act, Howey, consumer protection, stablecoins.",
       "source": "./skills/sec-retail-communications-pro"
     },
     {
       "name": "mas-marketing-self-audit-pro",
       "displayName": "MAS Marketing Self-Audit Pro",
-      "description": "Singapore DPT marketing under the Payment Services Act and MAS PS-G02.",
+      "description": "Crypto marketing in Singapore under MAS Guidelines PS-G02 and Notice PSN08.",
       "source": "./skills/mas-marketing-self-audit-pro"
     },
     {
       "name": "vara-marketing-self-audit-pro",
       "displayName": "VARA Marketing Self-Audit Pro",
-      "description": "Dubai/UAE promotions under the VARA Marketing Regulations 2023 and the Rulebooks.",
+      "description": "Crypto marketing in Dubai under the VARA Marketing Regulations 2024 and the VARA rulebooks.",
       "source": "./skills/vara-marketing-self-audit-pro"
     },
     {
       "name": "tge-launch-readiness-pro",
       "displayName": "TGE Launch Readiness Pro",
-      "description": "One multi-jurisdiction pass over a token-launch surface: EU, UK, US, SG, UAE.",
+      "description": "The marketing of a token launch in one pass: EU, UK, US, UAE, Singapore.",
       "source": "./skills/tge-launch-readiness-pro"
     },
     {
       "name": "ad-creative-compliance-pro",
       "displayName": "Ad Creative Compliance Pro",
-      "description": "The visual layer: disclosure prominence, dark patterns, fake UI, platform and app-store bans.",
+      "description": "Pictures, video and app stores: warnings, paid posts, false reviews, and what the ad platforms allow.",
       "source": "./skills/ad-creative-compliance-pro"
     },
     {
       "name": "mica-marketing-self-audit",
       "displayName": "MiCA Marketing Self-Audit",
-      "description": "The pre-flight checklist version of the MiCA rules — pass/fail per rule, no interpretive notes.",
+      "description": "The same 40 rules as the MiCA pack, as a short tick list without the notes.",
       "source": "./skills/mica-marketing-self-audit"
     },
     {

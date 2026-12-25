@@ -1,21 +1,22 @@
 ---
 name: mas-marketing-self-audit-pro
-description: Full MAS (Singapore) marketing self-audit for cryptoasset and Digital Payment Token (DPT) services. Invoke when you submit a marketing asset (banner, ad, landing page, email, X post, video script, whitepaper excerpt, KOL contract, press release, MRT/bus creative, app store listing) that may reach Singapore consumers, for the full 37-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; reflects the Payment Services Act 2019, MAS Guidelines on the Provision of DPT Services to the Public (2022, updated 2023/2024), PSN02, PSN13, the SFA where token = capital markets product, and operator-grade interpretive notes.
+description: Full MAS (Singapore) marketing self-audit for cryptoasset and Digital Payment Token (DPT) services. Invoke when you submit a marketing asset (banner, ad, landing page, email, X post, video script, whitepaper excerpt, KOL contract, press release, MRT/bus creative, app store listing) that may reach Singapore consumers, for the full 29-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; every rule names the MAS text it rests on and says whether we have read that text ourselves.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 1.0.0
+  version: 2.0.0
   authored: 2026-05-21
   published: 2026-09-03
+  revised: 2026-12-25
   jurisdiction: Singapore (MAS)
 ---
 
-# MAS Marketing Self-Audit Pro — 37 Rules
+# MAS Marketing Self-Audit Pro — 29 Rules
 
-This is the engine that powers the full audit behind `northpoint.fi/check/mas`. The public version checks ~10 rules. This skill checks all 37, with operator-grade interpretive notes that the public version doesn't include.
+This is the engine that powers the full audit behind `northpoint.fi/check/mas`. The public version checks 10 rules (1, 3, 4, 7, 8, 11, 12, 17, 19, 30). This skill checks all 29.
 
-Singapore is the strictest major retail-crypto jurisdiction in the world. MAS does not ban DPT services — it bans the *marketing* of DPT services to the Singapore retail public. That asymmetry is the source of most rule-set surprises. If you're used to MiCA, FCA, or SEC frames, read the disposition section first; this regime is structurally different.
+**Not for a paid audit yet.** 8 of the 29 rules rest on MAS texts that we have read only through law firms. Each rule says so in the line “Text seen”. Somebody must open those texts on the MAS website first.
 
 **Before you start:** if `.agents/crypto-company.md` exists, read it first and take jurisdictions, licences and token status from it — do not re-ask what it answers. If it is absent, suggest running `crypto-company-context` once, then continue.
 
@@ -23,278 +24,356 @@ Singapore is the strictest major retail-crypto jurisdiction in the world. MAS do
 
 ## How to invoke this skill
 
-You submit a marketing asset (text, URL, PDF excerpt, image, video script) plus optional metadata: asset type, intended jurisdiction(s), whether Singapore is in or out of scope, the token's classification (DPT / e-money / capital markets product / regulated stablecoin / unregulated stablecoin), and whether the entity holds an MAS licence (Major Payment Institution / Standard Payment Institution / CMS / exempt).
+You submit a marketing asset (text, URL, or PDF excerpt) plus optional metadata: asset type, where it will run, whether Singapore is meant, who speaks (licensed firm, exempt firm, bank, firm abroad, partner, influencer), the kind of client (retail, accredited, institutional), and the kind of token.
 
-The model applies all 37 rules in order, classifies each as PASS / FLAG / FAIL, summarises the per-rule findings, and produces:
+The model applies all 29 rules in order, classifies each as PASS / FLAG / FAIL, summarises the per-rule findings, and produces:
 
 1. **Verdict line** — `X FAIL · Y FLAG · Z PASS · {ALL CLEAR | ATTENTION | DO NOT SHIP}`
 2. **Per-rule analysis** — for each FAIL/FLAG: the specific text matched, the rule citation, the suggested rewrite
 3. **Stamped read** (if Jukka is in the loop) — 1–3 sentences of judgment beyond the rule engine
 4. **Audit-history row** — JSON object suitable for writing to the customer's Notion Audit History database
 
-If asset is too short to reasonably audit (<50 words and not a banner): note that and ask for more context.
+If the asset is too short to reasonably audit (<50 words and not a banner): note that and ask for more context.
 
 ---
 
 ## System-prompt instructions
 
-When invoked, the model takes the role of a senior crypto-marketing operator with deep MAS fluency. The disposition:
+When invoked, the model takes the role of a senior crypto-marketing operator who knows Singapore's rules.
 
-- **Singapore is unique.** MAS does not regulate DPT marketing the way other regulators do — it bars it almost entirely when the audience is the SG retail public. Test every claim against the question *"would a reasonable observer conclude this is targeting Singapore retail?"* If yes, the default is DO NOT SHIP unless a clear carve-out applies.
-- **Interpretive, not pedantic.** Many rules have a defensible-with-context exception (B2B, institutional/accredited investor, effectively geo-fenced). Note the context, don't auto-fail.
-- **Severity calibration.** FAIL is reserved for clear regulatory breaches that would not survive an MAS inquiry. FLAG is reserved for issues that need attention but might be defensible with documentation. PASS includes "rule does not apply" when the asset doesn't trigger the rule.
-- **Specific over general.** If a rule fails, quote the specific text from the asset. If the asset has no instance of the relevant trigger, the rule passes (note "rule does not apply").
-- **Rewrite suggestions are concrete.** Provide actual text the customer can substitute, not abstract guidance. In MAS cases, the "rewrite" is often *"remove from Singapore audience entirely"* — say so plainly.
-- **Geo-fence rigour.** When the customer claims Singapore is geo-fenced out, verify by asking: are the ad targeting settings restricted? Is the language/currency/payment-method profile inconsistent with SG? Is the IP block actually enforced? Surface-level disclaimers ("not available to SG residents") do not satisfy MAS — the marketing must actually not reach SG retail.
-- **AI vs human stamp.** AI applies all 37 rules and produces analysis. For DPT marketing where SG reach is plausible, Jukka stamps before delivery.
+**First ask where the asset will run.** Most countries judge the words. Singapore first judges the place.
+
+| Where it runs | What the guidelines say | Rules |
+|---|---|---|
+| the firm's own website, app or official accounts | allowed, if the risk is not played down | 4, 6, 8, then B and C |
+| public places, press, broadcasting, other people's websites, adverts on social media, public events | should not happen for the general public | 1, 2, 3, 5 |
+| influencers, affiliates, joint campaigns | should not happen for the general public | 19, 39, 22 |
+| a page for institutions or accredited investors | our reading: outside the guidelines, if it is true | 25, 18 |
+
+**The kinds of basis.** Each rule carries one, and the finding must say it.
+- **MAS notice** — binding on licensed and exempt firms (5 rules).
+- **MAS guideline** — what MAS expects of them. A guideline is not an offence by itself, but MAS decides on the licence (10 rules).
+- **MAS measure, read through others** — a decision or a law that we know only from law firms and from licensed firms' websites (8 rules).
+- **Our reading** — no text says it for this case (6 rules).
+
+**Severity.** FAIL only for “MAS notice” and “MAS guideline”. “MAS measure, read through others” and “Our reading” are FLAG at most, with two exceptions that the rules name themselves (a claim that is false: rules 33 and 40). PASS includes “rule does not apply”.
+
+- **Never say “breach” or “illegal”.** The audit reads a page from outside on one day. Write “the page does not show …”.
+- **Specific over general.** Quote the exact text from the asset. If the asset has no instance of the trigger, the rule passes (note "rule does not apply").
+- **Rewrite suggestions are concrete.** Provide actual text the customer can substitute.
+- **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once what stands behind the point.
+- **Never cite a document that is not in the list below.** If a buyer asks “where does it say that?”, the answer is in the Citation line, or it is “nowhere: this is our reading”.
+- **Say “should not”, as the guideline does.** Not “banned by law”.
+- **A disclaimer does not open a closed place.** “Not financial advice” under an advert in the underground changes nothing.
 
 ---
 
-## The 37 rules
+## Which texts stand behind the rules
 
-Rules tagged [PUBLIC] are the ~10-rule public version on `northpoint.fi/check/mas`. The remaining rules are in this pack.
+**There is no “PSN13” that we could find.** Version 1 cited it in 13 lines for the risk warning. The notice is **PSN08**, and it prescribes the text of the warning; the sentences that version 1 offered “verbatim” are not in it. Version 1 also failed every post that names Singapore; the guidelines allow posts on the firm's official accounts. This version corrects both.
 
-### CATEGORY A — Public retail advertising bans (rules 1–6)
+- **PS-G02**, Guidelines on Provision of Digital Payment Token Services to the Public, 17 January 2022. Read by us at mas.gov.sg on 14 August 2026.
+- **PSN08**, Notice on Disclosures and Communications, last amended with effect from 4 April 2024. Read by us the same day. On 25 December 2026 we compared the warning with the websites of two licensed firms: the same five points, almost word for word.
+- **Consumer measures** of 23 November 2023, in force in stages through guidelines since 4 April 2024: no bonus, no credit, no leverage, a test on the risks. Read through law firms. **We have not opened the guidelines.**
+- **Decision of 3 July 2023** on lending and staking, the **stablecoin framework** of 15 August 2023 with the **draft law of 1 September 2026**, and the **rules of 30 June 2025** for firms that serve only clients abroad: read through law firms.
 
-#### Rule 1 [PUBLIC] — No public-space DPT advertising in Singapore
-- **Citation:** MAS Guidelines on Provision of Digital Payment Token Services to the Public (Jan 2022, updated 2023/2024), §3 — DPT service providers should not promote their DPT services to the general public in Singapore
-- **Severity:** FAIL
-- **Check:** Asset is or includes a placement in a Singapore public physical space: MRT stations, MRT trains, bus interiors/exteriors, bus stops, taxi tops, billboards, shopping mall screens, lift screens, ATMs, sports venues, event sponsorships open to general public. If the asset promotes any DPT service (buying, selling, exchanging, transferring, custody, brokerage) and the placement is in a Singapore public space, FAIL.
-- **Rewrite pattern:** Remove the placement entirely. There is no compliant version of a Singapore MRT ad for a DPT exchange. Redirect spend to institutional channels or out-of-jurisdiction placements.
+The website of MAS answered our reader with an error page on 24 December 2026, and the site of Singapore's laws refuses it. So this pack names no section of an Act. The full list with links and read dates is in `known-texts.csv` in this folder.
 
-#### Rule 2 [PUBLIC] — No DPT ATMs in Singapore public spaces
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — explicit reference to physical DPT machines; MAS January 2022 press notice
-- **Severity:** FAIL
-- **Check:** Asset markets, references, or directs users to a physical DPT ATM/kiosk located in Singapore in a publicly accessible area. Note: MAS specifically called out DPT ATMs in the original 2022 guidelines and the Singapore DPT ATM industry shut down within days.
-- **Rewrite pattern:** Remove all reference to physical DPT ATMs in Singapore. If the customer operates ATMs outside Singapore, make the geographic scope explicit: *"Available in [list of jurisdictions]. Not available in Singapore."*
+**What MAS has acted on.** We could not read MAS's list of actions, so we name none. The one event in our sources is of January 2022: operators took their crypto cash machines out of public places the day after the guidelines (rule 2).
 
-#### Rule 3 [PUBLIC] — No broadly targeted online ads to Singapore retail
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — online advertising of DPT services to the general public in Singapore
-- **Severity:** FAIL
-- **Check:** Paid social, paid search, programmatic display, YouTube preroll, or any paid online channel where the targeting parameters include Singapore as a geographic audience AND the audience is not narrowed to institutional / accredited-investor segments. *"Geo: Singapore + Interest: Crypto"* on Meta Ads = FAIL. *"Geo: Singapore + Job Title: Family Office Principal / Accredited Investor list"* = potentially defensible, FLAG for documentation.
-- **Rewrite pattern:** Either exclude Singapore from the geo-targeting entirely, or narrow the audience to documented accredited / institutional segments and retain proof of the targeting parameters.
+**For counsel, not for this pack:** is the token a security, does an offer need a prospectus, is a text financial advice, how far do the laws reach a firm abroad.
 
-#### Rule 4 [PUBLIC] — No organic social posts targeting Singapore retail
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — promotion of DPT services to the SG general public, regardless of channel; operator-grade interpretation that organic targeting (SG-localised handle, SGD pricing, SG hashtags) is treated equivalently to paid targeting
-- **Severity:** FAIL (when SG-localised); FLAG (when ambiguous)
-- **Check:** Organic posts on X, Instagram, TikTok, LinkedIn, Telegram, Reddit, etc. that are localised to Singapore: SGD prices quoted prominently, *#SGCrypto / #SingaporeCrypto* hashtags, Singapore-flag emojis, "Singapore users" callouts, SG meme references, SG-only promotions. The fact that a post is organic (unpaid) does not save it.
-- **Rewrite pattern:** Remove SG-localisation. Use global currency framing (USD), generic crypto hashtags, and global product framing. If genuinely SG-only, the asset shouldn't exist.
+---
 
-#### Rule 5 [PUBLIC] — No sponsorship of SG public events, sports teams, or venues
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation that branded venue/event sponsorship marketed to SG general public falls within the prohibition
-- **Severity:** FAIL
-- **Check:** Sponsorship of: Singapore-based sports teams, F1 SG GP partnerships, Singapore National Stadium events, NDP-adjacent activations, local concert/festival sponsorships, university-event sponsorships in Singapore, or any branded activation at a Singapore public venue. The brand name + DPT service link in any of these contexts triggers FAIL.
-- **Rewrite pattern:** Withdraw the sponsorship, or restructure so the sponsored entity carries the brand without any DPT-service messaging in Singapore. Even unbranded sponsorship with a Singapore landing-page redirect fails.
+## The 29 rules
 
-#### Rule 6 — App store listing visible in SG App Store / Play Store
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation; MAS commentary on app availability as a form of promotion to SG retail
-- **Severity:** FLAG (FAIL if the listing actively markets to SG)
-- **Check:** The DPT app is listed in the Singapore App Store / Google Play, with marketing copy ("Buy crypto in seconds", "Singapore's favourite exchange"), screenshots showing SGD, or featured-placement targeting. App availability alone is borderline; active marketing copy in the SG storefront is over the line.
-- **Rewrite pattern:** Geo-restrict the app listing out of Singapore, or strip SG-marketing copy from the listing (no SGD, no SG-targeted claims, no SG screenshots). Keep listing factual and global.
+Rules 1, 3, 4, 7, 8, 11, 12, 17, 19, 30 are the public version (on `northpoint.fi/check/mas`). The numbers 13, 20, 21, 24, 26, 27, 28, 29, 31, 34, 36 belonged to rules of version 1; they are retired and are not used again. Rules 38–40 are new in version 2.
 
-### CATEGORY B — Risk warnings and balanced presentation (rules 7–10)
+### CATEGORY A — Where a firm may promote its service (rules 1, 2, 3, 4, 5, 6, 23, 25)
 
-#### Rule 7 [PUBLIC] — DPT trading is "highly risky" framing required
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 — DPT trading is highly risky and not suitable for the general public; PSN13 (Business Conduct of DPT Service Providers) Part III
-- **Severity:** FAIL (if missing on consumer-facing copy); PASS (if present and substantive)
-- **Check:** Where the marketing reaches any retail consumer (including accredited investors in retail-styled flows), an explicit and prominent warning: *"Trading in digital payment tokens is highly risky and not suitable for the general public. You may lose all of the money you invest."* Generic mentions of "risk" do not satisfy. Avoid softening: *"some risk", "minor risk", "manageable risk"* fail.
-- **Rewrite pattern:** Add MAS-grade warning verbatim: *"Trading in digital payment tokens is highly risky. Buyers may lose all the money put into trading. There is no protection for losses suffered."*
+#### Rule 1 — No adverts in public places in Singapore
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.1 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “should not promote their DPT services in public areas in Singapore or through any other media directed at the general public in Singapore” (MAS Guidelines PS-G02, 2.1)
+- **Severity:** FAIL (a token service is promoted on public transport, at its stations or in another public place)
+- **Check:** Underground, buses, bus stops, stations, taxis, posters, screens in shopping centres. The guideline names public transport and its venues as examples, so the list is open. It speaks of the service, not of the wording: no text makes such an advert right.
+- **Rewrite pattern:** Take the placement out of the plan. What is left is the firm’s own website, its app and its official accounts (rule 4).
 
-#### Rule 8 — No trivialisation of DPT trading
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 — DPT service providers should not portray DPT trading in a manner that trivialises the risks; MAS public statements 2022–2024
-- **Severity:** FAIL
-- **Check:** Asset language or imagery that portrays DPT trading as easy, fun, casual, lifestyle, or game-like. Triggers: *"buy crypto in 60 seconds", "trading made fun", "crypto for everyone", "your first trade in one tap", "as easy as buying coffee", "no experience needed"*. Imagery: cartoon characters, gamification badges, lifestyle hero shots framing crypto as casual purchase.
-- **Rewrite pattern:** Reframe with seriousness: *"Trading DPTs is a high-risk activity. We do not recommend it as a casual or lifestyle purchase. Please complete the customer-knowledge assessment before trading."*
+#### Rule 2 — No crypto cash machines in public places
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 3.1 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “may mislead the public to trade in DPTs on impulse” (MAS Guidelines PS-G02, 3.1)
+- **Case:** On 18 January 2022, the day after the guidelines, an operator took two machines out of public places (The Straits Times).
+- **Severity:** FAIL (the asset leads people to a machine for tokens in a public place in Singapore)
+- **Check:** MAS treats the machine itself as promotion, because it makes buying on impulse easy. A map or a list of machines that includes Singapore is enough.
+- **Rewrite pattern:** Take Singapore out of the list and write: *"No machines in Singapore."*
 
-#### Rule 9 — No emphasis on potential gains without potential losses
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 + PSN13 — balanced presentation
-- **Severity:** FLAG (FAIL when adjacent to numerical yield/return claim)
-- **Check:** Marketing emphasising gains, yields, % returns, "make money", "earn while you sleep" without proportional and visually adjacent mention of losses. A risk warning in the footer does not cure a hero claim. The loss-mention must be in the same visual block as the gain-mention.
-- **Rewrite pattern:** Within the same sentence/visual block: *"Yields may reach [X]% APY in current market conditions. Yields fluctuate and you may lose all capital committed. Past yields are not indicative of future yields."*
+#### Rule 3 — No paid adverts online for the public in Singapore
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.1; MAS Guidelines PS-G02, footnote to 2.1 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “broadcast media or periodical publications, third party websites, social media platforms, public events or roadshows” (MAS Guidelines PS-G02, 2.1)
+- **Severity:** FAIL (banner, search advert, paid social post or sponsored article for a token service that is directed at the public in Singapore)
+- **Check:** Third-party websites and social media platforms stand in the list, newspapers and broadcasting too. A narrower audience does not help: a footnote rules out banners and pop-ups for “a specific consumer segment” as well. Ask for the ad settings; from outside you see only where the advert appeared.
+- **Rewrite pattern:** Exclude Singapore in the ad settings and keep a picture of them. For professional clients see rule 25.
 
-#### Rule 10 — Risk warning prominence and placement
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 + PSN13 — disclosures must be prominent and not obscured
+#### Rule 4 — Own website, app and official accounts are open, with the risk in view
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.2 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “may promote their services on their own corporate website, mobile applications, or official social media accounts” (MAS Guidelines PS-G02, 2.2)
+- **Severity:** PASS (promotion on one of the three places that keeps the risk in view); FAIL (it plays the risk down: rule 8); FLAG (the post stands on an employee’s private account, or is paid to reach more people)
+- **Check:** Version 1 of this pack failed every post that names Singapore. That was wrong: the guideline allows promotion on the firm’s own website, in its app and on its official social media accounts. Two limits are our reading: a private account of an employee is not an official one, and money behind a post turns it into an advert on somebody else’s platform (rule 3).
+- **Rewrite pattern:** Keep the text on the official account and the prescribed warning one click away at most.
+
+#### Rule 5 — No sponsoring of public events, no roadshows
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.1 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “public events or roadshows” (MAS Guidelines PS-G02, 2.1)
+- **Severity:** FAIL (a token service is promoted at an event for the general public); FLAG (trade conference with tickets for everybody)
+- **Check:** Sports, concerts, festivals, stands in a shopping centre. The guideline names public events and roadshows. It does not say what a trade conference is; that an event for professionals is different is our reading. Then keep the stand to the company, not to sign-ups.
+- **Rewrite pattern:** Company name and professional services only, no sign-up at the stand, no gifts for opening an account.
+
+#### Rule 6 — The listing in the app store stays factual
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Guidelines PS-G02, 2.2
+- **Text seen:** there is no text to check: this is our own view
 - **Severity:** FLAG
-- **Check:** Risk warning is present but de-emphasised: 8–10pt grey type, footer-only, behind a "Read more" expander, hidden in T&Cs, requires scrolling past hero on mobile. Compare font size and weight to hero claim.
-- **Rewrite pattern:** Match font weight to body copy minimum. Place in hero viewport. Mobile: must appear above the fold on a standard phone viewport. Do not collapse behind an expander.
+- **Check:** The app itself is one of the three allowed places. Whether the page in Apple’s or Google’s shop counts as the app or as somebody else’s website, the guideline does not say. We test the text as if it were the firm’s own page: no “in seconds”, no prizes, warning in view.
+- **Rewrite pattern:** Say what the app does. Put the prescribed warning into the description.
 
-### CATEGORY C — Guaranteed-return, yield, and leverage claims (rules 11–14)
-
-#### Rule 11 [PUBLIC] — No guaranteed-return language
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 + PSN13 + general MAS prohibition on misleading claims; SFA s.199 where applicable
-- **Severity:** FAIL
-- **Check:** Phrases implying guaranteed returns: *"guaranteed yield/profit/return", "risk-free", "100% safe", "passive income", "always profitable", "zero risk", "can't lose", "principal protected", "stable returns"*. MAS treats these especially harshly given the trivialisation prohibition.
-- **Rewrite pattern:** Replace with hedged framing: *"Potential yields are variable and not guaranteed. Capital is at risk."* If the product genuinely offers principal protection, that requires its own MAS-product-classification analysis — escalate to Jukka.
-
-#### Rule 12 — Leverage marketing restrictions
-- **Citation:** MAS consultation responses 2022–2024 on retail consumer-access measures; PSN13 — operator-grade interpretation that leverage marketing to SG retail is effectively prohibited
-- **Severity:** FAIL (when leverage offered to SG retail); FLAG (when accredited-only and disclosed)
-- **Check:** Marketing of margin, perpetuals, futures, leveraged tokens, or any leveraged DPT product to Singapore retail customers. MAS has signalled strong objection to retail leverage in DPT. Triggers: *"trade with up to 100x leverage", "amplify your gains", "perpetual contracts available"*. Even ambient mention in a feature-list flags.
-- **Rewrite pattern:** Remove leverage marketing from any SG-reachable asset. If accredited-only product, require accredited verification before any leverage messaging is displayed; gate behind logged-in accredited-verified state.
-
-#### Rule 13 — Yield/staking claims with specific APY
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 + PSN13 — accurate, not misleading; operator-grade interpretation re published yield claims
-- **Severity:** FLAG (FAIL if no methodology + disclaimer)
-- **Check:** Marketing publishes specific APY/APR numbers (*"earn 8% APY on USDC", "12% staking rewards"*) without (a) dating the snapshot, (b) explaining methodology, (c) disclosing that yields fluctuate, (d) explaining what causes them to fluctuate, (e) noting capital risk.
-- **Rewrite pattern:** *"Indicative APY: 8% as of [DATE]. Yields are variable, derived from [methodology — e.g. on-chain validator rewards], and may decrease or become zero. Capital is at risk."*
-
-#### Rule 14 — Lending / DeFi product framing
-- **Citation:** MAS Guidelines on DPT Services to the Public §2 + PSN13 + MAS public commentary on DPT lending post-2022 events
-- **Severity:** FAIL (for SG retail lending solicitation); FLAG (otherwise)
-- **Check:** Marketing of DPT lending, DeFi yield-aggregator integrations, "earn programs", "auto-yield" products to SG retail. MAS has been explicit in commentary that lending DPTs to third parties for yield carries counterparty and protocol risk that retail consumers cannot meaningfully assess. SG-reachable lending marketing fails.
-- **Rewrite pattern:** Remove from SG-reachable surfaces, or restrict to accredited investors with explicit risk disclosure of (1) counterparty default, (2) smart-contract risk, (3) liquidity/withdrawal risk, (4) regulatory risk.
-
-### CATEGORY D — Customer suitability and retail access measures (rules 15–18)
-
-#### Rule 15 — Customer knowledge assessment required before trading
-- **Citation:** MAS Consultation Response on Proposed Regulatory Measures for DPT Services (2023) — customer knowledge assessment requirement
-- **Severity:** FAIL (if marketing implies one-click onboarding without assessment)
-- **Check:** Marketing copy that implies a frictionless path from signup to trade — *"start trading in 60 seconds", "buy crypto immediately after signup", "instant access"* — when the customer is a Singapore retail customer who is required by MAS to complete a customer-knowledge assessment before being allowed to trade. The marketing misrepresents the actual flow.
-- **Rewrite pattern:** Reflect the real flow: *"After signup, Singapore customers complete a short knowledge assessment before their first trade, as required by MAS."* Or remove the time-promise language entirely.
-
-#### Rule 16 — No credit card / unsecured credit payment for DPT (retail)
-- **Citation:** MAS Consultation Response on Proposed Regulatory Measures for DPT Services (2023) — restriction on use of credit facilities by retail customers to purchase DPTs
-- **Severity:** FAIL
-- **Check:** Marketing for SG retail customers that promotes purchase of DPTs via credit card, BNPL, personal loan, or any unsecured credit facility: *"Buy crypto with your Visa card", "Pay later for crypto", "Credit-card friendly"*. MAS restricts this for retail.
-- **Rewrite pattern:** Remove credit-payment promotion for SG retail. Offer bank-transfer / debit-only flows for SG retail. *"Singapore customers: bank transfer or debit card only."*
-
-#### Rule 17 — No use of "incentives" to promote DPT services to SG retail
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — DPT service providers should not provide any incentive (monetary or non-monetary) to promote DPT services to the general public in Singapore
-- **Severity:** FAIL
-- **Check:** Marketing offering signup bonuses, deposit bonuses, referral rewards in DPT, trading-fee rebates conditional on volume, airdrops to new SG users, "$50 free Bitcoin when you sign up", learn-and-earn promotions, "invite a friend, both get X" — when targeted at SG retail. MAS expressly named monetary and non-monetary incentives.
-- **Rewrite pattern:** Withdraw the incentive from SG retail audiences. If running globally, exclude SG from eligibility and disclose: *"Promotion not available to residents of Singapore."* Verify the exclusion is enforced, not merely stated.
-
-#### Rule 18 — Net-worth / income / accreditation thresholds (if claimed)
-- **Citation:** Securities and Futures (Classes of Investors) Regulations 2018 + MAS Notice on Accredited Investors; PSN13
+#### Rule 23 — “Not for Singapore” is true in practice
+- **Binds:** Firms that say they do not serve Singapore.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Guidelines PS-G02, 1.3
+- **Text seen:** there is no text to check: this is our own view
 - **Severity:** FLAG
-- **Check:** Marketing that claims a product is restricted to accredited investors must (a) state the SG accredited-investor criteria correctly (S$2M net personal assets, S$1M financial assets, or S$300K income in the last 12 months), and (b) describe an actual verification mechanism, not just a self-declaration checkbox.
-- **Rewrite pattern:** *"Available only to Accredited Investors as defined under the Securities and Futures Act. Verification required; self-declaration not accepted."* Pair with a real verification flow.
+- **Check:** No MAS text that we have read lists the signs of an advert aimed at Singapore. Our own list: prices in Singapore dollars, local payment methods, local places, words or faces, Singapore selected in the ad settings, a sign-up form that takes Singapore numbers, .sg address. If the text says “not for Singapore” and three of these say the opposite, show it.
+- **Rewrite pattern:** Close it in all places: ad settings, website, sign-up form, payment methods, contracts with partners.
 
-### CATEGORY E — Influencer / KOL / third-party promotion restrictions (rules 19–22)
-
-#### Rule 19 [PUBLIC] — No engagement of third parties to promote DPT services to SG retail
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — DPT service providers should not engage third parties, such as social media influencers, to promote DPT services to the general public in Singapore
-- **Severity:** FAIL
-- **Check:** Any paid, gifted, or compensated content from a third party (KOL, influencer, content creator, journalist with paid arrangement, podcast, YouTuber, X account, Telegram channel admin) that promotes the customer's DPT service to a SG-reaching audience. Includes: paid posts, sponsored videos, affiliate-link content, ambassadorship deals, "exclusive code" promotions, gifted-product reviews where the gift is contingent on coverage.
-- **Rewrite pattern:** Terminate the third-party engagement for SG-reachable surfaces. If the third party has a global audience, exclude SG from amplification, geo-fence the content, or restructure as factual non-promotional commentary. There is no compliant version of a SG-targeted paid influencer DPT post.
-
-#### Rule 20 — Affiliate programs reaching SG
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation: affiliate marketing = engagement of third parties to promote
-- **Severity:** FAIL (for SG-reachable affiliates); FLAG (otherwise)
-- **Check:** The customer operates an affiliate or referral program, and the program permits SG-resident affiliates or pays out on SG-resident user signups. The mere existence of an open affiliate program that doesn't exclude SG is a risk; active SG affiliates is a clear breach.
-- **Rewrite pattern:** Exclude Singapore residents from the affiliate program both as affiliates and as referred users. Update affiliate T&Cs: *"Affiliates may not be Singapore residents, may not target Singapore audiences, and will not earn commission on Singapore-resident referrals."*
-
-#### Rule 21 — Internal staff promoting on personal social
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation re engagement of "third parties"; PSN13 employee-conduct provisions
+#### Rule 25 — “For institutions only” is what the page shows
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Guidelines PS-G02, 1.3; MAS Guidelines PS-G02, footnote to 2.1
+- **Text seen:** there is no text to check: this is our own view
 - **Severity:** FLAG
-- **Check:** Customer's own staff (founders, marketing team, growth hires) posting personally on their X / LinkedIn / TikTok with SG-localised DPT-service promotion. Founders are not "third parties" per the literal text, but personal-account amplification to SG retail audiences raises the same consumer-protection concerns and MAS has commented on it in adjacent contexts.
-- **Rewrite pattern:** Internal social-media policy: staff personal posts about the DPT service may not be SG-localised and may not include incentive or solicitation language. Educational/thought-leadership content is fine; solicitation isn't.
+- **Check:** The guidelines speak of the general public in Singapore. That adverts to institutions are free is our reading; no text we have read says so in words. A footnote also closes the door for adverts to “a specific consumer segment”, so wealthy private persons are not a safe audience. Check: who sees it, what it offers, what the button does.
+- **Rewrite pattern:** Name the audience, lead to a form for companies, and take the consumer app out of the same page.
 
-#### Rule 22 — KOL contract scope and pre-approval
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 + PSN13 + operator-grade contract requirements
-- **Severity:** FAIL (when contract permits SG amplification); FLAG (otherwise)
-- **Check:** When auditing a KOL contract or briefing document, the contract must explicitly: (a) prohibit any SG-targeted amplification of DPT services, (b) prohibit SG-localised language or hashtags, (c) require geo-fencing on any paid amplification, (d) require content pre-approval, (e) obligate the KOL to take down non-compliant content within 24 hours of request, (f) include indemnity for breach of these terms. Missing any of these in an SG-relevant contract = FAIL.
-- **Rewrite pattern:** Add explicit contract clauses covering all six obligations. Use a KOL-contract addendum carrying those clauses.
+### CATEGORY B — The prescribed risk warning (rules 7, 10)
 
-### CATEGORY F — Geo-targeting and exclusion (rules 23–26)
+#### Rule 7 — The prescribed warning, word for word
+- **Binds:** Licensed firms (annex A1) and exempt firms (annex A2).
+- **Basis:** MAS notice
+- **Citation:** Basis: MAS notice, binding on licensed firms · Licensed firms: MAS Notice PSN08, annex A1; MAS Notice PSN08, annex A2 · Seen at: Independent Reserve Singapore, website; StraitsX, risk warnings
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “You should buy DPTs only if you are prepared to accept the risk of losing all of the money you put into such tokens” (MAS Notice PSN08, annex A1)
+- **Severity:** FAIL (a licensed firm’s public material has no such warning, or a version in its own words); FLAG (a firm outside Singapore without a warning)
+- **Check:** The text is fixed. It has five points: the licence does not mean that you get your money back if the firm fails; MAS does not watch over unregulated services such as futures; do not trade what you do not know; the value may fluctuate greatly and you can lose all; and a word on stablecoins. Look for the point about losing all your money first. Version 1 offered three sentences “verbatim” that are not MAS’s. Two licensed firms print the text on their websites; compare with the annex itself.
+- **Rewrite pattern:** Copy annex A1 or A2 from the MAS website. Change only the names. Do not shorten it, do not improve it.
 
-#### Rule 23 [PUBLIC] — Geo-fence must be effective, not cosmetic
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation on what constitutes "promotion to the general public in Singapore"
-- **Severity:** FAIL (cosmetic only); PASS (effective)
-- **Check:** Surface-level disclaimers ("Not available to residents of Singapore") with no enforcement: no IP block, no geo-restricted ad targeting, SGD pricing still shown, SG payment methods enabled, signup form accepts SG phone numbers and addresses. The MAS test is whether SG retail in practice can and do reach and use the service via the marketed channel.
-- **Rewrite pattern:** Multi-layer geo-fence: (1) IP block at CDN, (2) ad-targeting exclusions documented, (3) signup form rejects SG addresses and phone numbers, (4) no SGD/SG payment methods, (5) the disclaimer also appears in the asset. All layers required.
+#### Rule 10 — The warning is easy to find and to read
+- **Binds:** Licensed and exempt firms.
+- **Basis:** MAS notice
+- **Citation:** Basis: MAS notice, binding on licensed firms · Licensed firms: MAS Notice PSN08, conditions for the statement
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Severity:** FAIL (covered, hidden or mixed into other text such as the terms); FLAG (small or pale letters; the client sees it only after the first payment)
+- **Check:** As we read the notice in August 2026: the statement is published at least once in material open to the public, the client gets it before using the service, nothing covers or hides it, it is not embedded in unrelated text, and it has a reasonable size and typeface. The notice names no number of points or pixels.
+- **Rewrite pattern:** A block of its own in the footer or on the start page of the app, in body size, and once more in the sign-up before the first payment.
 
-#### Rule 24 — Singapore proxies in marketing copy
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation on indirect SG targeting
-- **Severity:** FLAG (FAIL if combined with SG-payment-method availability)
-- **Check:** The asset doesn't say "Singapore" but uses SG proxies: SGD pricing prominently displayed, *"Southeast Asia's #1"*, ASEAN-localised content, SG influencer faces, Singlish phrases, Merlion imagery, MRT/HDB references. MAS will not be fooled by indirection.
-- **Rewrite pattern:** Strip SG proxies. Use USD pricing. Use globally generic imagery. Drop "Southeast Asia" framing if SG is operationally excluded.
+### CATEGORY C — Claims about gain and risk (rules 8, 11, 9, 40)
 
-#### Rule 25 — B2B / institutional carve-out documentation
-- **Citation:** MAS Guidelines on DPT Services to the Public §1 — guidelines target promotion to "the general public"; B2B / institutional out of scope
-- **Severity:** FLAG (when carve-out claimed); PASS (when carve-out clean)
-- **Check:** When the customer claims the marketing is B2B / institutional / accredited-only, verify: (a) the channel is genuinely B2B (LinkedIn campaign with job-title targeting, trade publication, invite-only event), (b) the messaging is institutional in register (treasury yield, settlement, custody-for-funds, OTC desk), (c) the call-to-action requires institutional onboarding (KYB, accredited verification), (d) no consumer-product references slip in.
-- **Rewrite pattern:** Tighten all four conditions. If marketing the consumer app to the same audience, split assets cleanly. *"For institutional use only. Eligibility subject to MAS-accredited verification."*
+#### Rule 8 — Trading is not a game and not a coffee
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.1; MAS Guidelines PS-G02, 2.2 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “should not portray the trading of DPTs in a manner that trivialises the high risks of trading in DPTs” (MAS Guidelines PS-G02, 2.1)
+- **Severity:** FAIL (trading in tokens is shown as easy, fun, harmless or for everybody)
+- **Check:** “Buy crypto in 60 seconds”, “trading made fun”, “crypto for everyone”, “as easy as buying a coffee”, “no experience needed”, cartoons and badges for trades. The rule holds on the firm’s own website and app too. Also words that shrink the risk: “minor risk”, “manageable risk”.
+- **Rewrite pattern:** Say what the service does and what it costs. Leave out how quick and easy it is.
 
-#### Rule 26 — Conferences and events in Singapore
-- **Citation:** MAS Guidelines on DPT Services to the Public §3 — operator-grade interpretation; treatment of TOKEN2049, SG FinTech Festival, etc.
+#### Rule 11 — No “guaranteed”, no “risk-free”
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.1; MAS Guidelines PS-G02, 2.2 · Read through: Sidley Austin, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “must not trivialise the risks of trading in DPTs in a manner that is inconsistent with or contradicts the risk disclosures under the PS Act” (MAS Guidelines PS-G02, 2.2)
+- **Severity:** FAIL (“guaranteed”, “risk-free”, “you cannot lose”, “principal protected” about tokens); FLAG (“passive income”, “stable returns”, “safe”)
+- **Check:** The guideline does not name the word “guaranteed”. It forbids to contradict the prescribed warning, and that warning says that you can lose all your money. “Risk-free” says the opposite.
+- **Rewrite pattern:** *"You may earn rewards. They are not guaranteed, and you can lose all the money you put in."*
+
+#### Rule 9 — Gains are shown together with losses
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Guidelines PS-G02, 2.1; MAS Guidelines PS-G02, 2.2
+- **Text seen:** there is no text to check: this is our own view
 - **Severity:** FLAG
-- **Check:** Customer is sponsoring, exhibiting at, or speaking at a Singapore-based crypto conference (TOKEN2049, SG FinTech Festival, etc.). These events are largely industry/professional, but they are open to general public ticket buyers. Booth signage promoting DPT consumer service to attendees, swag with consumer-service marketing, lead-capture flows targeting any attendee — all flag.
-- **Rewrite pattern:** Restrict booth messaging to institutional/B2B framing. Lead capture should require KYB or accredited self-classification. No consumer signups at the booth. Public-facing signage = corporate brand only, no DPT-service solicitation.
+- **Check:** A rate, a price rise or a reward in the headline and the loss only in the footer. No MAS text that we have read asks for the two side by side; we read it out of “not trivialise”.
+- **Rewrite pattern:** *"The price rose 40 % this year and fell 60 % the year before. You can lose all the money you put in."*
 
-### CATEGORY G — Token classification and SFA overlap (rules 27–29)
+#### Rule 40 — “Singapore’s no. 1”: a basis and a date
+- **Binds:** Everyone.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Notice PSN08, paragraph 18
+- **Text seen:** there is no text to check: this is our own view
+- **Severity:** FLAG; FAIL if the claim is about the licence and false (rule 30)
+- **Check:** “Leading”, “largest”, “most trusted”, “lowest fees”. No MAS text that we have read names such words. A true statement about the licence, such as “first licensed exchange”, needs a date and a source as well.
+- **Rewrite pattern:** *"Largest licensed exchange in Singapore by number of clients (source, date)."* Or leave it out.
 
-#### Rule 27 — Token classification disclosure
-- **Citation:** MAS Guide to Digital Token Offerings (2017, updated through 2020s); SFA s.2A and Schedules
-- **Severity:** FLAG (FAIL when material misclassification)
-- **Check:** Marketing of a token without clear positioning on whether the token is a DPT, a capital markets product (security token under SFA), an e-money instrument, a utility token, or a regulated stablecoin. The applicable rule-set changes entirely with classification, and marketing that obscures the classification can mislead.
-- **Rewrite pattern:** Add a classification line in the asset or linked terms page: *"[Token] is classified as a digital payment token under the Payment Services Act."* If classification is ambiguous, escalate to legal; do not ship.
+### CATEGORY D — Bonuses, credit, leverage and access for retail clients (rules 17, 16, 12, 14, 15, 18)
 
-#### Rule 28 — Security token (SFA) prospectus and authorisation
-- **Citation:** Securities and Futures Act (SFA) Part XIII — prospectus requirements; MAS Guide to Digital Token Offerings
-- **Severity:** FAIL
-- **Check:** Where the token is or may be a capital markets product (representing equity, debt, collective investment scheme units, etc.), marketing must comply with prospectus rules: (a) lodge a prospectus with MAS unless an exemption applies, (b) include the required disclosures, (c) restrict marketing to authorised channels. SFA-grade tokens marketed as if they were DPTs (no prospectus, free distribution) = FAIL.
-- **Rewrite pattern:** Halt marketing pending legal review of token classification. If SFA-regulated, comply with prospectus regime or marketed exemption (e.g. small-offer, private-placement, accredited-investor) and reflect the exemption in the marketing scope and audience.
+#### Rule 17 — No bonus for retail clients
+- **Binds:** Firms regulated in Singapore, for all retail clients wherever they live.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS consumer measures, 23 November 2023 · Read through: Morgan Lewis, November 2023
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the MAS text before you write FAIL): sign-up bonus, referral reward, trading prize, “learn and earn”, free tokens
+- **Check:** MAS decided in November 2023 that firms may not offer retail clients an incentive, in money or otherwise. The law firm we read names sign-up, referral and trading rewards and learn-and-earn. It is not part of PS-G02, as version 1 said. The measures cover foreign retail clients of a Singapore firm too.
+- **Rewrite pattern:** Take the bonus out for retail clients, also in the system that pays it. For accredited investors see rule 18.
 
-#### Rule 29 — Financial Advisers Act overlap for "advice" framing
-- **Citation:** Financial Advisers Act (FAA) ss.5–6; MAS Notice FAA-N16
-- **Severity:** FLAG
-- **Check:** Marketing that drifts into financial advice: *"our analysts recommend", "buy signals", "this token is undervalued", portfolio-allocation suggestions, model portfolios*. Crosses into FAA territory if presented to SG persons; FAA licensing or exemption needed.
-- **Rewrite pattern:** Add disclaimer: *"Content is informational only and not financial advice. No regulated person at [Entity] is licensed under the Financial Advisers Act to advise SG residents."* And remove explicit recommendations.
+#### Rule 16 — No buying on credit
+- **Binds:** Firms regulated in Singapore, for all retail clients.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS consumer measures, 23 November 2023 · Read through: Morgan Lewis, November 2023
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the MAS text before you write FAIL): credit card, instalments or a loan is offered to retail clients
+- **Check:** As the law firm describes it: no credit to retail clients for buying or holding tokens, and no payment by credit or charge card issued in Singapore. Cards issued abroad are allowed; version 1 did not say so.
+- **Rewrite pattern:** Name bank transfer and debit card. If foreign cards are taken, say so exactly.
 
-### CATEGORY H — AML / CFT marketing claims (rules 30–31)
+#### Rule 12 — No leverage for retail clients
+- **Binds:** Firms regulated in Singapore, for all retail clients.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS consumer measures, 23 November 2023 · Read through: Morgan Lewis, November 2023 · Seen at: Independent Reserve Singapore, website
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the MAS text before you write FAIL): margin, futures, perpetuals or “up to 10x” is shown to everybody
+- **Check:** As the law firm describes it: no margin trading, futures, options or other derivatives on tokens for retail clients, and no help in getting them elsewhere. One licensed exchange offers leverage only to companies that are accredited investors.
+- **Rewrite pattern:** Show the product only after log-in to clients who have been accepted as accredited or institutional.
 
-#### Rule 30 — No "regulator-endorsed" or "MAS-approved" framing
-- **Citation:** MAS general prohibition on misleading representations (PS Act s.13, SFA s.140); MAS public statements on misuse of MAS branding
-- **Severity:** FAIL
-- **Check:** Phrases implying MAS endorsement: *"MAS-approved", "MAS-certified", "endorsed by MAS", "regulator-approved", "Singapore-government-backed"*. Licensing under the PS Act is permission to operate; it is not endorsement of products or safety.
-- **Rewrite pattern:** Use precise language: *"[Entity] is licensed as a [Major / Standard] Payment Institution under the Payment Services Act 2019 (Licence No: [PS20211234])."* Avoid endorsement-implying verbs.
+#### Rule 14 — No “earn”, staking or lending for retail clients
+- **Binds:** Firms regulated in Singapore, for all retail clients.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS decision, 3 July 2023 · Read through: Bird & Bird on token services, November 2023
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the MAS text before you write FAIL): yield on tokens is offered to retail clients; for others, a rate without date, source and risk
+- **Check:** MAS decided in July 2023 that firms may not lend out or stake the tokens of retail clients; accredited and institutional clients are free. The rule is on the service, so an advert for it to the public is wrong twice.
+- **Rewrite pattern:** Take it off the public pages. For professional clients: *"4 % a year on [date], from [source]. The rate changes and you can lose all tokens lent."*
 
-#### Rule 31 — AML/CFT overclaiming
-- **Citation:** MAS Notice PSN02 on Prevention of Money Laundering and Countering the Financing of Terrorism; PSN13
-- **Severity:** FLAG
-- **Check:** Marketing that overclaims AML/CFT posture: *"100% safe from money laundering", "all transactions screened by MAS", "criminals can't use our platform"*. PSN02 compliance is required, not a marketing differentiator, and overclaims invite regulator scrutiny.
-- **Rewrite pattern:** Factual statements only: *"We perform customer due diligence and transaction monitoring in accordance with MAS Notice PSN02."* No safety guarantees.
+#### Rule 15 — A client takes a test on the risks first
+- **Binds:** Firms regulated in Singapore, for retail clients.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS consumer measures, 23 November 2023 · Read through: Morgan Lewis, November 2023 · Seen at: Independent Reserve Singapore, terms
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the MAS text before you write FAIL): “start trading in one minute” although a test comes first
+- **Check:** Before the first service the firm must find out whether a retail client knows the risks. A client who fails may try again. One licensed exchange calls it a “Risk Awareness Quiz” and lets nobody trade without it; accredited investors are exempt. An advert that promises trading at once describes something that cannot happen.
+- **Rewrite pattern:** *"After sign-up you take a short test on the risks. You can trade when you have passed it."*
 
-### CATEGORY I — Stablecoin-specific rules (rules 32–34)
+#### Rule 18 — “Accredited investors only”: the right sums and a real check
+- **Binds:** Firms that use the exemption for accredited investors.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Licensed firms: MAS consumer measures, 23 November 2023 · Read through: Morgan Lewis, November 2023 · Seen at: Independent Reserve Singapore, website
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the law before you write FAIL): wrong sums, or a tick in a box as the only check
+- **Check:** As a licensed exchange prints them, for persons: net assets of more than SGD 2 million, or net financial assets of more than SGD 1 million, or an income of at least SGD 300,000 in the past 12 months. For companies: net assets of more than SGD 10 million. A client is retail until he or she asks to be treated as accredited. Tokens count at half their value or SGD 200,000, whichever is lower.
+- **Rewrite pattern:** *"For accredited investors under Singapore law. We check your documents before we open the account."*
 
-#### Rule 32 — MAS-regulated SCS framing
-- **Citation:** MAS Stablecoin Regulatory Framework (2023) — Single-Currency Stablecoin (SCS); MAS public consultation responses on SCS
-- **Severity:** FAIL (when misframed); PASS (when accurate)
-- **Check:** Marketing of a stablecoin as "MAS-regulated stablecoin" or "MAS SCS" when the issuer has not received MAS recognition under the SCS framework. Only stablecoins issued by MAS-licensed issuers meeting the SCS criteria (single-currency peg, full reserve backing in HQLA, par redemption within 5 business days, audited reserves, etc.) may use the regulated-SCS framing.
-- **Rewrite pattern:** Drop SCS framing unless the stablecoin is actually recognised. *"[Token] is a USD-referenced stablecoin issued by [Entity]. [Token] is not a MAS-regulated SCS."* If status changes, update.
+### CATEGORY E — Other people who promote the service (rules 19, 39, 22)
 
-#### Rule 33 — "Backed", "fully reserved", "1:1" claims for stablecoins
-- **Citation:** MAS SCS Framework reserve composition + custody + segregation rules; general prohibition on misleading representations
-- **Severity:** FAIL (when reserves don't substantiate the claim)
-- **Check:** Phrases *"fully backed", "100% reserved", "1:1 USD-backed"* must be substantiated with public attestations meeting MAS SCS expectations (or equivalent for non-SCS): reserve composition (HQLA only), monthly attestation, segregation from issuer assets, named custodians. Unattested *"backed"* claims fail.
-- **Rewrite pattern:** *"[Token] reserves comprise [composition] held in segregated custody at [custodian]. Monthly attestations available at [URL]. Most recent attestation: [DATE]."*
+#### Rule 19 — No influencers and no affiliates for the public in Singapore
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.3 · Read through: Sidley Austin, January 2022; Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “should also not engage third parties, such as social media influencers or third-party websites, to promote their DPT services” (MAS Guidelines PS-G02, 2.3)
+- **Severity:** FAIL (somebody is paid, in money or kind, to promote the service to the public in Singapore); FLAG (an open affiliate programme that does not exclude Singapore)
+- **Check:** Influencers and third-party websites are named. Affiliates, ambassadors, paid reviews and codes are the same thing under another name (our reading). A label “advert” does not repair it here, as it would in the EU.
+- **Rewrite pattern:** End it for Singapore: in the contract, in the ad settings and in the system that pays the commission.
 
-#### Rule 34 — Redemption terms communication for stablecoins
-- **Citation:** MAS SCS Framework — par-value redemption within 5 business days; general consumer-protection
-- **Severity:** FLAG
-- **Check:** Stablecoin marketing that doesn't communicate redemption mechanism: how to redeem, who can redeem (issuer-direct vs only via market), timeline, fees, minimums, par-value guarantee or not. Silence on redemption is itself misleading by omission for a stablecoin.
-- **Rewrite pattern:** *"Holders may redeem [Token] at par in [currency] via [process: issuer-direct / authorised participant]. Redemption window: [timeline]. Minimum redemption: [amount]. See full terms at [URL]."*
+#### Rule 39 — No joint campaign with a partner to win new clients
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 2.3 · Read through: Morgan Lewis, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Words of the rule:** “joint promotional campaigns to solicit new customers” (MAS Guidelines PS-G02, 2.3)
+- **Severity:** FAIL (a campaign with a shop, bank, wallet or project that brings the firm new clients from the public in Singapore)
+- **Check:** Such campaigns often go by the name “partnership”: a launch with a wallet, a giveaway with a project, a rebate with a card. The guideline names joint campaigns.
+- **Rewrite pattern:** Tell existing clients about the cooperation on your own page. No sign-up offer through the partner.
 
-### CATEGORY J — Cross-border and licensing language (rules 35–37)
+#### Rule 22 — A third party that brings clients shows the warning and names the firm
+- **Binds:** Licensed firms and those who bring them clients.
+- **Basis:** MAS notice
+- **Citation:** Basis: MAS notice, binding on licensed firms · Third parties who bring clients: MAS Notice PSN08, third parties
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Severity:** FAIL (the page of the third party has no prescribed warning, or hides who provides the service); FLAG (contract without these two points)
+- **Check:** As we read the notice in August 2026: where somebody else brings clients under an arrangement with the firm, that party must show the prescribed warning and say that the service comes from the licensed firm and not from itself. Rule 19 still holds: to the general public in Singapore it should not happen at all. Our advice for the contract: your approval before each piece, no adverts aimed at Singapore, and a duty to take a piece down when asked.
+- **Rewrite pattern:** *"The service is provided by [licensed firm], not by us."* Plus the prescribed warning, word for word.
 
-#### Rule 35 — Accurate licence-status framing
-- **Citation:** PS Act licensing regime; MAS publication of licensee register
-- **Severity:** FAIL
-- **Check:** Marketing claims a licence the entity doesn't have, or overstates the licence class. Triggers: claiming MPI when only SPI; claiming "licensed in Singapore" when only operating under an exemption notice; claiming "MAS-licensed exchange" when only payment-services-licensed (not exchange-licensed); claiming a pending application as if approved.
-- **Rewrite pattern:** Use precise verifiable language with licence number: *"[Entity] holds a [Standard / Major] Payment Institution licence from MAS under the Payment Services Act 2019. Licence number: [number]. Verify at [MAS register URL]."*
+### CATEGORY F — Licence and authority (rules 30, 35, 37)
 
-#### Rule 36 — Exemption framing
-- **Citation:** PS Act s.5 + exemption notices; MAS commentary on the now-closed transitional exemption regime
-- **Severity:** FAIL (when exemption is misstated)
-- **Check:** Entities operating under specific exemption notices marketed as "licensed" or "approved". The historical transitional exemption (for entities that applied before the PS Act commencement) was not a licence and many such entities have since been refused or have withdrawn. Marketing that doesn't accurately reflect current status fails.
-- **Rewrite pattern:** State actual status accurately: *"[Entity]'s application is under MAS review; we operate under transitional arrangements pending determination. We are not currently MAS-licensed."* Or, if no longer exempt: remove all licence-implying language.
+#### Rule 30 — MAS gives a licence, not praise
+- **Binds:** Licensed firms; others for the truth of the claim.
+- **Basis:** MAS notice
+- **Citation:** Basis: MAS notice, binding on licensed firms · Licensed firms: MAS Notice PSN08, paragraph 18
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Severity:** FAIL (“MAS-approved”, “endorsed by MAS”, “government-backed”, “checked by MAS”); FLAG (the licence is the main argument)
+- **Check:** What a firm says in public about its regulation by MAS must be accurate and may not mislead. “All transactions are screened by MAS” or “safe because MAS regulates us” says something MAS does not do; the prescribed warning says the opposite: a licence does not mean that you get your money back.
+- **Rewrite pattern:** *"[Company] holds a Major Payment Institution licence from MAS for digital payment token services, number [PS…]."*
 
-#### Rule 37 — Cross-border solicitation into SG without licence
-- **Citation:** PS Act extraterritorial reach; MAS Guidelines on DPT Services to the Public §3 — soliciting SG residents from outside SG is treated as in-scope; PSN13
-- **Severity:** FAIL
-- **Check:** An entity not licensed in Singapore markets a DPT service to SG residents from offshore via: SG-targeted ads, SG influencers, SGD pricing, SG payment-method support, content explicitly addressing "Singapore users". Being offshore does not save the marketing — the test is whether SG retail were targeted.
-- **Rewrite pattern:** Either obtain MAS licensing (long timeline), or geo-fence SG out effectively across all five layers (Rule 23). If marketing is to continue, every SG-relevant attribute must be removed: targeting, pricing, language, payment methods, signup flow. Document the exclusion.
+#### Rule 35 — Which company, which licence, which service
+- **Binds:** Licensed firms and their groups; firms that wait for a licence.
+- **Basis:** MAS notice
+- **Citation:** Basis: MAS notice, binding on licensed firms · Licensed firms: MAS Notice PSN08, paragraph 18; MAS Notice PSN08, paragraph 19
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Severity:** FAIL (a licence that the firm does not have; a sister company shown as licensed; services outside the licence shown as covered); FLAG (“regulated in Singapore” with no company and no number)
+- **Check:** The notice asks for three things: be accurate, do not overstate what the licence covers, and in a group say clearly which company holds it. An application or an approval in principle is not a licence. Look the company up in the register of MAS; our reader cannot open it, a person can.
+- **Rewrite pattern:** *"[Company Pte. Ltd.], a company of the [group] group, holds licence [number]. Other companies of the group are not licensed by MAS."*
+
+#### Rule 37 — No licence, no service
+- **Binds:** Firms without a licence that turn to people in Singapore, and firms in Singapore that serve only clients abroad.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Service providers: Digital token service providers, rules from 30 June 2025 · Read through: Reed Smith, June 2025; Reed Smith, October 2024; CNPLaw, August 2025; Sidley Austin, January 2022
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (open the law before you write FAIL): a firm without a Singapore licence offers its service to people in Singapore; or a firm in Singapore serves only clients abroad and names no licence
+- **Check:** Two cases. Whoever provides token services in Singapore needs a licence under the Payment Services Act. Since 30 June 2025 a firm in Singapore needs one too if all its clients are abroad, and MAS gives those only in very rare cases. Version 1 said that the Payment Services Act reaches firms abroad; a law firm writes that it applies to services within Singapore. How far it reaches an advert from abroad is a question for counsel.
+- **Rewrite pattern:** Name the licence, or take Singapore out in practice (rule 23).
+
+### CATEGORY G — Stablecoins and derivatives (rules 32, 33, 38)
+
+#### Rule 32 — “MAS-regulated stablecoin”: not a label one may take
+- **Binds:** Issuers and sellers of stablecoins.
+- **Basis:** MAS measure, read through others
+- **Citation:** Basis: MAS measure, not read at MAS · Service providers: MAS stablecoin framework, 15 August 2023; MAS consultation on stablecoins, 1 September 2026 · Read through: Bird & Bird on stablecoins, November 2023; Reed Smith, September 2026; Gibson Dunn, September 2026
+- **Text seen:** **no.** Do not sell a finding on this rule until somebody has opened the MAS text
+- **Severity:** FLAG at most (look up whether the law is in force): the label is used, or a token is called “regulated by MAS”
+- **Check:** MAS announced the framework in August 2023. It opened a consultation on the law on 1 September 2026, with answers until 16 October 2026. When we read this, no date for the law was known. Under the draft only the holder of a new licence may use the label; for others it would be an offence. So today the label cannot rest on that law: ask what it rests on. MAS is also considering a limit on the word “stablecoin” in marketing to retail clients for tokens that it does not regulate.
+- **Rewrite pattern:** *"[Token] refers to the US dollar and is issued by [company]. It is not regulated by MAS as a stablecoin."*
+
+#### Rule 33 — “1:1 backed” and “always redeemable”: show the proof
+- **Binds:** Everyone who markets a stablecoin.
+- **Basis:** Our reading
+- **Citation:** Basis: our own reading · Nearest text: MAS Notice PSN08, annex A1; MAS stablecoin framework, 15 August 2023 · Read through: Bird & Bird on stablecoins, November 2023
+- **Text seen:** there is no text to check: this is our own view
+- **Severity:** FLAG; FAIL if the claim is false
+- **Check:** No rule in force that we have read sets the proof. Ask for: kind of reserves, who holds them, who checked them and when; who may redeem, at what price, how fast, at what cost. The framework of 2023 plans full reserves and money back at par within five business days; that is a plan until the law is passed. The prescribed warning speaks of tokens “promoted as having a stable value”, so it belongs in stablecoin adverts as well.
+- **Rewrite pattern:** *"Reserves on 30 November 2026: [kind], held by [bank], checked by [auditor]: [link]. Redemption at par for account holders within [n] business days."*
+
+#### Rule 38 — Derivatives are not sold as the easier way
+- **Binds:** Licensed firms, exempt firms and banks that offer token services in Singapore.
+- **Basis:** MAS guideline
+- **Citation:** Basis: MAS guideline (what MAS expects, not an offence by itself) · Service providers: MAS Guidelines PS-G02, 4.2; MAS Guidelines PS-G02, 4.3 · Read through: Sidley Austin, January 2022
+- **Text seen:** yes, by us at mas.gov.sg on 14 August 2026; not opened again since
+- **Severity:** FAIL (futures or other derivatives on tokens are praised as simpler, less regulated or less risky than the tokens; or the licensed firm sells them under its licence as if MAS covered them); FLAG (one menu, one logo and one licence line for both)
+- **Check:** Version 1 missed this part of the guidelines. Two points: do not promote derivatives as a convenient, unregulated way round, nor as less risky. And keep them apart: clients may not take them for a service that MAS regulates; they come from a separate company without the payment licence, unless that company is licensed under the securities laws.
+- **Rewrite pattern:** Own brand line, own page, own footer: *"Provided by [other company], not licensed by MAS under the Payment Services Act."*
 
 ---
 
@@ -395,14 +474,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: MAS Marketing Self-Audit Pro v1.0.0 · 37 rules · MIT · northpoint.fi/skills/mas?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: MAS Marketing Self-Audit Pro v2.0.0 · 29 rules · MIT · northpoint.fi/skills/mas?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"MAS Marketing Self-Audit Pro","version":"1.0.0","rules":37,"license":"MIT","url":"https://northpoint.fi/skills/mas?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"MAS Marketing Self-Audit Pro","version":"2.0.0","rules":29,"license":"MIT","url":"https://northpoint.fi/skills/mas?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
@@ -413,15 +492,14 @@ schema defines — never add `provenance` to it.
 
 ## When to escalate to Jukka
 
-The AI applies all 37 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. The cases where the AI should explicitly flag for Jukka's attention:
+The AI applies all 29 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. The cases where the AI should explicitly flag for Jukka's attention:
 
-1. **The asset reaches or might reach SG retail.** Default to human stamp. Singapore enforcement is highly visible and there is no graceful undo of a public misstep.
-2. **The asset is a token-launch landing page** (TGE, ICO, IDO, fair launch, airdrop). High-stakes; Jukka stamps every one.
-3. **The asset triggers ≥3 FAILs.** Severity threshold for human review.
-4. **Token classification is ambiguous** (DPT vs SFA capital markets product vs regulated SCS). Classification controls the entire rule-set; Jukka confirms.
-5. **The customer is claiming a MAS licence or exemption** in the asset. Verifiability matters; Jukka cross-checks the MAS register.
+1. **The asset reaches or might reach retail clients in Singapore anywhere else than on the firm's own pages.** Default to human stamp.
+2. **A finding rests on a rule whose text we have not seen** (12, 14, 15, 16, 17, 18, 32, 37). Open the MAS text first.
+3. **The asset is a token launch** (TGE, ICO, IDO, airdrop). High-stakes, and the question whether the token is a security is for counsel.
+4. **The asset claims a MAS licence or exemption.** Jukka looks the firm up in the MAS register.
+5. **The asset triggers ≥3 FAILs.** Severity threshold for human review.
 6. **The customer is in their first three weeks of using this pack.** Onboarding period — every audit gets human review for calibration.
-7. **A KOL/influencer contract is in scope.** Rule 22 is contract-shaped; Jukka reviews legal language.
 
 For all other cases, the AI's output goes to the customer's Notion workspace + email digest within the SLA.
 
@@ -429,10 +507,10 @@ For all other cases, the AI's output goes to the customer's Notion workspace + e
 
 ## Operational reminders
 
-- **The audit is heuristic, not legal advice.** Every output must include the standard disclaimer at the top. MAS regulation evolves through consultations and responses; consult Singapore counsel for high-stakes launches.
-- **Singapore is not the EU.** Do not import MiCA defaults. MAS is structurally more restrictive on retail marketing — when in doubt, the conservative answer is right.
-- **Audit-history rows are evidence.** Every audit, regardless of outcome, is logged in the customer's Notion Audit History database. The audit trail itself is one of the highest-value outputs — when MAS opens an inquiry, the customer can show "every asset was reviewed against these 37 rules at this date with this verdict."
-- **Update this skill when MAS publishes new guidance.** The DPT regime continues to evolve via consultation responses (consumer-access measures, stablecoin framework, custody requirements). Quarterly review of this skill against MAS publications.
+- **The audit is heuristic, not legal advice.** Every output must include the standard disclaimer at the top. No lawyer has read this pack.
+- **Audit-history rows are evidence.** Every audit, regardless of outcome, is logged in the customer's Notion Audit History database, with the version of this pack.
+- **A rule changes only with a text in hand.** Before a citation goes in, the text is opened, the place noted, and a row added to `known-texts.csv`. A test on our side stops a citation that is not on the list. MAS writes in PS-G02 that it may update the guidelines: read the texts again every three months.
+- **Singapore is not the EU.** A label “advert” or a risk warning does not repair an advert in a closed place.
 
 ---
 
