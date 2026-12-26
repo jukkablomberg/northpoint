@@ -5,10 +5,10 @@ license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.0.0
+  version: 2.1.0
   authored: 2026-05-06
   published: 2026-09-03
-  revised: 2026-12-25
+  revised: 2026-12-27
   jurisdiction: United Kingdom
 ---
 
@@ -51,14 +51,14 @@ When invoked, the model takes the role of a senior crypto-marketing operator who
 - **Specific over general.** Quote the exact text. If the asset has no instance of the trigger, the rule passes (note “rule does not apply”).
 - **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once whether a point is law, a reading or our advice.
 - **Never cite a text that is not on the list** in `known-texts.csv`. If a buyer asks “which guideline is that?”, the answer is in the Citation line, or it is “none: this is our advice”.
-- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we could not open it at the authority itself, and the finding says so.
+- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we have not read it at the authority itself, and the finding says so. Where only a part of a rule is on hold, the rest is judged as its Severity line says.
 
 ---
 
 ## Which texts stand behind the rules
 
 - **The act and the orders** (FSMA 2000, Financial Promotion Order 2005, DMCC Act 2024, PECR 2003, S.I. 2026/102): read at legislation.gov.uk on 24 and 25 December 2026.
-- **The FCA’s Handbook** (COBS): its site does not let our reader in. The rules were read in the FCA’s instrument FCA 2023/27 by our own research on 4 November 2026. This version uses a COBS number only if that read or a named law firm gives it, and the words of the warning only because two other sources print them the same. **Open the Handbook once before a paid audit goes out**; what has no second source is marked in the rule.
+- **The FCA’s Handbook** (COBS): we read the section on these promotions, COBS 4.12A, on the FCA’s own site on 26 December 2026. The page was last updated on 23 October 2025. Rules 6 and 13 rest on that read, and most of rules 5, 10, 11 and 27. Rules 7, 8, 17, 28 and 29, and the parts marked in rules 5, 9, 10, 11 and 27, do not: we know them through the FCA’s instrument FCA 2023/27, read on 4 November 2026, or through a named firm. **Open the Handbook for them once before a paid audit goes out.**
 - **Law firms**: Gowling WLG, Stephenson Harwood, Ashurst, Burges Salmon, Addleshaw Goddard, Norton Rose Fulbright.
 - **The advertising code and two rulings of the ASA** (Coinbase 2026, FanCraze 2023). This is self-regulation, not law.
 
@@ -119,31 +119,31 @@ Rules 5, 13, 14, 17 and 25 are the public version (on `northpoint.fi/check/fca`)
 #### Rule 5 — The prescribed risk warning, word for word
 - **Binds:** Everybody who communicates or approves a cryptoasset promotion in the UK.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Words confirmed by: Burges Salmon, 17 July 2023; CoinJar UK risk summary
-- **Exact words:** “Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.” (COBS 4.12A.11R(1)(d), as printed by Burges Salmon and by CoinJar UK)
-- **Severity:** FAIL (the warning is missing or reworded); FLAG (only a part of it: shorter words are allowed only in the cases that the FCA’s rule names, such as a platform’s character limit)
-- **Check:** Compare letter by letter. Wrong versions seen: “you are unlikely to be protected” (that text belongs to other investments), “capital at risk”, “only invest what you can afford to lose”. On a screen the words *Take 2 mins to learn more* follow, as a link to the risk summary (rule 9). A shorter form exists for ads with a character limit; we have not printed it because we could not open the rule on 25 December 2026.
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Short form, link and place on the screen: COBS 4.12A.11R(2) and (3); COBS 4.12A.36R; COBS 4.12A.38R
+- **Exact words:** “Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.” (COBS 4.12A.11R(1)(d))
+- **Severity:** FAIL (the warning is missing or reworded); FLAG (only the short form, and we cannot see that a character limit forced it)
+- **Check:** Compare letter by letter. Wrong versions seen: “you are unlikely to be protected” (that text belongs to other investments), “capital at risk”, “only invest what you can afford to lose”. On a website, in an app or in another digital medium the words *Take 2 mins to learn more* follow, as a link to the risk summary (rule 9). What applies where a medium allows no link, we have not read: report a missing link there as a FLAG at most. The short form is *Don’t invest unless you’re prepared to lose all the money you invest.* It is only for a place where the character limit of a third-party marketing provider is too small for the full warning. Where the warning stands on the screen: rule 6.
 - **Rewrite pattern:** *"Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026, except the case of a medium that allows no link. Hold this part at FLAG until you have opened COBS 4.12A.11R(3) once.
 
 #### Rule 6 — The warning is prominent on every screen
 - **Binds:** Everybody who communicates or approves a cryptoasset promotion in the UK.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Prominence confirmed by: Gowling WLG, 3 October 2023 · FCA guidance, only our own read of 4 November 2026: COBS 4.12A.37G; COBS 4.12A.41G · Size and place: our advice
-- **Severity:** FAIL (the warning stands only behind a link, or only on the website while the ad has none); FLAG (small, pale, at the foot, or gone after the first scroll)
-- **Check:** The FCA wants the warning prominent. We know of no fixed number of pixels. Our tests: same letter size as the text around it, contrast of 4.5:1 or more, seen without scrolling on a phone, on screen for the whole of a short video. If the campaign is in another language, the warning stands in that language too.
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d); COBS 4.12A.36R; COBS 4.12A.38R · FCA guidance: COBS 4.12A.37G; COBS 4.12A.41G · Numbers: our advice
+- **Severity:** FAIL (the warning stands only behind a link, or only on the website while the ad has none; on a website or in an app: not at the top of the screen, or gone after a scroll); FLAG (small or pale)
+- **Check:** On a website or in an app the warning stays fixed and visible at the top of the screen, also when the reader scrolls, and on every linked page about the investment. No design may make it less visible. We know of no fixed number of pixels. Our tests: same letter size as the text around it, contrast of 4.5:1 or more, on screen for the whole of a short video. If the people it is meant for are unlikely to understand English well, the warning stands in their language as well as in English.
 - **Rewrite pattern:** Put the warning in a bar at the top that stays while the page scrolls, dark on light, in the size of the body text.
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once. The parts marked “only our own read” have no second source.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026.
 
 #### Rule 9 — The link opens the two-minute risk summary
 - **Binds:** Everybody who communicates or approves a cryptoasset promotion in the UK.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4 Annex 1R, section 8 · Text seen at: CoinJar UK risk summary · Read with: Gowling WLG, 3 October 2023
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4 Annex 1R, section 8 · The link: COBS 4.12A.11R(3) · Text seen at: CoinJar UK risk summary · Read with: Gowling WLG, 3 October 2023
 - **Exact words:** “You should not expect to be protected if something goes wrong” (CoinJar UK risk summary)
 - **Severity:** FAIL (the link goes to the home page, the terms or nowhere); FLAG (own “key risks” in place of the prescribed text)
-- **Check:** The summary has five headings: you could lose all the money you invest; you should not expect to be protected; you may not be able to sell when you want to; it can be complex; do not put all your eggs in one basket. Is each there?
-- **Rewrite pattern:** Link *Take 2 mins to learn more* to a page of its own with the Annex text in full, chosen for your kind of firm.
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Check:** The summary has five headings: you could lose all the money you invest; you should not expect to be protected; you may not be able to sell when you want to; it can be complex; do not put all your eggs in one basket. Is each there? The link opens the summary in a pop-up box.
+- **Rewrite pattern:** Let *Take 2 mins to learn more* open a pop-up box with the Annex text in full, chosen for your kind of firm.
+- **Checked:** the link and the pop-up box: read in the FCA’s Handbook on 26 December 2026. The text of the summary: at the named firms, not in the FCA’s Handbook. Hold this part at FLAG until you have opened the Annex once.
 
 ### CATEGORY C — The way to the first purchase (rules 8, 7, 11, 27, 10)
 
@@ -171,43 +171,43 @@ Rules 5, 13, 14, 17 and 25 are the public version (on `northpoint.fi/check/fca`)
 #### Rule 11 — Investor type: three, and no self-made experts
 - **Binds:** Firms that show a direct offer to retail clients.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.21R · Read through: Stephenson Harwood, 28 August 2024; Gowling WLG, 3 October 2023
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.21R; COBS 4.12A.22R · Read through: Stephenson Harwood, 28 August 2024; Gowling WLG, 3 October 2023
 - **Case:** FCA review of August 2024: one firm offered “self-certified sophisticated”, which does not exist for cryptoassets (Stephenson Harwood).
-- **Severity:** FAIL (offer before the type; or a box “I am a sophisticated investor”); FLAG (the type is older than 12 months; own names for the types)
-- **Check:** Restricted, high net worth, or certified sophisticated with a certificate from an authorised firm. The type holds for 12 months and is then asked again.
+- **Severity:** FAIL (offer before the type; or a box “I am a sophisticated investor”; or the asset shows that a statement older than 12 months is still used); FLAG (own names for the types)
+- **Check:** Restricted, high net worth, or certified sophisticated with a certificate from an authorised firm. The client completes and signs the statement for his or her type, within the 12 months before the offer, and the answers show that he or she meets it.
 - **Rewrite pattern:** *"Before you can see our offer, tell us which applies to you: restricted investor, high net worth investor, or certified sophisticated investor (we will ask for your certificate)."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026. Who may sign the certificate of a sophisticated investor: at the named firms only. Hold this part at FLAG.
 
 #### Rule 27 — Nobody is steered through the statement
 - **Binds:** Firms that show a direct offer to retail clients.
 - **Basis:** FCA rule
 - **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.26R · Read through: Stephenson Harwood, 28 August 2024 · Text of the statement, only our own read of 4 November 2026: COBS 4 Annex 5R
 - **Case:** FCA review of August 2024: some firms told clients what to enter to go on (Stephenson Harwood).
-- **Severity:** FAIL (hints such as “enter less than 10 % to continue”, or answers ticked in advance); FLAG (the statement is reworded or cut over several screens)
-- **Check:** Look at help texts, error messages and pre-filled fields around the investor statement.
-- **Rewrite pattern:** Take the hint out. If the answer does not fit, say: *"From what you have told us, this offer is not for you."* Let the client start again without a push.
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once. The parts marked “only our own read” have no second source.
+- **Severity:** FAIL (hints such as “enter less than 10 % to continue”, or answers ticked in advance; or the client is asked for another statement after the signed one shows that he or she does not qualify); FLAG (the statement is reworded or cut over several screens)
+- **Check:** Look at help texts, error messages and pre-filled fields around the investor statement. When the signed statement shows that the client does not qualify, the firm may not ask for another one.
+- **Rewrite pattern:** Take the hint out. If the answer does not fit, say: *"From what you have told us, this offer is not for you."* Do not ask for another statement.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026, except the text of the statement (Annex 5R). Hold this part at FLAG until you have opened the Annex once.
 
 #### Rule 10 — A test that can be failed
 - **Binds:** The firm that will act on the order.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.28R; COBS 4.12A.31R(3); COBS 10 Annex 4G · Read through: Stephenson Harwood, 28 August 2024; Ashurst, 12 August 2024
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.28R; COBS 4.12A.30R; COBS 4.12A.31R; COBS 4.12A.32R; COBS 10 Annex 4G · Read through: Stephenson Harwood, 28 August 2024; Ashurst, 12 August 2024
 - **Case:** FCA review of August 2024: most firms let clients buy tokens without a test that covered them (Stephenson Harwood).
-- **Severity:** FAIL (no test before the first order, or “skip”); FLAG (one obvious answer, “all of the above”, self-rated knowledge, the same questions again)
-- **Check:** Every topic of COBS 10 Annex 4G in every version of the test, and the risks of the kind of token on offer. The rules set no pass mark.
-- **Rewrite pattern:** *"Five questions about the risks of [kind of token]. You can fail. If you do, you will get other questions, and a limit on tries."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Severity:** FAIL (no test before the first order, or “skip”; the asset shows help with the answers, the same questions again after a fail, wrong answers pointed out to the client, or a next test less than 24 hours after a second fail); FLAG (one obvious answer, “all of the above”, self-rated knowledge)
+- **Check:** Every topic of COBS 10 Annex 4G in every version of the test, and the risks of the kind of token on offer. We know of no pass mark in the rules. A client who fails is not told which answers were wrong, and the next test has other questions. After a second fail, and after each one that follows, at least 24 hours pass before the next test.
+- **Rewrite pattern:** *"Five questions about the risks of [kind of token]. You can fail. If you do, you will get other questions. After a second fail you wait at least 24 hours."*
+- **Checked:** read in the FCA’s Handbook on 26 December 2026, except two points: the topics of COBS 10 Annex 4G, and that there is no pass mark. Hold this part at FLAG until you have opened both once.
 
 ### CATEGORY D — Offers and pressure (rules 13, 14)
 
 #### Rule 13 — No bonus for investing
 - **Binds:** Everybody who communicates or approves a cryptoasset promotion in the UK.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.7R · Read through: Gowling WLG, 3 October 2023; Addleshaw Goddard, 2023; Burges Salmon, 17 July 2023
-- **Severity:** FAIL (sign-up bonus, refer-a-friend, free coins, a gift that depends on a deposit or a trade); FLAG (fee discount for volume, VIP level, airdrop with tasks)
-- **Check:** A benefit in money or in kind that encourages a person to invest is banned, whoever pays it. The one exception in the rule (paragraphs 2 and 3) is for other investments, not for crypto. What belongs to the token itself, such as a vote in its project, would typically not count as an incentive (Addleshaw Goddard).
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.7R · The FCA’s examples: COBS 4.12A.8G; COBS 4.12A.9G · On what belongs to the token: Addleshaw Goddard, 2023
+- **Severity:** FAIL (sign-up bonus, refer-a-friend, free coins, cashback, a gift that depends on a deposit or a trade, a discount or rebate on fees that is linked to the volume of trades); FLAG (VIP level that does not say what earns it, airdrop with tasks, a reward for moving a holding from another platform)
+- **Check:** A benefit in money or in kind that encourages a person to invest is banned, whoever pays it. The FCA’s own list of incentives names a discount or rebate on fees that is linked to the volume of trades (COBS 4.12A.8G(4)). Lower fees that all retail clients get, whatever they trade, are not an incentive, nor are information and research tools (COBS 4.12A.9G). One exception can cover crypto, since 2 April 2024 (COBS 4.12A.7R(4)): a reward only for moving an existing holding from one platform to another, not built in a way that encourages further investment. The other exception, for the promoter’s own product or service, does not cover crypto (paragraph 3). What belongs to the token itself, such as a vote in its project, would typically not count as an incentive (Addleshaw Goddard).
 - **Rewrite pattern:** Take the bonus out for UK visitors, in the system and not only in the text. Lead with the product: *"Fees from [x] %. [n] coins. Support by phone."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026.
 
 #### Rule 14 — No false deadline, no false scarcity
 - **Binds:** Every trader who markets to UK consumers.
@@ -432,14 +432,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: FCA Financial Promotions Self-Audit Pro v2.0.0 · 25 rules · MIT · northpoint.fi/skills/fca?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: FCA Financial Promotions Self-Audit Pro v2.1.0 · 25 rules · MIT · northpoint.fi/skills/fca?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"FCA Financial Promotions Self-Audit Pro","version":"2.0.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/fca?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"FCA Financial Promotions Self-Audit Pro","version":"2.1.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/fca?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its

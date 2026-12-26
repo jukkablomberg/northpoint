@@ -12,8 +12,8 @@ authors:
   - family-names: Blomberg
     given-names: Jukka
 license: MIT
-version: "2026-12-25"
-date-released: "2026-12-25"
+version: "2026-12-27"
+date-released: "2026-12-27"
 url: "https://northpoint.fi/skills"
 repository-code: "https://github.com/jukkablomberg/northpoint"
 keywords:
