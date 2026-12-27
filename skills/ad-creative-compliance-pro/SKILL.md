@@ -5,10 +5,10 @@ license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.0.0
+  version: 2.1.0
   authored: 2026-05-21
   published: 2026-09-03
-  revised: 2026-12-25
+  revised: 2026-12-28
 ---
 
 # Ad Creative Compliance Pro — 32 Rules
@@ -58,14 +58,14 @@ When invoked, the model takes the role of a senior crypto-marketing operator who
 - **Specific over general.** Quote the exact text. If the asset has no instance of the trigger, the rule passes (note “rule does not apply”).
 - **Copy the Citation line as it stands.** It opens with the basis, so the buyer sees at once whether a point is law, a reading or our advice.
 - **Never cite a text that is not on the list** in `known-texts.csv` (in this folder). If a buyer asks “which guideline is that?”, the answer is in the Citation line, or it is “none: this is our advice”.
-- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we could not open it at the authority itself, and the finding says so.
+- **A rule marked “not checked” gives no finding.** Name it in the report as not checked. **A rule marked “hold” gives a FLAG at most** until you have opened the named text once: for this version we have not read it at the authority itself, and the finding says so. Where only a part of a rule is on hold, the rest is judged as its Severity line says.
 
 ---
 
 ## Which texts stand behind the rules
 
 - **EU**: MiCA Article 66; Directive 2005/29/EC with the changes of 2019; the reports of the Dutch and the Finnish authority of 2026. There are no ESMA guidelines on crypto marketing that we could find; version 1 named them seven times.
-- **UK**: the act of 2024 on consumers, the Financial Promotion Order, the FCA’s warning (through two other sources), the advertising code and two rulings of the ASA.
+- **UK**: the act of 2024 on consumers, the Financial Promotion Order, the FCA’s warning and its ban on incentives, both read in the FCA’s Handbook on 26 December 2026, the advertising code and two rulings of the ASA.
 - **US**: the FTC’s rule on reviews and its endorsement guides.
 - **Platforms**, each read on 24 or 25 December 2026: Google Ads, Meta, TikTok, YouTube, Apple, Google Play. **Not read: X, LinkedIn, Reddit** (rule 19).
 - **WCAG 2.2**: a web standard, used as a measure.
@@ -86,7 +86,7 @@ Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoi
 - **Severity:** FAIL (UK: the prescribed words are not in the ad. EU: a benefit is shown and no risk is named in the ad nor on the page it opens); FLAG (EU: “risk” without saying that money can be lost; the warning stands only behind the click, MiCA pack, rule 36)
 - **Check:** Which country? UK: rule 33. EU: no fixed words, but the loss must be named. Dubai and Singapore have own words: run those packs. Can the warning be read at the size at which the ad is shown?
 - **Rewrite pattern:** EU: *"Crypto can lose all its value. You can lose the money you put in."* In the frame, not in the caption.
-- **Checked:** read on 24 or 25 December 2026.
+- **Checked:** read on 24 or 25 December 2026; COBS 4.12A.11R(1)(d) read in the FCA’s Handbook on 26 December 2026.
 
 #### Rule 2 — Size and place of the warning
 - **Binds:** Licensed crypto firms in the EU; everybody who promotes crypto in the UK.
@@ -101,21 +101,21 @@ Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoi
 #### Rule 3 — Contrast
 - **Binds:** Everybody who makes the ad.
 - **Basis:** Good practice
-- **Citation:** Good practice, not a duty: WCAG 2.2, success criterion 1.4.3 · UK guidance, only our own read of 4 November 2026: COBS 4.12A.37G
+- **Citation:** Good practice, not a duty: WCAG 2.2, success criterion 1.4.3 · UK guidance: COBS 4.12A.37G
 - **Severity:** FLAG (below 4.5:1; below 3:1 for large letters)
 - **Check:** WCAG is a standard for web pages, not a law on banners. It is a good measure. On a photo, test the lightest and the darkest spot behind the words.
 - **Rewrite pattern:** White letters on a dark bar.
-- **Checked:** read on 24 or 25 December 2026, except the parts marked “only our own read of 4 November 2026”.
+- **Checked:** read on 24 or 25 December 2026; COBS 4.12A.37G read in the FCA’s Handbook on 26 December 2026.
 
 #### Rule 33 — UK: the prescribed words, none missing
 - **Binds:** Everybody who promotes crypto in the UK.
 - **Basis:** FCA rule
-- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Words confirmed by: Burges Salmon, 17 July 2023; CoinJar UK risk summary
-- **Exact words:** “Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.” (COBS 4.12A.11R(1)(d), as printed by Burges Salmon and by CoinJar UK)
-- **Severity:** FAIL (no warning, or other words); FLAG (a part left out: allowed only in the cases that the FCA’s rule names)
-- **Check:** Read letter by letter. A shorter form exists for places with a character limit; we have not opened it. “Capital at risk” is not it.
+- **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.11R(1)(d) · Short form and link: COBS 4.12A.11R(2) and (3)
+- **Exact words:** “Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.” (COBS 4.12A.11R(1)(d))
+- **Severity:** FAIL (no warning, or other words); FLAG (only the short form, and we cannot see that a character limit forced it)
+- **Check:** Read letter by letter. The short form is *Don’t invest unless you’re prepared to lose all the money you invest.* It is only for a place where the character limit of a third-party marketing provider is too small for the full warning. “Capital at risk” is not it.
 - **Rewrite pattern:** *"Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Checked:** read in the FCA’s Handbook on 26 December 2026, except the case of a medium that allows no link. Hold this part at FLAG until you have opened COBS 4.12A.11R(3) once.
 
 ### CATEGORY B — Paid content (rules 5, 6, 32)
 
@@ -175,9 +175,9 @@ Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoi
 - **Basis:** FCA rule
 - **Citation:** Basis: rule of the FCA · UK: COBS 4.12A.7R; Gowling WLG, 3 October 2023 · Apple: App Review Guidelines 3.1.5(v)
 - **Severity:** FAIL (UK: “get £20 in BTC”, “invite a friend”; app store: coins for downloads, invitations or posts); FLAG (elsewhere: the conditions are not in the ad)
-- **Check:** Is the UK in the ad’s settings? Then no bonus in the picture. Other countries: what must be done to get it?
+- **Check:** Is the UK in the ad’s settings? Then no bonus in the picture. The FCA’s own list of incentives, and the one exception that can cover crypto, are in the UK pack, rule 13. Other countries: what must be done to get it?
 - **Rewrite pattern:** UK version without the bonus. Elsewhere: *"€10 in BTC after a first purchase of €100. Until 31 March 2027. You can lose money."*
-- **Checked:** at the named firms, not in the FCA’s Handbook. Hold this rule at FLAG until you have opened the Handbook once.
+- **Checked:** COBS 4.12A.7R read in the FCA’s Handbook on 26 December 2026; Apple’s guideline on 24 or 25 December 2026.
 
 #### Rule 10 — Forms in the picture have empty boxes
 - **Binds:** Whoever shows a sign-up screen.
@@ -259,7 +259,7 @@ Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoi
 - **Severity:** FAIL (“guaranteed”, “risk-free”, a fixed yield as a sure thing; an EU firm shows a past return and no sentence beside it); FLAG (sentence only on the page behind; “up to 12 %”)
 - **Check:** Percent, balance before and after, “3x”. The Finnish authority writes that such adverts must also say that past returns do not allow reliable conclusions. We found the same words at no other authority.
 - **Rewrite pattern:** *"Past returns do not allow reliable conclusions about future returns."* In the frame. No promise of a rate.
-- **Checked:** read on 24 or 25 December 2026.
+- **Checked:** read on 24 or 25 December 2026, except COBS 4, which we know only through Addleshaw Goddard.
 
 #### Rule 35 — “Free” and “zero” are true
 - **Binds:** Every trader who markets to consumers.
@@ -373,11 +373,11 @@ Rules 1, 5, 8, 9, 13, 17, 20, 26, 29 and 33 are the public version (on `northpoi
 #### Rule 36 — The warning speaks the ad’s language
 - **Binds:** Firms that promote crypto in the UK; others as advice.
 - **Basis:** Our reading
-- **Citation:** Basis: a general rule, our own reading of it · UK guidance, only our own read of 4 November 2026: COBS 4.12A.41G · Nearest text in the EU: AFM report, April 2026, page 2
+- **Citation:** Basis: a general rule, our own reading of it · UK guidance: COBS 4.12A.41G · Nearest text in the EU: AFM report, April 2026, page 2
 - **Severity:** FLAG (Polish ad, English warning)
 - **Check:** Compare the language of the headline with that of the warning. In the UK the English words stay, and the other language is added.
 - **Rewrite pattern:** The same warning, same size, in the language of the headline.
-- **Checked:** read on 24 or 25 December 2026, except the parts marked “only our own read of 4 November 2026”.
+- **Checked:** read on 24 or 25 December 2026; COBS 4.12A.41G read in the FCA’s Handbook on 26 December 2026.
 
 ### CATEGORY I — Film and sound (rules 30, 38)
 
@@ -502,14 +502,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: Ad Creative Compliance Pro v2.0.0 · 32 rules · MIT · northpoint.fi/skills/ad-creative?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: Ad Creative Compliance Pro v2.1.0 · 32 rules · MIT · northpoint.fi/skills/ad-creative?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"Ad Creative Compliance Pro","version":"2.0.0","rules":32,"license":"MIT","url":"https://northpoint.fi/skills/ad-creative?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"Ad Creative Compliance Pro","version":"2.1.0","rules":32,"license":"MIT","url":"https://northpoint.fi/skills/ad-creative?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its

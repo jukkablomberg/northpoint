@@ -5,10 +5,10 @@ license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.0.0
+  version: 2.1.0
   authored: 2026-06-03
   published: 2026-09-03
-  revised: 2026-12-25
+  revised: 2026-12-28
   jurisdiction: Multi-jurisdiction (EU, UK, US, SG, UAE)
 ---
 
@@ -73,7 +73,7 @@ When invoked, the model takes the role of a senior crypto-marketing operator who
 ## Which texts stand behind the rules
 
 - **EU:** MiCA, Regulation (EU) 2023/1114, Articles 4 to 10, 12 to 14, 16, 29, 40, 48, 50, 53, 59, 61, 66, 86 to 88 and 91, read in the rulebook of the European Banking Authority (text of 9 January 2024). The Dutch report of April 2026 and the Finnish review of May 2026. Two fines of the Austrian authority. Directive 2005/29/EC on unfair practices. **There are no ESMA guidelines on crypto marketing that we could find;** version 1 named “ESMA marketing-comms guidance”.
-- **UK:** the act, the Financial Promotion Order, the consumer act of 2024. The FCA's Handbook was not open to us; what rests on it is marked “hold”.
+- **UK:** the act, the Financial Promotion Order, the consumer act of 2024. COBS 4.12A.7R, 11R(1)(d), 21R and 28R were read in the FCA’s Handbook on 26 December 2026. The other rules of the FCA named here were not; they are marked “hold”.
 - **US:** statutes, SEC and FTC rules and three Supreme Court cases, read at Cornell Law School. The interpretation of the SEC and the CFTC of 17 March 2026: through a law firm, marked “hold”.
 - **UAE:** VARA's Marketing Regulations 2024, its guidance and its Issuance Rulebook. **There are no “Marketing Regulations 2023” and no approval step for a campaign;** version 1 named both.
 - **Singapore:** guidelines PS-G02 and notice PSN08, read by us at MAS in August 2026. The measures of November 2023 and the draft on stablecoins: through law firms, marked “hold”.
@@ -164,12 +164,12 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Markets:** EU, UAE, US, UK, Singapore
 - **Binds:** Whoever gives tokens away or promises them.
 - **Basis:** Law
-- **Citation:** Basis: law, a binding rule in the first market named; the label before each text says what it is in its market · EU: MiCA Article 4(3); MiCA Article 4(4); MiCA Article 7(1) · UAE: VARA Marketing Regulations 2024, I.C.3.d; VARA Marketing Regulations 2024, I.A.2 · US, authority: SEC and CFTC interpretation, 17 March 2026 · US, read through: Paul, Weiss memo on the interpretation · UK: COBS 4.12A.7R · UK, read through: Gowling WLG, 3 October 2023 · Singapore, read through: MAS consumer measures, 23 November 2023 · Apple: App Review Guidelines 3.1.5(v)
+- **Citation:** Basis: law, a binding rule in the first market named; the label before each text says what it is in its market · EU: MiCA Article 4(3); MiCA Article 4(4); MiCA Article 7(1) · UAE: VARA Marketing Regulations 2024, I.C.3.d; VARA Marketing Regulations 2024, I.A.2 · US, authority: SEC and CFTC interpretation, 17 March 2026 · US, read through: Paul, Weiss memo on the interpretation · UK: COBS 4.12A.7R · UK, confirmed by: Gowling WLG, 3 October 2023 · Singapore, read through: MAS consumer measures, 23 November 2023 · Apple: App Review Guidelines 3.1.5(v)
 - **Exact words:** “shall not be considered to be offered for free where purchasers are required to provide, or to undertake to provide, personal data to the offeror” (MiCA Article 4(3))
-- **Severity:** FAIL (EU: “free” or “no white paper needed”, and people must give a name, an email or a fee; UAE: tokens go to wallets that did not ask); FLAG (EU: tasks such as posts, referrals or deposits are the price, our reading; points that “turn into” a token with no paper; UK and Singapore: a reward for a deposit, a trade or a sign-up)
+- **Severity:** FAIL (EU: “free” or “no white paper needed”, and people must give a name, an email or a fee; UAE: tokens go to wallets that did not ask; UK: a reward for a deposit or a trade, rule 3); FLAG (EU: tasks such as posts, referrals or deposits are the price, our reading; points that “turn into” a token with no paper; UK: a reward for other tasks; Singapore: a reward for a deposit, a trade or a sign-up)
 - **Check:** Ask what people give for the token. In the EU a gift is no gift when personal data, a fee or another benefit goes back to the giver, and never when a listing is announced: then rules 1, 29 and 30 apply. Whether a wallet address is personal data depends on the case. In the UAE an airdrop is marketing and needs a yes first; the warning (rule 4) belongs on the page. In the US the SEC sees no investment of money in an airdrop for no or nominal payment; one that asks for money is another matter. App stores do not allow coins for downloads, posts or invitations.
 - **Rewrite pattern:** *"Claim [token] here if you want it. You give us nothing for it: no name, no email, no task. It may be worth nothing."* If you ask for more, treat it as an offer.
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL); US (the interpretation of 17 March 2026 was read through a law firm: open it once before you write FAIL); Singapore (the MAS text was read through others: open it once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
+- **Checked:** UK, COBS 4.12A.7R: read in the FCA’s Handbook on 26 December 2026. Hold this part at FLAG: US (the interpretation of 17 March 2026 was read through a law firm: open it once before you write FAIL); Singapore (the MAS text was read through others: open it once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
 
 #### Rule 8 — Tokens with a stable value, and coins that hide their trail
 - **Markets:** EU, UAE, US, Singapore
@@ -215,7 +215,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Severity:** FAIL (“guaranteed”, “risk-free”, “you cannot lose”, “principal protected”, a fixed yield as a sure thing); FLAG (“safe”, “steady”, “passive income” with no word on risk)
 - **Check:** Read what the word is about. “Guaranteed allocation” is no promise of a return: it is a place in the sale. Flag it only if it is not true for everybody who meets the condition. “Audited code” is a fact about code, not about money.
 - **Rewrite pattern:** *"Rewards change and can stop. No return is guaranteed. You can lose everything you pay."*
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
+- **Checked:** Hold this part at FLAG: UK (we have not read COBS 4, the general duty, in the FCA’s Handbook: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
 
 #### Rule 9 — No price goal, no forecast of value
 - **Markets:** EU, UAE, US, UK
@@ -226,7 +226,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Severity:** FAIL (stated as certain: “will reach $1”, “10x after listing”, “will moon”); FLAG (“target”, “potential”, “expected listing at”, a comparison with the value of a known coin)
 - **Check:** In the EU the white paper itself may say nothing about the future value, except that it may be lost in part or in full. So an advert with a price goal cannot be in line with it (our reading). A text called “forward-looking statements” protects no token project in the US: that shield is for companies that already report to the SEC.
 - **Rewrite pattern:** Take it out. Say what will be built and what could stop it: *"We plan to open the network in June 2027. It may come later or not at all."*
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
+- **Checked:** Hold this part at FLAG: UK (we have not read COBS 4, the general duty, in the FCA’s Handbook: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
 
 #### Rule 10 — Staking and yield: where it comes from and what can go wrong
 - **Markets:** EU, UAE, US, Singapore
@@ -310,12 +310,12 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Markets:** UK, UAE, EU, Singapore, US
 - **Binds:** Whoever pays the reward, and whoever advertises it.
 - **Basis:** Law
-- **Citation:** Basis: law, a binding rule in the first market named; the label before each text says what it is in its market · UAE: VARA Marketing Regulations 2024, I.C.2.l · UK: COBS 4.12A.7R · UK, read through: Gowling WLG, 3 October 2023; Burges Salmon, 17 July 2023 · EU: MiCA Article 7(1)(b); Directive 2005/29/EC, Annex I, points 7 and 20 · EU, authority: AFM report, April 2026, page 7 · Singapore, read through: MAS consumer measures, 23 November 2023 · US: 16 CFR 255.5(a) · Apple: App Review Guidelines 3.1.5(v)
+- **Citation:** Basis: law, a binding rule in the first market named; the label before each text says what it is in its market · UAE: VARA Marketing Regulations 2024, I.C.2.l · UK: COBS 4.12A.7R · UK, confirmed by: Gowling WLG, 3 October 2023; Burges Salmon, 17 July 2023 · EU: MiCA Article 7(1)(b); Directive 2005/29/EC, Annex I, points 7 and 20 · EU, authority: AFM report, April 2026, page 7 · Singapore, read through: MAS consumer measures, 23 November 2023 · US: 16 CFR 255.5(a) · Apple: App Review Guidelines 3.1.5(v)
 - **Exact words:** “must receive a compliance confirmation from VARA, and comply with all conditions or restrictions notified by VARA” (VARA Marketing Regulations 2024, I.C.2.l)
 - **Severity:** FAIL (UK: a bonus, a referral reward or a gift for investing; UAE: the bonus is louder than the warning or open for a very short time; EU: “free” although people must pay, or a deadline that is not real); FLAG (UAE: any reward, ask for VARA’s confirmation; EU: the conditions do not stand beside the offer; Singapore: a reward for private clients; US: a referral link that does not say that the poster earns)
-- **Check:** Early-bird price, bonus tokens, “refer to earn”, points for deposits, prizes for trading. This is a rule on rewards; pressure of time is rule 13. A lower price in an earlier round is also special treatment that must be shown (rule 32).
+- **Check:** Early-bird price, bonus tokens, “refer to earn”, points for deposits, prizes for trading. This is a rule on rewards; pressure of time is rule 13. A lower price in an earlier round is also special treatment that must be shown (rule 32). The FCA’s own list of incentives, and the one exception that can cover crypto, are in the UK pack, rule 13.
 - **Rewrite pattern:** UK and Singapore: take the reward out, in the system that pays it and not only in the text. EU: *"10 % more tokens for purchases until 31 March 2027, 17:00 UTC. Price without bonus: EUR 0.05."*
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL); Singapore (the MAS text was read through others: open it once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
+- **Checked:** UK, COBS 4.12A.7R: read in the FCA’s Handbook on 26 December 2026. Hold this part at FLAG: Singapore (the MAS text was read through others: open it once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
 
 #### Rule 13 — No haste, no false scarcity
 - **Markets:** UAE, EU, UK, US
@@ -339,18 +339,18 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Severity:** FAIL (UAE: one of the two messages is missing; UK: other words than the prescribed ones; EU: a licensed firm names a benefit and no loss; Singapore: a licensed firm without the text of the notice); FLAG (EU: the project itself gives no warning, our reading of “not misleading”; US: a serious risk is known and not told)
 - **Check:** There is no warning that fits all. **UAE:** may lose its value in full or in part, extremely volatile, you can lose all, no financial protection. **UK:** the prescribed text, letter by letter. **EU:** no fixed words for the risk; it must say that money can be lost. The sentence of rule 29 is not a risk warning. **Singapore:** annex A1 of the notice. **US:** no fixed words. “Not financial advice”, “DYOR” and “capital at risk” do for none of them.
 - **Rewrite pattern:** UK: *"Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more."* UAE: *"Virtual assets may lose their value in full or in part and are extremely volatile. You can lose all the money you invest, and no financial protection covers you."* EU: *"[Token] can lose all its value. You can lose all the money you pay."*
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
+- **Checked:** UK, COBS 4.12A.11R(1)(d): read in the FCA’s Handbook on 26 December 2026, except the case of a medium that allows no link. Hold this part at FLAG until you have opened COBS 4.12A.11R(3) once. Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
 
 #### Rule 14 — The warning stands in the post itself, beside the claim
 - **Markets:** EU, UAE, UK, Singapore
 - **Binds:** Everybody who posts for the launch.
 - **Basis:** Authority
-- **Citation:** Basis: a general rule, as named authorities or courts read it · EU: MiCA Article 66(2); MiCA Article 7(1)(b) · EU, authorities: AFM report, April 2026, pages 8–9; FIN-FSA review, May 2026, pages 8 and 17 · UAE: VARA Marketing Regulations 2024, I.C.3.b; VARA Marketing Regulations 2024, I.C.2.c · UAE, VARA explains: VARA guidance on the Marketing Regulations, item 7 · UK: COBS 4.12A.11R(1)(d) · UK, read through: Gowling WLG, 3 October 2023 · Singapore: MAS Notice PSN08, conditions for the statement
+- **Citation:** Basis: a general rule, as named authorities or courts read it · EU: MiCA Article 66(2); MiCA Article 7(1)(b) · EU, authorities: AFM report, April 2026, pages 8–9; FIN-FSA review, May 2026, pages 8 and 17 · UAE: VARA Marketing Regulations 2024, I.C.3.b; VARA Marketing Regulations 2024, I.C.2.c · UAE, VARA explains: VARA guidance on the Marketing Regulations, item 7 · UK: COBS 4.12A.11R(1)(d) · UK, confirmed by: Gowling WLG, 3 October 2023 · Singapore: MAS Notice PSN08, conditions for the statement
 - **Exact words:** “include a prominent disclaimer that Virtual Assets may lose their value in full or in part, and are subject to extreme volatility” (VARA Marketing Regulations 2024, I.C.3.b)
 - **Severity:** FAIL (UAE: small print says the opposite of the headline, or the warning cannot be read); FLAG (the landing page warns, but the thread, the pinned message, the video or the deck does not; only in the footer; small or pale)
 - **Check:** Go through every place where the claim stands: website, X thread, Telegram and Discord pin, video, deck, influencer posts, app store. The Dutch and the Finnish authority want the risk with every benefit, in every channel. No market sets a size in points or pixels.
 - **Rewrite pattern:** One line for posts: *"Risk: you can lose all your money. White paper: [link]."* For the EU with the sentence of rule 29, for the UK with the prescribed text.
-- **Checked:** Hold this part at FLAG: UK (the FCA’s Handbook was not open to us: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
+- **Checked:** UK, COBS 4.12A.11R(1)(d): read in the FCA’s Handbook on 26 December 2026, except the case of a medium that allows no link. Hold this part at FLAG until you have opened COBS 4.12A.11R(3) once. Everything else named here was read between 24 and 25 December 2026. The MAS guidelines and the notice: read by us at MAS on 14 August 2026, not opened again.
 
 #### Rule 15 — UK: the way to the first purchase
 - **Markets:** UK
@@ -361,7 +361,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Severity:** FAIL (somebody from the UK can buy at the first visit); FLAG (a wait, but no personal warning, no question on the kind of investor or no test)
 - **Check:** Order: the client asks, the personal warning comes with the name, then the kind of investor, then a test that can be failed, and 24 hours between the request and the offer. A sale that is open for one day does not fit into that.
 - **Rewrite pattern:** Build the path, or leave the UK out for real (rule 26). The UK pack has each step (rules 7, 8, 10, 11, 27).
-- **Checked:** Hold this part at FLAG: all of it (the FCA’s Handbook was not open to us: open the rule once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
+- **Checked:** COBS 4.12A.21R and COBS 4.12A.28R: read in the FCA’s Handbook on 26 December 2026. Hold this part at FLAG: the personal warning (COBS 4.12A.20R) and the 24 hours between the request and the offer. We have not read these two there: open the rule once before you write FAIL. Everything else named here was read between 24 and 25 December 2026.
 
 ### CATEGORY F — Who speaks for the launch (rules 17, 19, 34)
 
@@ -508,14 +508,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: TGE Launch Readiness Audit Pro v2.0.0 · 28 rules · MIT · northpoint.fi/skills/tge?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: TGE Launch Readiness Audit Pro v2.1.0 · 28 rules · MIT · northpoint.fi/skills/tge?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"TGE Launch Readiness Audit Pro","version":"2.0.0","rules":28,"license":"MIT","url":"https://northpoint.fi/skills/tge?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"TGE Launch Readiness Audit Pro","version":"2.1.0","rules":28,"license":"MIT","url":"https://northpoint.fi/skills/tge?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its

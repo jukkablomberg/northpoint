@@ -5,10 +5,10 @@ license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.1.0
+  version: 2.2.0
   authored: 2026-05-06
   published: 2026-09-03
-  revised: 2026-12-27
+  revised: 2026-12-28
   jurisdiction: United Kingdom
 ---
 
@@ -204,8 +204,8 @@ Rules 5, 13, 14, 17 and 25 are the public version (on `northpoint.fi/check/fca`)
 - **Binds:** Everybody who communicates or approves a cryptoasset promotion in the UK.
 - **Basis:** FCA rule
 - **Citation:** Basis: rule of the FCA · FCA rule: COBS 4.12A.7R · The FCA’s examples: COBS 4.12A.8G; COBS 4.12A.9G · On what belongs to the token: Addleshaw Goddard, 2023
-- **Severity:** FAIL (sign-up bonus, refer-a-friend, free coins, cashback, a gift that depends on a deposit or a trade, a discount or rebate on fees that is linked to the volume of trades); FLAG (VIP level that does not say what earns it, airdrop with tasks, a reward for moving a holding from another platform)
-- **Check:** A benefit in money or in kind that encourages a person to invest is banned, whoever pays it. The FCA’s own list of incentives names a discount or rebate on fees that is linked to the volume of trades (COBS 4.12A.8G(4)). Lower fees that all retail clients get, whatever they trade, are not an incentive, nor are information and research tools (COBS 4.12A.9G). One exception can cover crypto, since 2 April 2024 (COBS 4.12A.7R(4)): a reward only for moving an existing holding from one platform to another, not built in a way that encourages further investment. The other exception, for the promoter’s own product or service, does not cover crypto (paragraph 3). What belongs to the token itself, such as a vote in its project, would typically not count as an incentive (Addleshaw Goddard).
+- **Severity:** FAIL (sign-up bonus, refer-a-friend, free coins, cashback, a gift that depends on a deposit or a trade, an extra free investment or a discount on one, a discount or rebate on fees that is linked to the volume of trades, in money or in number); FLAG (VIP level that does not say what earns it, airdrop with tasks, a reward for moving a holding from another platform)
+- **Check:** A benefit in money or in kind that encourages a person to invest is banned, whoever pays it. The FCA’s own list of incentives names a discount or rebate on fees that is linked to the volume of trades (COBS 4.12A.8G(4)). It also names a bonus for investing or for bringing somebody, cashback, a free gift after an investment, and an additional free investment or a discount on one. That a number of trades counts as volume is our reading. Lower fees that all retail clients get, whatever they trade, are not an incentive, nor are information and research tools (COBS 4.12A.9G). One exception can cover crypto, since 2 April 2024 (COBS 4.12A.7R(4)): a reward only for moving an existing holding from one platform to another, not built in a way that encourages further investment. The other exception, for the promoter’s own product or service, does not cover crypto (paragraph 3). What belongs to the token itself, such as a vote in its project, would typically not count as an incentive (Addleshaw Goddard).
 - **Rewrite pattern:** Take the bonus out for UK visitors, in the system and not only in the text. Lead with the product: *"Fees from [x] %. [n] coins. Support by phone."*
 - **Checked:** read in the FCA’s Handbook on 26 December 2026.
 
@@ -432,14 +432,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: FCA Financial Promotions Self-Audit Pro v2.1.0 · 25 rules · MIT · northpoint.fi/skills/fca?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: FCA Financial Promotions Self-Audit Pro v2.2.0 · 25 rules · MIT · northpoint.fi/skills/fca?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"FCA Financial Promotions Self-Audit Pro","version":"2.1.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/fca?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"FCA Financial Promotions Self-Audit Pro","version":"2.2.0","rules":25,"license":"MIT","url":"https://northpoint.fi/skills/fca?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
