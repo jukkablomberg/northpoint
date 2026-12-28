@@ -5,10 +5,10 @@ license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.1.0
+  version: 2.2.0
   authored: 2026-06-03
   published: 2026-09-03
-  revised: 2026-12-28
+  revised: 2026-12-29
   jurisdiction: Multi-jurisdiction (EU, UK, US, SG, UAE)
 ---
 
@@ -312,7 +312,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/tge`). The numbers 7
 - **Basis:** Law
 - **Citation:** Basis: law, a binding rule in the first market named; the label before each text says what it is in its market · UAE: VARA Marketing Regulations 2024, I.C.2.l · UK: COBS 4.12A.7R · UK, confirmed by: Gowling WLG, 3 October 2023; Burges Salmon, 17 July 2023 · EU: MiCA Article 7(1)(b); Directive 2005/29/EC, Annex I, points 7 and 20 · EU, authority: AFM report, April 2026, page 7 · Singapore, read through: MAS consumer measures, 23 November 2023 · US: 16 CFR 255.5(a) · Apple: App Review Guidelines 3.1.5(v)
 - **Exact words:** “must receive a compliance confirmation from VARA, and comply with all conditions or restrictions notified by VARA” (VARA Marketing Regulations 2024, I.C.2.l)
-- **Severity:** FAIL (UK: a bonus, a referral reward or a gift for investing; UAE: the bonus is louder than the warning or open for a very short time; EU: “free” although people must pay, or a deadline that is not real); FLAG (UAE: any reward, ask for VARA’s confirmation; EU: the conditions do not stand beside the offer; Singapore: a reward for private clients; US: a referral link that does not say that the poster earns)
+- **Severity:** FAIL (UK: a bonus, a referral reward, cashback, a gift for investing, an extra free investment or a discount on one, a discount or rebate on fees that is linked to the volume of trades; UAE: the bonus is louder than the warning or open for a very short time; EU: “free” although people must pay, or a deadline that is not real); FLAG (UAE: any reward, ask for VARA’s confirmation; EU: the conditions do not stand beside the offer; Singapore: a reward for private clients; US: a referral link that does not say that the poster earns)
 - **Check:** Early-bird price, bonus tokens, “refer to earn”, points for deposits, prizes for trading. This is a rule on rewards; pressure of time is rule 13. A lower price in an earlier round is also special treatment that must be shown (rule 32). The FCA’s own list of incentives, and the one exception that can cover crypto, are in the UK pack, rule 13.
 - **Rewrite pattern:** UK and Singapore: take the reward out, in the system that pays it and not only in the text. EU: *"10 % more tokens for purchases until 31 March 2027, 17:00 UTC. Price without bonus: EUR 0.05."*
 - **Checked:** UK, COBS 4.12A.7R: read in the FCA’s Handbook on 26 December 2026. Hold this part at FLAG: Singapore (the MAS text was read through others: open it once before you write FAIL). Everything else named here was read between 24 and 25 December 2026.
@@ -508,14 +508,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: TGE Launch Readiness Audit Pro v2.1.0 · 28 rules · MIT · northpoint.fi/skills/tge?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: TGE Launch Readiness Audit Pro v2.2.0 · 28 rules · MIT · northpoint.fi/skills/tge?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"TGE Launch Readiness Audit Pro","version":"2.1.0","rules":28,"license":"MIT","url":"https://northpoint.fi/skills/tge?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"TGE Launch Readiness Audit Pro","version":"2.2.0","rules":28,"license":"MIT","url":"https://northpoint.fi/skills/tge?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
