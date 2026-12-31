@@ -1,20 +1,20 @@
 ---
 name: mica-marketing-self-audit-pro
-description: Full MiCA marketing self-audit. Invoke when you submit a marketing asset (banner, ad, landing page, email, X post, video script, whitepaper excerpt, KOL contract, press release) for the full 40-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; every rule names the article of MiCA it rests on, or the supervisor who wrote it, or says that it is our own advice.
+description: Full MiCA marketing self-audit. Invoke when you submit a marketing asset (banner, ad, landing page, email, X post, video script, whitepaper excerpt, KOL contract, press release) for the full 48-rule audit. Returns verdict + per-rule analysis + rewrite suggestions. Authored by an ex-CMO of two international crypto exchanges; every rule names the article of the law it rests on, or the supervisor who wrote it, or says that it is our own advice.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
-  version: 2.0.0
+  version: 2.1.0
   authored: 2026-05-05
   published: 2026-09-03
-  revised: 2026-12-25
+  revised: 2027-01-01
   jurisdiction: EU (MiCA, Regulation 2023/1114)
 ---
 
-# MiCA Marketing Self-Audit Pro — 40 Rules
+# MiCA Marketing Self-Audit Pro — 48 Rules
 
-This is the engine that powers the full audit behind `northpoint.fi/check/mica`. The public version checks 5 rules. This skill checks all 40.
+This is the engine that powers the full audit behind `northpoint.fi/check/mica`. The public version checks 5 rules. This skill checks all 48.
 
 **Before you start:** if `.agents/crypto-company.md` exists, read it first and take jurisdictions, licences and token status from it — do not re-ask what it answers. If it is absent, suggest running `crypto-company-context` once, then continue.
 
@@ -24,7 +24,7 @@ This is the engine that powers the full audit behind `northpoint.fi/check/mica`.
 
 You submit a marketing asset (text, URL, or PDF excerpt) plus optional metadata: asset type, intended jurisdiction(s), launch date, who speaks (a licensed provider, somebody who offers a token, a stablecoin issuer, an influencer), and the kind of token (e-money token, asset-referenced token, other).
 
-The model applies all 40 rules in order, classifies each as PASS / FLAG / FAIL, summarises the per-rule findings, and produces:
+The model applies all 48 rules in order, classifies each as PASS / FLAG / FAIL, summarises the per-rule findings, and produces:
 
 1. **Verdict line** — `X FAIL · Y FLAG · Z PASS · {ALL CLEAR | ATTENTION | DO NOT SHIP}`
 2. **Per-rule analysis** — for each FAIL/FLAG: the specific text matched, the rule citation, the suggested rewrite
@@ -43,20 +43,22 @@ When invoked, the model takes the role of a senior crypto-marketing operator wit
 
 | The asset markets … | Who is bound | Articles | Rules of this pack |
 |---|---|---|---|
-| a service: account, app, exchange, custody, staking | the licensed crypto-asset service provider | 66 and 72 | categories A to D, G and H |
-| a token that is not a stablecoin: its offer to the public or its listing | the offeror, the person seeking admission to trading, the platform operator | 7 and 9 | category E (41 to 44, 23), plus 2, 4, 14, 16 |
+| a service: account, app, exchange, custody, staking | the licensed crypto-asset service provider | 66, 72 and 81 | categories A to D, G and H |
+| a token that is not a stablecoin: its offer to the public or its listing | the offeror, the person seeking admission to trading, the platform operator | 7, 9 and 13 | category E (41 to 44, 23, 56), plus 2, 4, 14, 16 |
 | an e-money token (a stablecoin on one currency) | its issuer, and others who offer it with the issuer's consent | 48 to 50, 53, 54 | 29, 23, 42 to 44 and category F |
 | an asset-referenced token (a stablecoin on something else) | its issuer, and others who offer it with the issuer's consent | 16, 29, 36, 39, 40 | 29, 23, 42 to 44 and category F |
+| news that moves a price, a call to trade together, praise of a coin one holds | everyone, once the token is traded or a listing has been asked for | 86 to 91 | category I and 22 |
+| rights, duties or the climate, told to a consumer | everyone who sells to consumers | consumer law, not MiCA | 55, 58, 59 |
 
 A provider that praises one token can fall into two rows (rule 53). If the asset does not say who speaks, say so and judge it as a provider's advert.
 
 **The four kinds of basis.** Each rule carries one, and the finding must say it.
-- **Law** — the article says it (21 rules).
+- **Law** — the article says it (30 rules).
 - **Supervisor** — the article is general, and a named authority has written that it reads it this way (13 rules). That authority will judge by it in its own country; elsewhere it is a strong hint.
-- **Our reading** — the article is general and we found no authority that has written it for this case (4 rules).
+- **Our reading** — the article is general and we found no authority that has written it for this case (3 rules).
 - **Good practice** — no article asks for it (2 rules).
 
-**Severity.** FAIL only for Law and Supervisor rules: words the law asks for are missing or contradicted, or a supervisor has written that this must or must not be there. “Our reading” and “Good practice” are FLAG at most, with one exception that the rule itself names (false numbers and invented reviews, rule 10). PASS includes “rule does not apply”.
+**Severity.** FAIL only for Law and Supervisor rules: words the law asks for are missing or contradicted, the text does what the law forbids, or a supervisor has written that this must or must not be there. “Our reading” and “Good practice” are FLAG at most, with one exception that the rule itself names (false numbers and invented reviews, rule 10). PASS includes “rule does not apply”.
 
 - **Never say “breach” or “illegal”.** The audit reads a page from outside on one day. Write “the page does not show …”.
 - **Specific over general.** Quote the exact text from the asset. If the asset has no instance of the trigger, the rule passes (note "rule does not apply").
@@ -71,13 +73,13 @@ A provider that praises one token can fall into two rows (rule 53). If the asset
 
 **There are no ESMA guidelines on crypto marketing that we could find.** The Finnish supervisor's list of EBA and ESMA guidelines for crypto firms and the German supervisor's list of guidelines under MiCA have none (both read on 24 December 2026). Versions of this pack before 2.0.0 named “ESMA guidance” in 22 rules; we can find only one of those texts. This version corrects that.
 
-- **MiCA itself**, Regulation (EU) 2023/1114, read article by article in the rulebooks that ESMA and the EBA publish (consolidated text of 9 January 2024). Fifteen articles were compared word for word in both; they are the same.
+- **MiCA itself**, Regulation (EU) 2023/1114, read article by article in the rulebooks that ESMA and the EBA publish (consolidated text of 9 January 2024). Fifteen articles were compared word for word in both; they are the same. The articles behind rules 54 to 61 were read at the EBA only, on 31 December 2026.
 - **AFM** (Netherlands): report on 33 licensed firms, April 2026, and study, January 2025. The Slovak central bank tells its firms to use the 2026 report too.
 - **FIN-FSA** (Finland): review of the marketing of all firms licensed by September 2025, dated 29 May 2026.
 - **ESMA**: statement of 11 July 2025 on services outside MiCA; questions and answers 2404, 2552, 2607, 2654, 2883; guidelines ESMA35-1872330276-2030 on firms from outside the EU.
 - **FMA** (Austria): page on unintentional offers; two fines under Article 7 (August and November 2026).
 - **NBS** (Slovakia), **MNB** (Hungary), **CSSF** (Luxembourg), **CBI** (Ireland): notes named in the rules. **MFSA** (Malta): read through BDO Malta only.
-- **Consumer and email law**: Directives 2005/29/EC, 2002/58/EC and 2000/31/EC (through the Irish law that carries it out), and the GDPR. Directives work through the law of each country; the details differ.
+- **Consumer and email law**: Directives 2005/29/EC, 2002/58/EC and 2000/31/EC (through the Irish law that carries it out), and the GDPR. Points 4a, 4c and 10a of Annex I to Directive 2005/29/EC came with Directive (EU) 2024/825 and apply since 27 September 2026; we read them in the Council’s text of 28 February 2024 and in the laws of Ireland, Germany and Finland. Directives work through the law of each country; the details differ.
 
 The full list with links and read dates is in `known-texts.csv` in this folder.
 
@@ -85,9 +87,9 @@ The full list with links and read dates is in `known-texts.csv` in this folder.
 
 ---
 
-## The 40 rules
+## The 48 rules
 
-Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 7, 8, 17, 19, 24, 25, 26, 30, 31, 34, 35, 37 and 40 belonged to rules of version 1; they are retired and are not used again. Rules 41–53 are new in version 2.
+Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 7, 8, 17, 19, 24, 25, 26, 30, 31, 34, 35, 37 and 40 belonged to rules of version 1; they are retired and are not used again. Rules 41–53 are new in version 2, rules 54–61 in version 2.1.
 
 ### CATEGORY A — Risk warnings (rules 1, 6, 9, 36)
 
@@ -126,7 +128,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Check:** Banner, search ad, push message, in-app note, email, story, video, poster with a QR code. If it names a benefit, the risk stands in the same ad, not only behind the click, the code or the caption. In a video the warning is spoken or stays on screen long enough to be read. How many seconds is our advice; we know no text that sets a number.
 - **Rewrite pattern:** Short form for small spaces: *"Risk: you can lose all your money."* Link the long form.
 
-### CATEGORY B — Claims (rules 2, 3, 10, 11, 12, 13, 14, 53)
+### CATEGORY B — Claims (rules 2, 3, 10, 11, 12, 13, 14, 53, 55, 58, 59)
 
 #### Rule 2 — No promise of a return or of safety
 - **Binds:** Providers, and everyone who markets a token.
@@ -134,9 +136,9 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Citation:** Basis: a general article, as named supervisors read it · Providers: MiCA Article 66(2) · Token offers: MiCA Article 7(1)(b) · Stablecoins: MiCA Article 29(1)(b); MiCA Article 53(1)(b) · Supervisors: AFM report, April 2026, page 7; FIN-FSA review, May 2026, pages 12–15
 - **Words of the law:** “shall not, deliberately or negligently, mislead a client in relation to the real or perceived advantages of any crypto-assets” (MiCA Article 66)
 - **Case:** Italy, 28 May 2025: an influencer was fined EUR 5,000 under consumer law, among other points for promising easy and safe income (AGCM case PS12818).
-- **Severity:** FAIL (“guaranteed”, “risk-free”, “you cannot lose”, “certain” about a return or the money put in); FLAG (“safe”, “secure”, “savings”, “passive income”, “with confidence” about buying or investing, with no word on what is meant)
-- **Check:** Read what the word is about. “Assets are held in cold storage” is about custody and passes. “Buy crypto safely” is about buying and flags. The word “safe” is not banned; the supervisors ask for the explanation beside it.
-- **Rewrite pattern:** Say what is safe and what is not: *"Your coins are held apart from our own assets. Their price can still fall to zero."* Use “may earn”, never “earn” with a fixed figure.
+- **Severity:** FAIL (“guaranteed”, “risk-free”, “you cannot lose”, “certain” about a return or the money put in; “insured” or “covered” about more than the policy pays for); FLAG (“safe”, “secure”, “savings”, “passive income”, “with confidence” about buying or investing, with no word on what is meant; “insured” with no word on what for and up to which sum)
+- **Check:** Read what the word is about. “Assets are held in cold storage” is about custody and passes. “Buy crypto safely” is about buying and flags. A word about custody passes only as far as it is true: “your coins are insured” fails if the policy pays after one kind of theft only, or for a small part of the coins. Cover by a deposit guarantee is rule 13. The word “safe” is not banned; the supervisors ask for the explanation beside it.
+- **Rewrite pattern:** Say what is safe and what is not: *"Your coins are held apart from our own assets. Their price can still fall to zero."* Insurance: *"Coins in cold storage are insured against theft, up to [sum] for all clients together."* Use “may earn”, never “earn” with a fixed figure.
 
 #### Rule 3 — “Best”, “first”, “cheapest”: a basis and a date
 - **Binds:** Providers, and everyone who markets a token.
@@ -189,7 +191,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Citation:** Basis: law · Providers: MiCA Article 66(2) · Token offers: MiCA Article 7(1)(e); MiCA Article 8(3) · Everyone: MiCA Article 59(5) · Supervisors: FIN-FSA review, May 2026, page 13; ESMA statement, 11 July 2025, page 2 · Consumer law: Directive 2005/29/EC, Annex I, point 4
 - **Words of the law:** “has been approved, endorsed or authorised by a public or private body when he/it has not” (Directive 2005/29/EC, Annex I)
 - **Severity:** FAIL (says or hints that an authority approved the product, the token or the advert; claims a licence the firm does not hold); FLAG (the licence is the sales argument; “regulated” with no company and no authority named; “regulated in 12 countries” with no list)
-- **Check:** Authorities do not approve crypto adverts. A licence is for the firm, not for the coin. Naming the authority is allowed; the Finnish supervisor says so, and adds that stressing it may mislead. A “MiCA-approved” badge fails.
+- **Check:** Authorities do not approve crypto adverts. A licence is for the firm, not for the coin. Naming the authority is allowed; the Finnish supervisor says so, and adds that stressing it may mislead. A “MiCA-approved” badge fails. Naming the register in which the licence or the white paper stands is a fact and passes, “ESMA’s official register” included. It fails when the words add that an authority checked or approved the white paper, or that it trusts or recommends the firm or the coin. That the firm was authorised by its authority is true and passes.
 - **Rewrite pattern:** *"[Company] is authorised by [authority] as a crypto-asset service provider under MiCA."* One line, in the footer or the “about” block, not in the headline.
 
 #### Rule 53 — One token described: facts apart from opinion
@@ -200,6 +202,33 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Severity:** FLAG
 - **Check:** Praise for a single coin can turn a product page into a public offer, and then a white paper and rules 41 to 44 come into play (Austrian supervisor). Flag comparisons and superlatives about a coin (“faster than Bitcoin” is the authority’s own bad example), promises of the project repeated as facts, and views that are not marked as views. A price alone is not an offer.
 - **Rewrite pattern:** *"[Project] says that it is building …"* instead of *"[Project] is …"*. Beside the text: what you checked before listing, that you do not endorse the project, and that no white paper exists if that is so.
+
+#### Rule 55 — A right from the law is not the firm’s gift
+- **Binds:** Everyone who sells to consumers. This is consumer law, not MiCA.
+- **Basis:** Law
+- **Citation:** Basis: law · Consumer law: Directive 2005/29/EC, Annex I, point 10 · The rights: MiCA Article 13(1); MiCA Article 49(4); MiCA Article 49(6); MiCA Article 71(2)
+- **Words of the law:** “Presenting rights given to consumers in law as a distinctive feature” (Directive 2005/29/EC, Annex I)
+- **Severity:** FAIL (a right that the law gives every buyer is told as something that only this firm gives, or as its gift); FLAG (it is sold as “our promise” or “our guarantee”, with no word on the law)
+- **Check:** Look for the 14 days to withdraw from a token sale (rule 56), the e-money token paid back at par at any time and without a fee, and complaints free of charge. “Exclusive to us: change your mind within 14 days” fails. “By law you can change your mind within 14 days” passes, and so does the bare fact. More than the law gives may be praised: “30 days, where the law gives 14”. “Only we” beside such a right is this rule, not rule 3. What a firm has to do unasked is rule 59.
+- **Rewrite pattern:** *"The law gives you 14 days to withdraw. You do not have to give a reason."*
+
+#### Rule 58 — No “climate neutral” through planted trees
+- **Binds:** Everyone who sells to consumers. This is consumer law, not MiCA; it applies since 27 September 2026.
+- **Basis:** Law
+- **Citation:** Basis: law · Consumer law: Directive 2005/29/EC, Annex I, points 4a and 4c; Directive (EU) 2024/825, recital 12 · Ireland: Irish S.I. No. 124/2026, regulation 8 · Commission: European Commission answers on Directive (EU) 2024/825, September 2026, question 10
+- **Words of the law:** “based on the offsetting of greenhouse gas emissions … a neutral, reduced or positive impact” (Directive 2005/29/EC, Annex I, point 4c)
+- **Severity:** FAIL (a token, a payment, a card, an account or another product is said to harm the climate less or not at all, because trees, CO2 credits or CO2 certificates make up for it); FLAG (a general word such as “green”, “eco-friendly” or a bare “climate neutral”, with nothing beside it that says what is meant: ask for the recognised proof that the law wants, an official ecolabel or the top class under an EU law; FAIL only when the client has none)
+- **Check:** Ask what the claim rests on. “Carbon-free card: we offset every purchase” fails. “We pay for one tree per card. That does not undo the emissions” passes: the gift may be told, the conclusion may not be drawn. A figure with source and date passes: “one transfer uses about [X] kWh”. If a product is called CO2 neutral because its power has certificates of origin, no text that we read says whether that is offsetting: FLAG. A claim about the whole firm does not fall under this ban, the Commission writes, but under the general rules on misleading claims: FLAG. Compare with the climate information for the coin (rule 47).
+- **Rewrite pattern:** *"For every [purchase] we pay EUR [X] to [project]. One transfer on this network uses about [Y] kWh ([source], [date])."*
+
+#### Rule 59 — A duty from the law is not a special promise
+- **Binds:** Everyone who sells to consumers. This is consumer law (point 10a applies since 27 September 2026); the duties stand in MiCA.
+- **Basis:** Law
+- **Citation:** Basis: law · Consumer law: Directive 2005/29/EC, Annex I, point 10; Directive 2005/29/EC, Annex I, point 10a; Directive (EU) 2024/825, recital 15 · Ireland: Irish S.I. No. 124/2026, regulation 8 · The duties: MiCA Article 70(1); MiCA Article 70(3); MiCA Article 70(5); MiCA Article 75(5); MiCA Article 75(7); MiCA Article 75(8)
+- **Words of the law:** “Presenting requirements imposed by law on all products within the relevant product category” (Directive 2005/29/EC, Annex I, point 10a)
+- **Severity:** FAIL (what the law orders every licensed firm with the same service to do is told as something that only this firm does, or does without having to); FLAG (it is sold as “our promise” or “our guarantee”, with no word on the law)
+- **Check:** Look for clients’ coins kept apart from the firm’s own and not used for its own account, clients’ money at a bank by the end of the next business day (Article 70(5) leaves out banks, payment and e-money firms), a statement every three months and on request, and liability for coins lost through an incident on the firm’s side. “Other exchanges mix your coins with theirs. We never do” fails. “As the law asks, we keep your coins apart from our own” passes, and so does the bare fact. More than the law asks may be praised. So may a duty that the rival does not have, such as a firm without an EU licence (recital 15). “Unlike others” beside such a duty is this rule, not rule 3.
+- **Rewrite pattern:** *"We keep your coins apart from our own, as the law asks of every licensed firm that holds coins for clients."*
 
 ### CATEGORY C — Past and future returns (rules 5, 15, 16)
 
@@ -260,14 +289,14 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Check:** Name of the company, address, email, register number, and the authority that licensed it. The law asks that they are easy to reach at all times; it does not say “homepage”. The Maltese supervisor is the only one we know that asks for the homepage. Never write that Article 66 asks for this. For a token offer see rule 42.
 - **Rewrite pattern:** *"[Brand] is run by [company], [address], register no. [X], authorised by [authority] as a crypto-asset service provider."*
 
-#### Rule 22 — Own token: the firm’s interest stands beside it
-- **Binds:** Providers, offerors and issuers of asset-referenced tokens.
-- **Basis:** Our reading
-- **Citation:** Basis: a general article, our own reading of it · Providers: MiCA Article 72(2) · Token offers: MiCA Article 14(1), point (c) · Stablecoins: MiCA Article 32(3) · Everyone: MiCA Article 91(3), point (c)
+#### Rule 22 — Own token, own holding: the interest stands beside it
+- **Binds:** Everyone who praises a coin he holds. For a token of their own: providers, offerors and issuers of asset-referenced tokens.
+- **Basis:** Law
+- **Citation:** Basis: law for praise of a coin one holds; our own reading for a firm’s own token · Everyone: MiCA Article 91(3), point (c); MiCA Article 86(1) · Consumer law: Directive 2005/29/EC, Article 6(1) · Providers: MiCA Article 72(2) · Token offers: MiCA Article 14(1), point (c) · Stablecoins: MiCA Article 32(3)
 - **Words of the law:** “without having simultaneously disclosed that conflict of interest to the public in a proper and effective way” (MiCA Article 91)
-- **Severity:** FLAG
-- **Check:** An exchange that markets its own token, a fund that praises a coin it holds, an influencer who owns the coin. The law asks for the general notice on the website (rule 46). That it also belongs beside the advert is our reading. One case is law for everyone: whoever voices an opinion on a coin he holds and profits from the effect must show that interest at the same time.
-- **Rewrite pattern:** *"[Token] is issued by our group. We earn when you buy it."*
+- **Severity:** FAIL (somebody praises a coin that he or his group holds, the same text does not say so, and the client confirms that they gained when the price rose); FLAG (the same with no gain in sight: send it to counsel; a firm markets its own token, or a token whose maker it has a stake in, and that interest does not stand beside the advert)
+- **Check:** Ask who holds the coin: the firm, its group, a fund, the influencer. For the holder it is law, once the coin is traded or a listing has been asked for: if the praise moves the price and he gains, his silence makes it market manipulation. A page shows the silence and never the gain, so the silence alone is a FLAG. Ask whether he has sold since; either way the finding goes to counsel. An exchange that markets its own token: the law asks for the general notice on the website (rule 46); that the interest also belongs beside the advert is our reading, so this part stays a FLAG.
+- **Rewrite pattern:** *"We hold [token] and gain if its price rises. This is our opinion."* Own token: *"[Token] is issued by our group. We earn when you buy it."*
 
 #### Rule 39 — A written agreement with every influencer
 - **Binds:** Advice for providers.
@@ -284,10 +313,10 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Words of the law:** “regardless of the means of communication used for the solicitation, promotion or advertising in the Union” (MiCA Article 61)
 - **Case:** France, December 2026: an event organiser was fined EUR 375,000 for sponsor logos that linked to platforms without the French licence. French consumer law, not MiCA; read through two other publishers.
 - **Severity:** FLAG (logo, link, referral or sponsor slot for a crypto firm that is not in ESMA’s register); send to counsel if the reader is a bank, a payment firm or an investment firm that passes clients on
-- **Check:** Look up every crypto firm whose logo or link stands on the page. For firms outside the EU a partner who shows their logo or takes any reward can count as acting for them. EU banks, investment firms and payment firms should not pass clients on to them. France has its own, stricter law on sponsorship.
+- **Check:** Whoever gets something for recommending the firm, or for telling people to open an account there, advertises for it: that is rule 33 and a FAIL, and this rule is not named as well. With no reward in sight it is a FLAG here. Look up every crypto firm whose logo or link stands on the page. For firms outside the EU a partner who shows their logo or takes any reward can count as acting for them. EU banks, investment firms and payment firms should not pass clients on to them. France has its own, stricter law on sponsorship.
 - **Rewrite pattern:** Remove the link, or link the licensed EU company of the group and note the day you checked the register.
 
-### CATEGORY E — Marketing of a token (rules 41, 42, 43, 23, 44, 29)
+### CATEGORY E — Marketing of a token (rules 41, 42, 43, 23, 44, 29, 56)
 
 #### Rule 41 — The sentence of Article 7(1)(e), word for word
 - **Binds:** Offerors, persons seeking admission to trading and platform operators. Not for asset-referenced or e-money tokens, and not for a provider’s own services.
@@ -347,6 +376,15 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Check:** E-money token: at any time and at par value. Asset-referenced token: at any time (not “at par”). Neither may charge a fee for it. The conditions belong in the white paper, not in this sentence. An exchange that promotes the token may count as offering it; the Commission says that this is judged case by case.
 - **Rewrite pattern:** E-money token: *"Holders of [token] have a right of redemption against [issuer] at any time and at par value."* Asset-referenced token: *"… against [issuer] at any time."*
 
+#### Rule 56 — 14 days to change your mind about a token sale
+- **Binds:** Offerors, and providers that place the token for them, when a private person buys. Not for stablecoins, and not for a token that was already traded when it was bought.
+- **Basis:** Law
+- **Citation:** Basis: law · Token offers: MiCA Article 13(1); MiCA Article 13(2); MiCA Article 13(4); MiCA Article 13(5); MiCA Article 4(3)
+- **Words of the law:** “shall have a period of 14 calendar days within which to withdraw” (MiCA Article 13)
+- **Severity:** FAIL (a sale page, a checkout or the terms deny the right, shorten it, ask for a reason or take a fee for it); FLAG (the sale page, the checkout and the terms were all read, and none of them names the right)
+- **Check:** The 14 days run from the purchase. All the money comes back, charges too, within 14 days of the notice. “All sales are final”, “cancel within 24 hours” and “refund less 3 %” fail while the token is not yet traded. If the sale has a closing date, the right ends with the sale. It does not hold for stablecoins, for tokens that were traded before the purchase, for business buyers, and for offers that Article 4(3) leaves out, such as a token for a service that already works, as long as no listing is announced. So “all trades are final” on an exchange passes.
+- **Rewrite pattern:** *"You can withdraw within 14 days of your purchase, without a reason and without cost, but not after the sale has closed. Write to [email]."*
+
 ### CATEGORY F — Stablecoins (rules 27, 28, 49, 50)
 
 #### Rule 27 — “1:1 backed”, “fully reserved”
@@ -372,8 +410,8 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Basis:** Law
 - **Citation:** Basis: law · Stablecoins: MiCA Article 50(1); MiCA Article 40(1) · Providers: MiCA Article 50(2); MiCA Article 40(2) · Everyone: MiCA Article 50(3); MiCA Article 40(3)
 - **Words of the law:** “Crypto-asset service providers shall not grant interest when providing crypto-asset services related to e-money tokens.” (MiCA Article 50)
-- **Severity:** FAIL (a reward on an e-money token or asset-referenced token that grows with the time it is held); FLAG (any other reward on a stablecoin, or a lending product built on one: send to counsel)
-- **Check:** “4 % a year on your digital dollars”, “hold and earn” on a euro token. The law counts any benefit linked to the length of holding as interest, also when a third party pays it. Which lending or staking products fall outside is a question for counsel.
+- **Severity:** FAIL (a reward on an e-money token or asset-referenced token that grows with the time it is held; a yearly rate for keeping it is one); FLAG (any other reward on a stablecoin, or a yearly rate where the text says that the coins are lent out or go into a vault or a protocol: send to counsel)
+- **Check:** “4 % a year on your digital dollars”, “hold and earn” on a euro token. The law counts any benefit linked to the length of holding as interest, also when a third party pays it. Whether the yield of a vault, a loan or a protocol counts as interest, no text that we read says: a FLAG, whatever the rate.
 - **Rewrite pattern:** Take the rate out of the advert until counsel has looked at the product.
 
 #### Rule 50 — Only stablecoins from an authorised issuer
@@ -385,7 +423,7 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Check:** Check the issuer in ESMA’s register on the day. Small issuers can be exempt from the licence, not from the white paper; ask for the proof. In October 2026 ESMA asked providers to end services with such tokens within three months of 8 October 2026 (told by the Austrian supervisor); that is 8 January 2027 by our count.
 - **Rewrite pattern:** Take the token out of the campaign for EU countries.
 
-### CATEGORY G — What a licensed provider shows on its website (rules 21, 45, 46, 47, 48)
+### CATEGORY G — What a licensed provider shows on its website (rules 21, 45, 46, 47, 48, 61)
 
 #### Rule 21 — Fees: easy to find, complete beside the claim
 - **Binds:** Providers.
@@ -401,8 +439,8 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Basis:** Law
 - **Citation:** Basis: law · Providers: MiCA Article 66(3) · Supervisors: ESMA Q&A 2654; ESMA Q&A 2552 (answer of the Commission); FIN-FSA review, May 2026, pages 16–17
 - **Words of the law:** “shall provide their clients with hyperlinks to any crypto-asset white papers for the crypto-assets” (MiCA Article 66)
-- **Severity:** FLAG (tokens are offered and the public pages show no link to a white paper that ESMA’s register holds; or the link leads to the project’s first paper, a dead page or another coin)
-- **Check:** Open the links. Compare with ESMA’s register. The law does not say “homepage”: the links may stand in the app or at the order, so ask before you call it missing. No paper is needed for a token without an issuer that can be named: never flag a missing Bitcoin link.
+- **Severity:** FAIL (the firm itself says that it gives no links, or gives the papers only to those who ask, though papers exist for coins that it offers); FLAG (tokens are offered and the public pages show no link to a white paper that ESMA’s register holds; or the link leads to the project’s first paper, a dead page or another coin)
+- **Check:** Open the links. Compare with ESMA’s register. The law does not say “homepage”: the links may stand in the app or at the order, so ask before you call it missing. Where the firm’s own words refuse them, there is nothing left to ask. “White papers on request” alone is no refusal: a FLAG, and ask whether clients get the links in the app. No paper is needed for a token without an issuer that can be named: never flag a missing Bitcoin link.
 - **Rewrite pattern:** A table: coin, white paper (link), who filed it, date. For the others: *"No white paper is registered for this coin."*
 
 #### Rule 46 — Conflicts of interest are published
@@ -432,6 +470,15 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Check:** Compare the services on the page with the services in the firm’s row of ESMA’s register. Then look at staking, lending and similar: does the page say that MiCA does not cover them, and which company offers them? ESMA wants separate sections, and no use of the licence to sell the rest.
 - **Rewrite pattern:** *"Staking is not one of the licensed services under MiCA. The protection of our licence does not fully cover it."* Beside the offer, not in the terms.
 
+#### Rule 61 — Advice and managed portfolios: the questions come first
+- **Binds:** Providers that give advice on crypto-assets or manage portfolios, through a person or a program.
+- **Basis:** Law
+- **Citation:** Basis: law · Providers: MiCA Article 81(1); MiCA Article 81(8); MiCA Article 81(9); MiCA Article 81(11) · What advice is: MiCA Article 3(1), point (24)
+- **Words of the law:** “shall assess whether the crypto-asset services or crypto-assets are suitable for their clients” (MiCA Article 81)
+- **Severity:** FAIL (the text promises personal advice or a managed portfolio without the questions, lets the client skip them, or says that it suits everybody); FLAG (the whole page where the service is ordered was read, and it names neither the questions nor the five warnings)
+- **Check:** Before a personal recommendation the firm asks about knowledge and experience, goals, the risk the client wants to take, and his means, with the loss he can bear. Without the answers it may recommend nothing. The five warnings: the value can change; all or part can be lost; the coins can be hard to sell; no investor compensation, where that is so; no deposit guarantee. “Type in an amount and get your personal coin mix at once” fails. “First ten questions about your experience, your goals and your means. If crypto does not suit you, we say so” passes. “Open to everybody” and “no experience needed” only say who may apply, and pass here; “right for everybody” fails. A list that is the same for every reader is no advice (our reading of Article 3). Whether the licence covers advice is rule 48.
+- **Rewrite pattern:** *"Before we recommend anything, we ask about your experience, your goals, the risk you want to take and the loss you can bear."*
+
 ### CATEGORY H — Offers, countries and channels (rules 32, 33, 38, 51)
 
 #### Rule 32 — Where the service is offered
@@ -444,12 +491,12 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Rewrite pattern:** *"Available in: [countries]. Not offered to residents of: [countries]."*
 
 #### Rule 33 — Firms without an EU licence do not advertise in the EU
-- **Binds:** Firms that are not authorised in the EU, and whoever advertises for them.
+- **Binds:** Firms that are not authorised in the EU. An advert by somebody who acts for such a firm counts as the firm’s own.
 - **Basis:** Law
 - **Citation:** Basis: law · Everyone: MiCA Article 59(1); MiCA Article 59(5); MiCA Article 61(1); MiCA Article 61(2) · Supervisors: ESMA guidelines ESMA35-1872330276-2030; CSSF notice, 2 July 2026; MNB notice, April 2026, parts I and II
 - **Words of the law:** “solicits clients or prospective clients in the Union, regardless of the means of communication used” (MiCA Article 61)
 - **Severity:** FAIL (adverts, pages, influencers or events aimed at clients in the EU by a firm that is neither authorised nor, as a bank, investment firm or similar, allowed under Article 59(1), point (b))
-- **Check:** Signs: a page in a local language with local prices, adverts set to EU countries, EU influencers, sponsorship, app store pages for EU countries. A sentence such as “not for EU residents” or “you came to us yourself” does not help if the facts say otherwise. That a site can be opened from the EU is not enough by itself (our reading).
+- **Check:** This rule is for the firm’s own adverts, and for anyone who gets something for it (money, a bonus, a share of the fees) and recommends the firm or tells people to open an account there. No reward in sight: rule 52, and ask. Somebody else’s page that only shows its logo or link is rule 52 too. A report that somebody writes of his own accord, without the firm knowing or helping, is no advert for it (Hungarian supervisor). Signs: a page in a local language with local prices, adverts set to EU countries, EU influencers, sponsorship, app store pages for EU countries. A sentence such as “not for EU residents” or “you came to us yourself” does not help if the facts say otherwise. That a site can be opened from the EU is not enough by itself (our reading).
 - **Rewrite pattern:** Get the licence, or stop: block EU countries in ad settings, app stores and sign-up, and keep proof.
 
 #### Rule 38 — Marketing by email
@@ -469,6 +516,35 @@ Rules 1–5 are the public version (on `northpoint.fi/check/mica`). The numbers 
 - **Severity:** FAIL (a deadline that is not real; “free” although the client must pay); FLAG (the conditions do not stand beside the offer; a bonus that few clients can reach)
 - **Check:** Welcome bonus, cashback, “no fees until Sunday”, countdowns. Who gets it, until when, how much trading it needs: beside the offer, not in the terms.
 - **Rewrite pattern:** *"EUR 20 in bitcoin for new clients who buy for at least EUR 100 by 31 January 2027. One per person."*
+
+### CATEGORY I — Price-moving news and pushing a price (rules 54, 57, 60)
+
+#### Rule 54 — Price-moving news stands alone, without a sales pitch
+- **Binds:** Issuers, offerors and persons who ask for a listing, once the token is traded or a listing has been asked for. Others who know such news: rule 60.
+- **Basis:** Law
+- **Citation:** Basis: law · Inside information: MiCA Article 88(1); MiCA Article 87(1); MiCA Article 86(1)
+- **Words of the law:** “shall not combine the disclosure of inside information to the public with the marketing” (MiCA Article 88)
+- **Severity:** FAIL (one text gives the public news that can move the price and sells as well: a call to buy, a bonus, praise of the token); FLAG (an advert hints at such news, or it is open whether the news in it was public before or would move the price: ask)
+- **Check:** Such news is precise, not yet public and likely to move the price: a large customer, a listing, a hack, a change in supply. The law wants it told as soon as possible, in a notice that stays on the website for five years. “Tonight we burn half of all tokens. Secure yours now” fails. “The board decided today to burn half of all tokens on [date]. Full notice: [link]” passes, and so does an advert that repeats news which is already public. News too small to move the price may stand in an advert. An exchange that tells everybody about a new listing and invites them to trade is not bound here, unless the token is its own.
+- **Rewrite pattern:** First the notice: *"[Date, hour]: [issuer] has signed a contract with [customer]. It starts on [date]."* The advert comes later and says nothing new.
+
+#### Rule 57 — No call to push a price together
+- **Binds:** Everyone, on every channel, closed chats included, once the token is traded or a listing has been asked for.
+- **Basis:** Law
+- **Citation:** Basis: law · Everyone: MiCA Article 91(1); MiCA Article 91(2), point (a); MiCA Article 86(1); MiCA Article 86(2)
+- **Words of the law:** “No person shall engage in or attempt to engage in market manipulation.” (MiCA Article 91)
+- **Severity:** FAIL (the text asks people to buy, hold or sell a token together, at a set time or to a set price, so that the price moves or holds); FLAG (a call to everybody not to sell, with no time and no price). No other wording mends it: it comes down and goes to counsel
+- **Check:** The law counts any behaviour without a legitimate reason that gives false signals about demand or keeps a price at an artificial level, and the attempt is enough. “Sunday at noon we all buy, and we hold until it is back at EUR 2” fails. “Trading starts on Sunday at noon” passes: a time, and no call. A savings plan that buys for each client every Friday passes too. A firm’s plain “buy [token]” is an advert: rules 1 and 2.
+- **Rewrite pattern:** None for the call. In the group: *"Please do not arrange joint purchases here. We delete such posts."*
+
+#### Rule 60 — Nobody gets the news of a listing early
+- **Binds:** Everyone who knows such news: a platform and its staff, an issuer and its team, an influencer, a paid group. It holds once the token is traded or a listing has been asked for.
+- **Basis:** Law
+- **Citation:** Basis: law · Inside information: MiCA Article 90(1); MiCA Article 89(2); MiCA Article 89(3); MiCA Article 87(1); MiCA Article 86(1)
+- **Words of the law:** “shall unlawfully disclose inside information to any other person” (MiCA Article 90)
+- **Severity:** FAIL (the text gives, sells or promises price-moving news before the public has it, such as a listing, a delisting or a contract of the issuer, or tells people to trade on it); FLAG (“early access”, “be the first to know” or “insider tips”, with no word on what kind of news is meant or on when the public gets it; or it is open whether the news would move a price, for example one more platform for Bitcoin). The offer itself has to stop, not only the text: send it to counsel
+- **Check:** Who gets the news first, and what can he do with it? “Premium members see new listings before anybody else” fails, also when it costs nothing. “Every new listing stands on our news page for all at the same moment” passes. So do a newsletter that repeats public news and, in our reading, an analysis of public data. What somebody has to pass on in the normal course of his work, to his lawyer for example, the law allows; customers and followers are not that. An issuer’s own notice to everybody is rule 54.
+- **Rewrite pattern:** *"We announce every listing at [link], to everybody at the same time."*
 
 ---
 
@@ -567,14 +643,14 @@ AUDIT-HISTORY ROW (JSON):
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: MiCA Marketing Self-Audit Pro v2.0.0 · 40 rules · MIT · northpoint.fi/skills/mica?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: MiCA Marketing Self-Audit Pro v2.1.0 · 48 rules · MIT · northpoint.fi/skills/mica?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"MiCA Marketing Self-Audit Pro","version":"2.0.0","rules":40,"license":"MIT","url":"https://northpoint.fi/skills/mica?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"MiCA Marketing Self-Audit Pro","version":"2.1.0","rules":48,"license":"MIT","url":"https://northpoint.fi/skills/mica?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its
@@ -585,11 +661,11 @@ schema defines — never add `provenance` to it.
 
 ## When to escalate to Jukka
 
-The AI applies all 40 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. The cases where the AI should explicitly flag for Jukka's attention:
+The AI applies all 48 rules and produces the analysis. Jukka reviews and stamps before delivery to the customer. The cases where the AI should explicitly flag for Jukka's attention:
 
 1. **The asset is a token-launch landing page** (TGE, ICO, IDO, fair launch, airdrop landing). High-stakes; Jukka stamps every one.
 2. **The asset triggers ≥3 FAILs.** Severity threshold for human review.
-3. **Rule 49 or 50 triggers** (interest on a stablecoin, or a stablecoin without an authorised issuer). The answer changes the product, not only the text; the customer needs counsel.
+3. **Rule 49, 50, 57 or 60 triggers** (interest on a stablecoin, a stablecoin without an authorised issuer, a call to push a price, news sold early), or rule 22 names a coin that somebody holds and praises. The answer changes what the firm does, not only the text; the customer needs counsel.
 4. **Rule 23 triggers.** The AI cannot compare an advert with a white paper that it does not have; Jukka confirms.
 5. **The asset is an ad creative submitted to Meta/Google for review.** Platform policies overlay; Jukka reviews.
 6. **The customer is in their first three weeks of using this pack.** Onboarding period — every audit gets human review for calibration.

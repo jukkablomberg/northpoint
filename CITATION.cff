@@ -3,7 +3,7 @@ message: "If you use these rule packs, please cite them as below."
 title: "NorthPoint compliance skill packs"
 abstract: >-
   11 marketing-compliance skills published as plain
-  Markdown SKILL.md files, 247 rules in 8 packs.
+  Markdown SKILL.md files, 255 rules in 8 packs.
   Information, not legal advice.
 type: dataset
 authors:
@@ -12,8 +12,8 @@ authors:
   - family-names: Blomberg
     given-names: Jukka
 license: MIT
-version: "2026-12-30"
-date-released: "2026-12-30"
+version: "2027-01-01"
+date-released: "2027-01-01"
 url: "https://northpoint.fi/skills"
 repository-code: "https://github.com/jukkablomberg/northpoint"
 keywords:
@@ -63,13 +63,13 @@ references:
   - type: data
     title: "mica-marketing-self-audit"
     abbreviation: "mica-marketing-self-audit"
-    notes: "40 rules (the rules of mica-marketing-self-audit-pro, counted there)"
+    notes: "48 rules (the rules of mica-marketing-self-audit-pro, counted there)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/mica-marketing-self-audit/SKILL.md"
     license: MIT
   - type: data
     title: "MiCA Marketing Self-Audit Pro"
     abbreviation: "mica-marketing-self-audit-pro"
-    notes: "40 rules (from its h1)"
+    notes: "48 rules (from its h1)"
     url: "https://github.com/jukkablomberg/northpoint/blob/main/skills/mica-marketing-self-audit-pro/SKILL.md"
     license: MIT
   - type: data

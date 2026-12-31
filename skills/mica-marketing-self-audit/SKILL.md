@@ -1,12 +1,12 @@
 ---
 name: mica-marketing-self-audit
-description: 40-rule tick list for crypto marketing aimed at the EU, cut out of the full MiCA pack (Regulation (EU) 2023/1114). Use when reviewing a draft crypto ad, landing page, influencer brief, email, push notification, earn or staking promotion, or stablecoin creative before it goes out in an EU market. Gives one verdict per rule with a rewrite for each fault. Does not replace legal review.
+description: 48-rule tick list for crypto marketing aimed at the EU, cut out of the full MiCA pack (Regulation (EU) 2023/1114). Use when reviewing a draft crypto ad, landing page, influencer brief, email, push notification, earn or staking promotion, or stablecoin creative before it goes out in an EU market. Gives one verdict per rule with a rewrite for each fault. Does not replace legal review.
 license: MIT
 metadata:
   source: https://northpoint.fi
   author: Jukka Blomberg
   jurisdiction: EU (MiCA, Regulation (EU) 2023/1114)
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # mica-marketing-self-audit
@@ -61,14 +61,14 @@ ASK A LAWYER
 date (the date of this run, ISO 8601):
 
 ```
-PROVENANCE: mica-marketing-self-audit v2.0.0 · 40 rules · MIT · northpoint.fi/skills?ref=audit-output · run {run date, YYYY-MM-DD}
+PROVENANCE: mica-marketing-self-audit v2.1.0 · 48 rules · MIT · northpoint.fi/skills?ref=audit-output · run {run date, YYYY-MM-DD}
 ```
 
 Any JSON rendering of this audit (an audit-history row, or the JSON above)
 carries one more top-level key, `provenance`, with the same fields:
 
 ```json
-"provenance": {"pack":"mica-marketing-self-audit","version":"2.0.0","rules":40,"license":"MIT","url":"https://northpoint.fi/skills?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
+"provenance": {"pack":"mica-marketing-self-audit","version":"2.1.0","rules":48,"license":"MIT","url":"https://northpoint.fi/skills?ref=audit-output","run":"{run date, YYYY-MM-DD}"}
 ```
 
 A structured-output tool call (`submit_audit`) carries only the fields its

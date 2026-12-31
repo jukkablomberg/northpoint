@@ -66,7 +66,7 @@
     {
       "name": "mica-marketing-self-audit",
       "displayName": "MiCA Marketing Self-Audit",
-      "description": "The same 40 rules as the MiCA pack, as a short tick list without the notes.",
+      "description": "The same 48 rules as the MiCA pack, as a short tick list without the notes.",
       "source": "./skills/mica-marketing-self-audit"
     },
     {

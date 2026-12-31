@@ -64,7 +64,7 @@ Claude.ai: upload the file under Settings → Capabilities → Skills, or add it
 | Skill | Size | What it does |
 |---|---|---|
 | [`crypto-company-context`](./skills/crypto-company-context/SKILL.md) | context file | Run once per company, first: writes `.agents/crypto-company.md` — jurisdictions, licences, token status, claims inventory — which every other skill reads before it runs. |
-| [`mica-marketing-self-audit-pro`](./skills/mica-marketing-self-audit-pro/SKILL.md) | 40 rules | Crypto marketing in the EU under MiCA (Regulation (EU) 2023/1114), with what national supervisors have published about adverts. |
+| [`mica-marketing-self-audit-pro`](./skills/mica-marketing-self-audit-pro/SKILL.md) | 48 rules | Crypto marketing in the EU under MiCA (Regulation (EU) 2023/1114), with what national supervisors have published about adverts. |
 | [`fca-financial-promotions-pro`](./skills/fca-financial-promotions-pro/SKILL.md) | 25 rules | Crypto promotions in the UK: section 21 FSMA, the Financial Promotion Order, FCA Handbook COBS 4.12A and the advertising code. |
 | [`gdpr-marketing-self-audit-pro`](./skills/gdpr-marketing-self-audit-pro/SKILL.md) | 30 rules | GDPR and the ePrivacy Directive for marketing: consent, cookies, forms, email, profiling. |
 | [`sec-retail-communications-pro`](./skills/sec-retail-communications-pro/SKILL.md) | 25 rules | Crypto marketing to US consumers: section 17(a) and 17(b) of the Securities Act, Howey, consumer protection, stablecoins. |
@@ -72,10 +72,10 @@ Claude.ai: upload the file under Settings → Capabilities → Skills, or add it
 | [`vara-marketing-self-audit-pro`](./skills/vara-marketing-self-audit-pro/SKILL.md) | 38 rules | Crypto marketing in Dubai under the VARA Marketing Regulations 2024 and the VARA rulebooks. |
 | [`tge-launch-readiness-pro`](./skills/tge-launch-readiness-pro/SKILL.md) | 28 rules | The marketing of a token launch in one pass: EU, UK, US, UAE, Singapore. |
 | [`ad-creative-compliance-pro`](./skills/ad-creative-compliance-pro/SKILL.md) | 32 rules | Pictures, video and app stores: warnings, paid posts, false reviews, and what the ad platforms allow. |
-| [`mica-marketing-self-audit`](./skills/mica-marketing-self-audit/SKILL.md) | 40 rules | The same 40 rules as the MiCA pack, as a short tick list without the notes. |
+| [`mica-marketing-self-audit`](./skills/mica-marketing-self-audit/SKILL.md) | 48 rules | The same 48 rules as the MiCA pack, as a short tick list without the notes. |
 | [`crypto-cmo-ai-stack`](./skills/crypto-cmo-ai-stack/SKILL.md) | the stack + 5 rules | The tools used to run crypto marketing solo, the judgment layer on top, and what not to use AI for. |
 
-The eight packs hold 247 rules (version 2, 25 December 2026). `mica-marketing-self-audit` adds none: it is the 40 rules of the MiCA pack as a short list, written by `scripts/gen-mica-checklist.mjs`.
+The eight packs hold 255 rules (1 January 2027). `mica-marketing-self-audit` adds none: it is the 48 rules of the MiCA pack as a short list, written by `scripts/gen-mica-checklist.mjs`.
 
 Every rule names the text it rests on and says whether that is law, an authority's view, a platform's rule or our own reading. Each pack folder has two lists: `known-texts.csv` (every text the pack cites, with its link and the day we read it) and `never-cite.csv` (texts that do not exist, are out of force or do not say what people claim). Some rules are marked “hold”: we could not open the text ourselves, so open it once before you rely on the rule.
 
